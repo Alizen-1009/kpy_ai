@@ -1,0 +1,149 @@
+
+Authorized users only. All activities may be monitored and reported.
+Sun Nov 22 03:11:20 AM UTC 2026
+Filesystem                                             Size  Used Avail Use% Mounted on
+/dev/mapper/uuid.c1130000-0000-0100-edd9-b01cd12f83ae  3.5T  3.4T  143G  97% /root/syf/data_yf
+a679bb86ce36e883a98a97733492b686e5b9a08e
+ M README.md
+ M deepinfer/__init__.py
+ M deepinfer/engine/llm_engine.py
+ M deepinfer/hugging_face/weights.py
+ M deepinfer/model_executor/input_metadata/dflash.py
+ M deepinfer/model_executor/input_metadata/input_metadata.py
+ M deepinfer/model_executor/layers/attention_backend.py
+ M deepinfer/model_executor/layers/linear.py
+ M deepinfer/model_executor/layers/rotary_embedding.py
+ M deepinfer/model_executor/layers/sampler.py
+ M deepinfer/model_executor/layers/sampler_utils.py
+ M deepinfer/model_executor/layers/tilelang_ops/cache_common.py
+ M deepinfer/model_executor/layers/tilelang_ops/compress.py
+ M deepinfer/model_executor/layers/tilelang_ops/fused_transform.py
+ M deepinfer/model_executor/layers/tilelang_ops/load_paged_kv_cache.py
+ M deepinfer/model_executor/layers/tilelang_ops/ops.py
+ M deepinfer/model_executor/layers/tilelang_ops/sampler.py
+ M deepinfer/model_executor/layers/vocab_parallel_embedding.py
+ M deepinfer/model_executor/model_loader.py
+ M deepinfer/model_executor/model_metadata_utils.py
+ M deepinfer/model_executor/models/decoder_layer.py
+ M deepinfer/model_executor/models/deepseek.py
+ M deepinfer/model_executor/models/mtp/dflash.py
+ M deepinfer/model_executor/models/v4_modules/attn.py
+ M deepinfer/model_executor/models/v4_modules/compress.py
+ M deepinfer/model_executor/models/v4_modules/containers.py
+ M deepinfer/model_executor/models/v4_modules/cross_layer.py
+ M deepinfer/model_executor/models/v4_modules/engram.py
+ M deepinfer/model_executor/models/v4_modules/engram_metadata.py
+ M deepinfer/model_executor/models/v4_modules/hc.py
+ M deepinfer/model_executor/models/v4_modules/index_attn.py
+ M deepinfer/model_executor/models/v4_modules/mlp.py
+ M deepinfer/model_executor/models/v4_modules/utils.py
+ M deepinfer/model_executor/models/vision_encoder/vit.py
+ M deepinfer/model_executor/models/vision_encoder/vl_aligner.py
+ M deepinfer/model_executor/parallel_utils/cp.py
+ M deepinfer/model_executor/parallel_utils/parallel_state.py
+ M deepinfer/model_executor/parallel_utils/userbuffer.py
+ M deepinfer/model_executor/sampling_inputs.py
+ M deepinfer/model_executor/utils.py
+ M deepinfer/platform.py
+ M deepinfer/sequence.py
+ M deepinfer/ve/schema.py
+ M deepinfer/worker/base.py
+ M deepinfer/worker/cache_engine.py
+ M deepinfer/worker/cuda_graph_runner.py
+ M deepinfer/worker/model_runner.py
+ M deepinfer/worker/worker.py
+ M deepinfer/worker/zos_status.py
+?? TODO.md
+?? deepinfer/hugging_face/official_engram_loading.py
+?? deepinfer/model_executor/models/v4_modules/official_attention.py
+?? deepinfer/model_executor/models/v4_modules/official_backend.py
+?? deepinfer/model_executor/models/v4_modules/official_cache.py
+?? deepinfer/model_executor/models/v4_modules/official_compression.py
+?? deepinfer/model_executor/models/v4_modules/official_engram.py
+?? deepinfer/model_executor/models/v4_modules/official_mhc.py
+?? deepinfer/model_executor/models/v4_modules/official_moe.py
+?? deepinfer/model_executor/models/v4_modules/official_norm.py
+?? deepinfer/model_executor/models/v4_modules/official_rope.py
+?? deepinfer/quantization/
+?? doc/ascend910c-official-operand.md
+?? doc/evidence/
+?? scripts/ascend910c/
+?? tests/quantization/
++------------------------------------------------------------------------------------------------+
+| npu-smi 25.5.1                   Version: 25.5.1                                               |
++---------------------------+---------------+----------------------------------------------------+
+| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|
+| Chip  Phy-ID              | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |
++===========================+===============+====================================================+
+| 0     Ascend910           | OK            | 160.5       39                0    / 0             |
+| 0     0                   | 0000:9D:00.0  | 0           0    / 0          3155 / 65536         |
++------------------------------------------------------------------------------------------------+
+| 0     Ascend910           | OK            | -           39                0    / 0             |
+| 1     1                   | 0000:9F:00.0  | 0           0    / 0          2887 / 65536         |
++===========================+===============+====================================================+
+| 1     Ascend910           | OK            | 165.3       41                0    / 0             |
+| 0     2                   | 0000:99:00.0  | 0           0    / 0          3164 / 65536         |
++------------------------------------------------------------------------------------------------+
+| 1     Ascend910           | OK            | -           40                0    / 0             |
+| 1     3                   | 0000:9B:00.0  | 0           0    / 0          2874 / 65536         |
++===========================+===============+====================================================+
+| 2     Ascend910           | OK            | 162.7       41                0    / 0             |
+| 0     4                   | 0000:95:00.0  | 0           0    / 0          3162 / 65536         |
++------------------------------------------------------------------------------------------------+
+| 2     Ascend910           | OK            | -           41                0    / 0             |
+| 1     5                   | 0000:97:00.0  | 0           0    / 0          2878 / 65536         |
++===========================+===============+====================================================+
+| 3     Ascend910           | OK            | 159.3       41                0    / 0             |
+| 0     6                   | 0000:91:00.0  | 0           0    / 0          3153 / 65536         |
++------------------------------------------------------------------------------------------------+
+| 3     Ascend910           | OK            | -           40                0    / 0             |
+| 1     7                   | 0000:93:00.0  | 0           0    / 0          2890 / 65536         |
++===========================+===============+====================================================+
+| 4     Ascend910           | OK            | 161.8       39                0    / 0             |
+| 0     8                   | 0000:8D:00.0  | 0           0    / 0          54462/ 65536         |
++------------------------------------------------------------------------------------------------+
+| 4     Ascend910           | OK            | -           39                0    / 0             |
+| 1     9                   | 0000:8F:00.0  | 0           0    / 0          54205/ 65536         |
++===========================+===============+====================================================+
+| 5     Ascend910           | OK            | 161.5       40                0    / 0             |
+| 0     10                  | 0000:89:00.0  | 0           0    / 0          54465/ 65536         |
++------------------------------------------------------------------------------------------------+
+| 5     Ascend910           | OK            | -           40                0    / 0             |
+| 1     11                  | 0000:8B:00.0  | 0           0    / 0          54195/ 65536         |
++===========================+===============+====================================================+
+| 6     Ascend910           | OK            | 166.5       41                0    / 0             |
+| 0     12                  | 0000:85:00.0  | 0           0    / 0          54456/ 65536         |
++------------------------------------------------------------------------------------------------+
+| 6     Ascend910           | OK            | -           41                0    / 0             |
+| 1     13                  | 0000:87:00.0  | 0           0    / 0          54210/ 65536         |
++===========================+===============+====================================================+
+| 7     Ascend910           | OK            | 174.6       41                0    / 0             |
+| 0     14                  | 0000:81:00.0  | 0           0    / 0          54454/ 65536         |
++------------------------------------------------------------------------------------------------+
+| 7     Ascend910           | OK            | -           41                0    / 0             |
+| 1     15                  | 0000:83:00.0  | 0           0    / 0          54206/ 65536         |
++===========================+===============+====================================================+
++---------------------------+---------------+----------------------------------------------------+
+| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |
++===========================+===============+====================================================+
+| No running processes found in NPU 0                                                            |
++===========================+===============+====================================================+
+| No running processes found in NPU 1                                                            |
++===========================+===============+====================================================+
+| No running processes found in NPU 2                                                            |
++===========================+===============+====================================================+
+| No running processes found in NPU 3                                                            |
++===========================+===============+====================================================+
+| 4       0                 | 2322703       | VLLMWorker_TP            | 51356                   |
+| 4       1                 | 2322725       | VLLMWorker_TP            | 51356                   |
++===========================+===============+====================================================+
+| 5       0                 | 2322770       | VLLMWorker_TP            | 51356                   |
+| 5       1                 | 2322820       | VLLMWorker_TP            | 51356                   |
++===========================+===============+====================================================+
+| 6       0                 | 2322870       | VLLMWorker_TP            | 51356                   |
+| 6       1                 | 2322917       | VLLMWorker_TP            | 51356                   |
++===========================+===============+====================================================+
+| 7       0                 | 2322953       | VLLMWorker_TP            | 51356                   |
+| 7       1                 | 2322999       | VLLMWorker_TP            | 51356                   |
++===========================+===============+====================================================+
+7c2a3c7bf7c32ac25239f414d0392ba10e5ae711082cd4ecdac20a5afd5f42db running sha256:1f2c08195c5b119aa9a107861fa2efa5d2b93b161f1ae91cb5358923a78cbcef

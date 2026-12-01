@@ -1,0 +1,64 @@
+{
+  "restored": true,
+  "config_verified": "recursive list order normalized",
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "dspark-fix-20261122T012300Z",
+        "object": "model",
+        "created": 1795317993,
+        "owned_by": "vllm",
+        "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+        "parent": null,
+        "max_model_len": 8192,
+        "permission": [
+          {
+            "id": "modelperm-86740c7cda7bfa23",
+            "object": "model_permission",
+            "created": 1795317993,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "id": "cmpl-ab0191a8f460a64b",
+    "object": "text_completion",
+    "created": 1795317993,
+    "model": "dspark-fix-20261122T012300Z",
+    "choices": [
+      {
+        "index": 0,
+        "text": " I'll try to get a test case",
+        "logprobs": null,
+        "finish_reason": "length",
+        "stop_reason": null,
+        "token_ids": null,
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "routed_experts": null
+      }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.27.1-tp8-ep-bfb52303",
+    "usage": {
+      "prompt_tokens": 4,
+      "total_tokens": 12,
+      "completion_tokens": 8,
+      "prompt_tokens_details": null
+    },
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+  }
+}

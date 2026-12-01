@@ -1,0 +1,23 @@
+1: [serve-v2] model=model tp=8 dp=1 port=18561 graph=1 prefix=0 spec=0(sp=7) kv=bfloat16 vision=1
+2: [serve-v2] bind=127.0.0.1 mm_limit_images=1 decode_guard=off
+3: [serve-v2] spec=0 sp_tokens=7 sp_schedule=<none>
+4: [serve-v2] npugraph_ex=0 static=0 cpu_bind=0 multistream=0 dsa=0 fused_mc2=0 mc2_alg= reduce_sample=0 loader_mt=0 lazy=1 max_len=8192 bat=8192 seqs=32
+5: [serve-v2] cmd: vllm serve /root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model --host 127.0.0.1 --port 18561 --served-model-name colocated-a --tensor-parallel-size 8 --enable-expert-parallel --trust-remote-code --dtype bfloat16 --kv-cache-dtype bfloat16 --max-model-len 8192 --max-num-seqs 32 --max-num-batched-tokens 8192 --block-size 128 --gpu-memory-utilization 0.85 --additional-config {"enable_engram":true,"enable_cpu_binding":false,"ascend_compilation_config":{"enable_npugraph_ex":false,"enable_static_kernel":false},"multistream_overlap_shared_expert":false,"multistream_dsv4_dsa_overlap":false,"enable_prefill_mc2":false,"enable_mc2_hierarchy_comm":false,"engram_storage":"int8"} --quantization ascend --compilation-config {"cudagraph_mode": "FULL_DECODE_ONLY", "cudagraph_capture_sizes": [1]} --no-enable-prefix-caching --safetensors-load-strategy lazy --limit-mm-per-prompt {"image": 1} --tokenizer-mode=deepseek_v4 --default-chat-template-kwargs={"enable_thinking":false}
+28: (APIServer pid=1) INFO 12-01 02:16:07 [model.py:1883] Using max model len 8192
+31: (APIServer pid=1) INFO 12-01 02:16:08 [scheduler.py:242] Chunked prefill is enabled with max_num_batched_tokens=8192.
+238: (Worker pid=216) INFO 12-01 02:17:38 [parallel_state.py:1977] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0, EPLB rank N/A
+458: (Worker_TP0_EP0 pid=216) INFO 12-01 02:28:02 [default_loader.py:430] Loading weights took 604.34 seconds
+642: (Worker_TP0_EP0 pid=216) INFO 12-01 02:28:48 [worker.py:628] Available KV cache memory: 8.00 GiB
+643: (EngineCore pid=199) INFO 12-01 02:28:49 [kv_cache_utils.py:2235] GPU KV cache size: 181,976 tokens
+644: (EngineCore pid=199) INFO 12-01 02:28:49 [kv_cache_utils.py:2236] Maximum concurrency for 8,192 tokens per request: 22.21x
+703: Capturing CUDA graphs (decode, FULL):   0%|          | 0/1 [00:00<?, ?it/s]
+704: Capturing CUDA graphs (decode, FULL): 100%|██████████| 1/1 [00:10<00:00, 10.03s/it]
+705: Capturing CUDA graphs (decode, FULL): 100%|██████████| 1/1 [00:10<00:00, 10.03s/it]
+707: (Worker_TP0_EP0 pid=216) INFO 12-01 02:29:28 [gpu_model_runner.py:6913] Graph capturing finished in 11 secs, took 0.27 GiB
+715: (EngineCore pid=199) INFO 12-01 02:29:29 [core.py:348] init engine (profile, create kv cache, warmup model) took 67.05 s (compilation: 16.89 s)
+723: (EngineCore pid=199) INFO 12-01 02:29:30 [utils.py:1221] Block size is set to 128 if prefix cache or chunked prefill is enabled.
+761: (APIServer pid=1) INFO 12-01 02:29:31 [api_server.py:682] Starting vLLM server on http://127.0.0.1:18561
+796: (APIServer pid=1) INFO:     Application startup complete.
+801: (APIServer pid=1) INFO:     127.0.0.1:49830 - "POST /v1/completions HTTP/1.1" 200 OK
+803: (Worker_TP0_EP0 pid=216) INFO 12-01 02:29:53 [acl_graph.py:252] Replaying aclgraph
+908: (APIServer pid=1) INFO:     127.0.0.1:49414 - "POST /v1/completions HTTP/1.1" 200 OK

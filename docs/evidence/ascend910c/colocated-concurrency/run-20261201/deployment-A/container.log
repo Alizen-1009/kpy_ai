@@ -1,0 +1,830 @@
+[serve-v2] model=model tp=8 dp=1 port=18561 graph=1 prefix=0 spec=0(sp=7) kv=bfloat16 vision=1
+[serve-v2] bind=127.0.0.1 mm_limit_images=1 decode_guard=off
+[serve-v2] spec=0 sp_tokens=7 sp_schedule=<none>
+[serve-v2] npugraph_ex=0 static=0 cpu_bind=0 multistream=0 dsa=0 fused_mc2=0 mc2_alg= reduce_sample=0 loader_mt=0 lazy=1 max_len=8192 bat=8192 seqs=32
+[serve-v2] cmd: vllm serve /root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model --host 127.0.0.1 --port 18561 --served-model-name colocated-a --tensor-parallel-size 8 --enable-expert-parallel --trust-remote-code --dtype bfloat16 --kv-cache-dtype bfloat16 --max-model-len 8192 --max-num-seqs 32 --max-num-batched-tokens 8192 --block-size 128 --gpu-memory-utilization 0.85 --additional-config {"enable_engram":true,"enable_cpu_binding":false,"ascend_compilation_config":{"enable_npugraph_ex":false,"enable_static_kernel":false},"multistream_overlap_shared_expert":false,"multistream_dsv4_dsa_overlap":false,"enable_prefill_mc2":false,"enable_mc2_hierarchy_comm":false,"engram_storage":"int8"} --quantization ascend --compilation-config {"cudagraph_mode": "FULL_DECODE_ONLY", "cudagraph_capture_sizes": [1]} --no-enable-prefix-caching --safetensors-load-strategy lazy --limit-mm-per-prompt {"image": 1} --tokenizer-mode=deepseek_v4 --default-chat-template-kwargs={"enable_thinking":false}
+[W1201 02:15:29.025963541 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+can not use command: npu-smi info
+INFO 12-01 02:15:33 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:15:33 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:15:33 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:15:33 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:15:33 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+2026-12-01 02:15:43,206 - 1 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.27.1+empty: default 1
+INFO 12-01 02:15:53 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-01 02:15:53 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(APIServer pid=1) INFO 12-01 02:15:53 [api_utils.py:345] 
+(APIServer pid=1) INFO 12-01 02:15:53 [api_utils.py:345]        █     █     █▄   ▄█
+(APIServer pid=1) INFO 12-01 02:15:53 [api_utils.py:345]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.27.1
+(APIServer pid=1) INFO 12-01 02:15:53 [api_utils.py:345]   █▄█▀ █     █     █     █  model   /root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model
+(APIServer pid=1) INFO 12-01 02:15:53 [api_utils.py:345]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=1) INFO 12-01 02:15:53 [api_utils.py:345] 
+(APIServer pid=1) INFO 12-01 02:15:53 [api_utils.py:273] non-default args: {'model_tag': '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model', 'default_chat_template_kwargs': {'enable_thinking': False}, 'host': '127.0.0.1', 'port': 18561, 'model': '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model', 'tokenizer_mode': 'deepseek_v4', 'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 8192, 'quantization': 'ascend', 'served_model_name': ['colocated-a'], 'safetensors_load_strategy': 'lazy', 'tensor_parallel_size': 8, 'enable_expert_parallel': True, 'block_size': 128, 'gpu_memory_utilization': 0.85, 'kv_cache_dtype': 'bfloat16', 'enable_prefix_caching': False, 'limit_mm_per_prompt': {'image': 1}, 'max_num_batched_tokens': 8192, 'max_num_seqs': 32, 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [1], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'additional_config': {'enable_engram': True, 'enable_cpu_binding': False, 'ascend_compilation_config': {'enable_npugraph_ex': False, 'enable_static_kernel': False}, 'multistream_overlap_shared_expert': False, 'multistream_dsv4_dsa_overlap': False, 'enable_prefill_mc2': False, 'enable_mc2_hierarchy_comm': False, 'engram_storage': 'int8'}}
+(APIServer pid=1) WARNING 12-01 02:15:53 [envs.py:2128] Unknown vLLM environment variable detected: VLLM_ADMISSION_GATE
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) INFO 12-01 02:16:06 [model.py:645] Resolved architecture: DeepseekV41ForCausalLM
+(APIServer pid=1) INFO 12-01 02:16:07 [model.py:2214] Downcasting torch.float32 to torch.bfloat16.
+(APIServer pid=1) INFO 12-01 02:16:07 [model.py:1883] Using max model len 8192
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) INFO 12-01 02:16:08 [scheduler.py:242] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(APIServer pid=1) INFO 12-01 02:16:09 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(APIServer pid=1) WARNING 12-01 02:16:09 [platform.py:651] GPU-specific parameter is not supported on Ascend. parameter=disable_cascade_attn, value=True, action: resetting to False.
+(APIServer pid=1) INFO 12-01 02:16:09 [platform.py:863] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(APIServer pid=1) INFO 12-01 02:16:09 [ascend_config.py:161] Dynamic EPLB is False
+(APIServer pid=1) INFO 12-01 02:16:09 [ascend_config.py:162] The number of redundant experts is 0
+(APIServer pid=1) INFO 12-01 02:16:09 [platform.py:1167] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(APIServer pid=1) INFO 12-01 02:16:09 [platform.py:1356] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(APIServer pid=1) INFO 12-01 02:16:09 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+[W1201 02:16:10.014169212 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+can not use command: npu-smi info
+INFO 12-01 02:16:13 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:16:13 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:16:13 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:16:13 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:16:13 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+(EngineCore pid=199) 2026-12-01 02:16:19,843 - 199 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.27.1+empty: default 1
+(EngineCore pid=199) INFO 12-01 02:16:19 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(EngineCore pid=199) INFO 12-01 02:16:20 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(EngineCore pid=199) INFO 12-01 02:16:20 [core.py:121] Initializing a V1 LLM engine (v0.27.1) with config: model='/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model', speculative_config=None, tokenizer='/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model', skip_tokenizer_init=False, tokenizer_mode=deepseek_v4, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=ascend, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=bfloat16, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=colocated-a, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY: (2, 0)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 1, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, enable_bf16x3_router_gemm=False, moe_backend='auto', linear_backend='auto')
+(EngineCore pid=199) INFO 12-01 02:16:20 [multiproc_executor.py:140] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=127.0.0.1 (local), world_size=8, local_world_size=8
+[W1201 02:16:21.739097285 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+can not use command: npu-smi info
+INFO 12-01 02:16:24 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:16:24 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:16:24 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:16:24 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:16:24 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+2026-12-01 02:16:30,482 - 216 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.27.1+empty: default 1
+[W1201 02:16:30.875977495 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+can not use command: npu-smi info
+INFO 12-01 02:16:31 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-01 02:16:31 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+INFO 12-01 02:16:33 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:16:33 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:16:33 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:16:33 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:16:33 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+WARNING 12-01 02:16:34 [patch_triton.py:332] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+INFO 12-01 02:16:35 [ascend_config.py:161] Dynamic EPLB is False
+INFO 12-01 02:16:35 [ascend_config.py:162] The number of redundant experts is 0
+2026-12-01 02:16:39,494 - 225 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.27.1+empty: default 1
+[W1201 02:16:39.882820753 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+can not use command: npu-smi info
+INFO 12-01 02:16:40 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-01 02:16:40 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'original_max_position_embeddings', 'factor', 'beta_fast', 'beta_slow'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'original_max_position_embeddings', 'factor', 'beta_fast', 'beta_slow'}
+INFO 12-01 02:16:42 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:16:42 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:16:42 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:16:42 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:16:42 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+WARNING 12-01 02:16:42 [patch_triton.py:332] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+INFO 12-01 02:16:42 [ascend_config.py:161] Dynamic EPLB is False
+INFO 12-01 02:16:42 [ascend_config.py:162] The number of redundant experts is 0
+(Worker pid=225) INFO 12-01 02:16:44 [parallel_state.py:1640] world_size=8 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:28561 backend=hccl
+(Worker pid=216) INFO 12-01 02:16:45 [parallel_state.py:1640] world_size=8 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:28561 backend=hccl
+2026-12-01 02:16:48,474 - 245 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.27.1+empty: default 1
+[W1201 02:16:48.887275570 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+can not use command: npu-smi info
+INFO 12-01 02:16:49 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-01 02:16:49 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+INFO 12-01 02:16:51 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:16:51 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:16:51 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:16:51 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:16:51 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+WARNING 12-01 02:16:51 [patch_triton.py:332] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+INFO 12-01 02:16:51 [ascend_config.py:161] Dynamic EPLB is False
+INFO 12-01 02:16:51 [ascend_config.py:162] The number of redundant experts is 0
+2026-12-01 02:16:57,498 - 299 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.27.1+empty: default 1
+[W1201 02:16:57.921535173 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+can not use command: npu-smi info
+INFO 12-01 02:16:58 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-01 02:16:58 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+INFO 12-01 02:17:00 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:17:00 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:17:00 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:17:00 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:17:00 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+WARNING 12-01 02:17:00 [patch_triton.py:332] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+INFO 12-01 02:17:00 [ascend_config.py:161] Dynamic EPLB is False
+INFO 12-01 02:17:00 [ascend_config.py:162] The number of redundant experts is 0
+(Worker pid=245) INFO 12-01 02:17:01 [parallel_state.py:1640] world_size=8 rank=2 local_rank=2 distributed_init_method=tcp://127.0.0.1:28561 backend=hccl
+(Worker pid=299) INFO 12-01 02:17:02 [parallel_state.py:1640] world_size=8 rank=3 local_rank=3 distributed_init_method=tcp://127.0.0.1:28561 backend=hccl
+2026-12-01 02:17:06,499 - 319 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.27.1+empty: default 1
+[W1201 02:17:06.928581250 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+can not use command: npu-smi info
+INFO 12-01 02:17:07 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-01 02:17:07 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+INFO 12-01 02:17:09 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:17:09 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:17:09 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:17:09 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:17:09 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+WARNING 12-01 02:17:09 [patch_triton.py:332] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+INFO 12-01 02:17:09 [ascend_config.py:161] Dynamic EPLB is False
+INFO 12-01 02:17:09 [ascend_config.py:162] The number of redundant experts is 0
+2026-12-01 02:17:15,663 - 375 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.27.1+empty: default 1
+[W1201 02:17:15.035051530 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+can not use command: npu-smi info
+INFO 12-01 02:17:16 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-01 02:17:16 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'original_max_position_embeddings', 'factor', 'beta_slow'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'original_max_position_embeddings', 'factor', 'beta_slow'}
+INFO 12-01 02:17:18 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:17:18 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:17:18 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:17:18 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:17:18 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+WARNING 12-01 02:17:18 [patch_triton.py:332] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+INFO 12-01 02:17:19 [ascend_config.py:161] Dynamic EPLB is False
+INFO 12-01 02:17:19 [ascend_config.py:162] The number of redundant experts is 0
+(Worker pid=319) INFO 12-01 02:17:19 [parallel_state.py:1640] world_size=8 rank=4 local_rank=4 distributed_init_method=tcp://127.0.0.1:28561 backend=hccl
+(Worker pid=375) INFO 12-01 02:17:20 [parallel_state.py:1640] world_size=8 rank=5 local_rank=5 distributed_init_method=tcp://127.0.0.1:28561 backend=hccl
+2026-12-01 02:17:24,625 - 395 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.27.1+empty: default 1
+[W1201 02:17:24.090737177 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+can not use command: npu-smi info
+INFO 12-01 02:17:25 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-01 02:17:25 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+INFO 12-01 02:17:27 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:17:27 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:17:27 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:17:27 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:17:27 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+WARNING 12-01 02:17:27 [patch_triton.py:332] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+INFO 12-01 02:17:28 [ascend_config.py:161] Dynamic EPLB is False
+INFO 12-01 02:17:28 [ascend_config.py:162] The number of redundant experts is 0
+2026-12-01 02:17:33,646 - 451 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.27.1+empty: default 1
+INFO 12-01 02:17:34 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-01 02:17:34 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'factor', 'beta_fast', 'beta_slow', 'original_max_position_embeddings'}
+[transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'factor', 'beta_fast', 'beta_slow', 'original_max_position_embeddings'}
+WARNING 12-01 02:17:36 [patch_triton.py:332] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+INFO 12-01 02:17:37 [ascend_config.py:161] Dynamic EPLB is False
+INFO 12-01 02:17:37 [ascend_config.py:162] The number of redundant experts is 0
+(Worker pid=395) INFO 12-01 02:17:37 [parallel_state.py:1640] world_size=8 rank=6 local_rank=6 distributed_init_method=tcp://127.0.0.1:28561 backend=hccl
+(Worker pid=451) INFO 12-01 02:17:38 [parallel_state.py:1640] world_size=8 rank=7 local_rank=7 distributed_init_method=tcp://127.0.0.1:28561 backend=hccl
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+(Worker pid=216) INFO 12-01 02:17:38 [parallel_state.py:1977] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0, EPLB rank N/A
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[rank2]:[W1201 02:17:38.824508626 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[rank5]:[W1201 02:17:38.824508806 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[rank0]:[W1201 02:17:38.824508516 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[rank4]:[W1201 02:17:38.824508406 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[rank7]:[W1201 02:17:38.824510996 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[rank3]:[W1201 02:17:38.824511606 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[rank1]:[W1201 02:17:38.824518416 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[rank6]:[W1201 02:17:38.824523756 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+(Worker pid=216) INFO 12-01 02:17:38 [platform.py:1379] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(Worker pid=225) INFO 12-01 02:17:38 [platform.py:1379] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(Worker pid=319) INFO 12-01 02:17:38 [platform.py:1379] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(Worker pid=245) INFO 12-01 02:17:38 [platform.py:1379] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(Worker pid=299) INFO 12-01 02:17:38 [platform.py:1379] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(Worker pid=375) INFO 12-01 02:17:38 [platform.py:1379] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(Worker pid=216) WARNING 12-01 02:17:38 [utils.py:1084] The max_cudagraph_capture_size (1) is smaller than the potential max tokens required for decode (32). This may lead to suboptimal performance. Consider adjustingmax_cudagraph_capture_size or scheduler_config (max_num_batched_tokens or max_num_seqs)to ensure max_cudagraph_capture_size can accommodate the decode workload. For more details, see the issue #8240(https://github.com/vllm-project/vllm-ascend/issues/8240).
+(Worker pid=451) INFO 12-01 02:17:38 [platform.py:1379] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(Worker pid=395) INFO 12-01 02:17:38 [platform.py:1379] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(Worker_TP3_EP3 pid=299) INFO 12-01 02:17:38 [model_runner_v1.py:4005] Starting to load model /root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model...
+(Worker_TP2_EP2 pid=245) INFO 12-01 02:17:38 [model_runner_v1.py:4005] Starting to load model /root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model...
+(Worker_TP1_EP1 pid=225) INFO 12-01 02:17:38 [model_runner_v1.py:4005] Starting to load model /root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model...
+(Worker_TP4_EP4 pid=319) INFO 12-01 02:17:38 [model_runner_v1.py:4005] Starting to load model /root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model...
+(Worker_TP5_EP5 pid=375) INFO 12-01 02:17:38 [model_runner_v1.py:4005] Starting to load model /root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model...
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:17:38 [model_runner_v1.py:4005] Starting to load model /root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model...
+(Worker_TP7_EP7 pid=451) INFO 12-01 02:17:38 [model_runner_v1.py:4005] Starting to load model /root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model...
+(Worker_TP6_EP6 pid=395) INFO 12-01 02:17:38 [model_runner_v1.py:4005] Starting to load model /root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model...
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:17:39 [interface.py:414] Using default backend AttentionBackendEnum.TORCH_SDPA for vit attention
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:17:39 [mm_encoder_attention.py:375] Using AttentionBackendEnum.TORCH_SDPA for MMEncoderAttention.
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:17:40 [modelslim_config.py:615] Using the vLLM Ascend modelslim Quantization now!
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:17:40 [expert_map_manager.py:245] [EP Rank 0/8] Expert parallelism is enabled. Expert placement strategy: linear. Local/global number of experts: 48/384. Experts local to global index map: 0->0, 1->1, 2->2, 3->3, 4->4, 5->5, 6->6, 7->7, 8->8, 9->9, 10->10, 11->11, 12->12, 13->13, 14->14, 15->15, 16->16, 17->17, 18->18, 19->19, 20->20, 21->21, 22->22, 23->23, 24->24, 25->25, 26->26, 27->27, 28->28, 29->29, 30->30, 31->31, 32->32, 33->33, 34->34, 35->35, 36->36, 37->37, 38->38, 39->39, 40->40, 41->41, 42->42, 43->43, 44->44, 45->45, 46->46, 47->47.
+(Worker_TP3_EP3 pid=299) INFO 12-01 02:17:55 [compilation.py:1100] Using OOT custom backend for compilation.
+(Worker_TP4_EP4 pid=319) INFO 12-01 02:17:55 [compilation.py:1100] Using OOT custom backend for compilation.
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:17:55 [compilation.py:1100] Using OOT custom backend for compilation.
+(Worker_TP2_EP2 pid=245) INFO 12-01 02:17:55 [compilation.py:1100] Using OOT custom backend for compilation.
+(Worker_TP5_EP5 pid=375) INFO 12-01 02:17:55 [compilation.py:1100] Using OOT custom backend for compilation.
+(Worker_TP1_EP1 pid=225) INFO 12-01 02:17:55 [compilation.py:1100] Using OOT custom backend for compilation.
+(Worker_TP7_EP7 pid=451) INFO 12-01 02:17:55 [compilation.py:1100] Using OOT custom backend for compilation.
+(Worker_TP6_EP6 pid=395) INFO 12-01 02:17:56 [compilation.py:1100] Using OOT custom backend for compilation.
+(Worker_TP4_EP4 pid=319) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(Worker_TP3_EP3 pid=299) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+(Worker_TP7_EP7 pid=451) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'factor', 'beta_fast', 'beta_slow', 'original_max_position_embeddings'}
+(Worker_TP2_EP2 pid=245) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+(Worker_TP5_EP5 pid=375) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'original_max_position_embeddings', 'factor', 'beta_slow'}
+(Worker_TP6_EP6 pid=395) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+(Worker_TP0_EP0 pid=216) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+(Worker_TP1_EP1 pid=225) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'original_max_position_embeddings', 'factor', 'beta_fast', 'beta_slow'}
+(Worker_TP4_EP4 pid=319) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(Worker_TP7_EP7 pid=451) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'factor', 'beta_fast', 'beta_slow', 'original_max_position_embeddings'}
+(Worker_TP3_EP3 pid=299) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+(Worker_TP2_EP2 pid=245) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+(Worker_TP5_EP5 pid=375) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'original_max_position_embeddings', 'factor', 'beta_slow'}
+(Worker_TP6_EP6 pid=395) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+(Worker_TP0_EP0 pid=216) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+(Worker_TP1_EP1 pid=225) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'original_max_position_embeddings', 'factor', 'beta_fast', 'beta_slow'}
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:17:58 [weight_utils.py:867] Filesystem type for checkpoints: XFS. Checkpoint size: 283.55 GiB. Available RAM: 747.03 GiB.
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:   0% Completed | 0/78 [00:00<?, ?it/s]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:   1% Completed | 1/78 [00:06<08:27,  6.60s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:   3% Completed | 2/78 [00:06<03:31,  2.78s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:   5% Completed | 4/78 [00:07<01:41,  1.38s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:   8% Completed | 6/78 [00:14<02:48,  2.34s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:   9% Completed | 7/78 [00:21<04:09,  3.52s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  10% Completed | 8/78 [00:28<05:11,  4.45s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  12% Completed | 9/78 [00:35<05:52,  5.10s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  13% Completed | 10/78 [00:42<06:21,  5.60s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  14% Completed | 11/78 [00:49<06:44,  6.04s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  15% Completed | 12/78 [00:57<07:25,  6.75s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  17% Completed | 13/78 [01:06<07:46,  7.18s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  18% Completed | 14/78 [01:13<07:34,  7.10s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  19% Completed | 15/78 [01:22<08:06,  7.72s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  21% Completed | 16/78 [01:33<08:56,  8.66s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  22% Completed | 17/78 [01:41<08:40,  8.53s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  23% Completed | 18/78 [01:50<08:42,  8.70s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  24% Completed | 19/78 [01:58<08:29,  8.63s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  26% Completed | 20/78 [02:07<08:24,  8.70s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  27% Completed | 21/78 [02:16<08:19,  8.75s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  28% Completed | 22/78 [02:26<08:22,  8.98s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  29% Completed | 23/78 [02:29<06:45,  7.38s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  31% Completed | 24/78 [02:39<07:19,  8.15s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  32% Completed | 25/78 [02:48<07:27,  8.44s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  33% Completed | 26/78 [02:58<07:34,  8.74s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  35% Completed | 27/78 [03:07<07:27,  8.78s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  36% Completed | 28/78 [03:16<07:21,  8.84s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  37% Completed | 29/78 [03:24<07:06,  8.71s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  38% Completed | 30/78 [03:32<06:45,  8.45s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  40% Completed | 31/78 [03:42<07:00,  8.94s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  41% Completed | 32/78 [03:45<05:33,  7.24s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  42% Completed | 33/78 [03:55<05:56,  7.92s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  44% Completed | 34/78 [04:04<06:04,  8.27s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  45% Completed | 35/78 [04:12<05:52,  8.20s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  46% Completed | 36/78 [04:21<06:00,  8.57s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  47% Completed | 37/78 [04:31<05:58,  8.75s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  49% Completed | 38/78 [04:39<05:48,  8.70s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  50% Completed | 39/78 [04:48<05:45,  8.87s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  51% Completed | 40/78 [04:58<05:44,  9.07s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  53% Completed | 41/78 [05:01<04:24,  7.14s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  54% Completed | 42/78 [05:10<04:42,  7.84s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  55% Completed | 43/78 [05:19<04:45,  8.15s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  56% Completed | 44/78 [05:27<04:39,  8.23s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  58% Completed | 45/78 [05:36<04:38,  8.43s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  59% Completed | 46/78 [05:44<04:27,  8.34s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  60% Completed | 47/78 [05:54<04:27,  8.64s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  62% Completed | 48/78 [06:02<04:13,  8.44s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  63% Completed | 49/78 [06:09<03:52,  8.03s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  64% Completed | 50/78 [06:12<03:01,  6.48s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  65% Completed | 51/78 [06:20<03:12,  7.13s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  67% Completed | 52/78 [06:30<03:21,  7.77s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  68% Completed | 53/78 [06:38<03:19,  7.98s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  69% Completed | 54/78 [06:48<03:26,  8.60s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  71% Completed | 55/78 [06:57<03:21,  8.77s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  72% Completed | 56/78 [07:06<03:14,  8.85s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  73% Completed | 57/78 [07:15<03:04,  8.80s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  74% Completed | 58/78 [07:25<03:05,  9.29s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  76% Completed | 59/78 [07:28<02:20,  7.42s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  77% Completed | 60/78 [07:38<02:23,  7.98s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  78% Completed | 61/78 [07:46<02:15,  7.99s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  79% Completed | 62/78 [07:55<02:14,  8.42s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  81% Completed | 63/78 [08:06<02:17,  9.19s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  82% Completed | 64/78 [08:15<02:08,  9.18s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  83% Completed | 65/78 [08:25<02:00,  9.26s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  85% Completed | 66/78 [08:34<01:49,  9.15s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  86% Completed | 67/78 [08:44<01:46,  9.66s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  87% Completed | 68/78 [08:47<01:14,  7.44s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  88% Completed | 69/78 [08:56<01:11,  7.91s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  90% Completed | 70/78 [09:04<01:03,  7.96s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  91% Completed | 71/78 [09:12<00:57,  8.15s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  92% Completed | 72/78 [09:21<00:50,  8.40s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  94% Completed | 73/78 [09:30<00:42,  8.55s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  95% Completed | 74/78 [09:39<00:33,  8.46s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  96% Completed | 75/78 [09:47<00:25,  8.46s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  97% Completed | 76/78 [09:57<00:17,  8.83s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards:  99% Completed | 77/78 [10:00<00:07,  7.25s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards: 100% Completed | 78/78 [10:04<00:00,  6.10s/it]
+(Worker_TP0_EP0 pid=216) Loading safetensors checkpoint shards: 100% Completed | 78/78 [10:04<00:00,  7.75s/it]
+(Worker_TP0_EP0 pid=216) 
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:28:02 [default_loader.py:430] Loading weights took 604.34 seconds
+[W1201 02:28:05.255886256 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+[W1201 02:28:05.294239161 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+[W1201 02:28:05.334002841 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+[W1201 02:28:05.336514937 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+[W1201 02:28:05.586042435 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+[W1201 02:28:05.628345002 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+can not use command: npu-smi info
+[W1201 02:28:05.684689200 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+can not use command: npu-smi info
+can not use command: npu-smi info
+can not use command: npu-smi info
+can not use command: npu-smi info
+[W1201 02:28:05.011985999 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+can not use command: npu-smi info
+can not use command: npu-smi info
+can not use command: npu-smi info
+INFO 12-01 02:28:07 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:28:07 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:28:07 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:28:07 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:28:08 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-01 02:28:08 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:28:08 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:28:08 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:28:08 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:28:08 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:28:08 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:28:08 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:28:08 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:28:08 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:28:08 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:28:08 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:28:08 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:28:08 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-01 02:28:08 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-01 02:28:08 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-01 02:28:08 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:28:08 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:28:08 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:28:08 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:28:08 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:28:08 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:28:08 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:28:08 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:28:08 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-01 02:28:08 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:28:08 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:28:08 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:28:08 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:28:08 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-01 02:28:08 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+INFO 12-01 02:28:09 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-01 02:28:09 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-01 02:28:09 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-01 02:28:09 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-01 02:28:09 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+(Worker_TP0_EP0 pid=216) /usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:97: SyntaxWarning: invalid escape sequence '\h'
+(Worker_TP0_EP0 pid=216)   gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+(Worker_TP7_EP7 pid=451) /usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:97: SyntaxWarning: invalid escape sequence '\h'
+(Worker_TP7_EP7 pid=451)   gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+(Worker_TP3_EP3 pid=299) /usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:97: SyntaxWarning: invalid escape sequence '\h'
+(Worker_TP3_EP3 pid=299)   gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+(Worker_TP0_EP0 pid=216) /usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:157: SyntaxWarning: invalid escape sequence '\h'
+(Worker_TP0_EP0 pid=216)   gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+(Worker_TP5_EP5 pid=375) /usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:97: SyntaxWarning: invalid escape sequence '\h'
+(Worker_TP5_EP5 pid=375)   gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+(Worker_TP7_EP7 pid=451) /usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:157: SyntaxWarning: invalid escape sequence '\h'
+(Worker_TP7_EP7 pid=451)   gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+(Worker_TP3_EP3 pid=299) /usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:157: SyntaxWarning: invalid escape sequence '\h'
+(Worker_TP3_EP3 pid=299)   gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+(Worker_TP5_EP5 pid=375) /usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:157: SyntaxWarning: invalid escape sequence '\h'
+(Worker_TP5_EP5 pid=375)   gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+(Worker_TP4_EP4 pid=319) /usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:97: SyntaxWarning: invalid escape sequence '\h'
+(Worker_TP4_EP4 pid=319)   gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+(Worker_TP6_EP6 pid=395) /usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:97: SyntaxWarning: invalid escape sequence '\h'
+(Worker_TP6_EP6 pid=395)   gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+(Worker_TP4_EP4 pid=319) /usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:157: SyntaxWarning: invalid escape sequence '\h'
+(Worker_TP4_EP4 pid=319)   gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+(Worker_TP6_EP6 pid=395) /usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:157: SyntaxWarning: invalid escape sequence '\h'
+(Worker_TP6_EP6 pid=395)   gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+(Worker_TP5_EP5 pid=375) INFO 12-01 02:28:21 [model_runner_v1.py:4092] Loading model weights took 37.4330 GB
+(Worker_TP5_EP5 pid=375) INFO 12-01 02:28:21 [model_runner_v1.py:4145] Model runner load_model total time: 642.58 seconds
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:28:21 [model_runner_v1.py:4092] Loading model weights took 37.4330 GB
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:28:21 [model_runner_v1.py:4145] Model runner load_model total time: 642.59 seconds
+(Worker_TP7_EP7 pid=451) INFO 12-01 02:28:22 [model_runner_v1.py:4092] Loading model weights took 37.4330 GB
+(Worker_TP7_EP7 pid=451) INFO 12-01 02:28:22 [model_runner_v1.py:4145] Model runner load_model total time: 643.09 seconds
+(Worker_TP2_EP2 pid=245) INFO 12-01 02:28:22 [model_runner_v1.py:4092] Loading model weights took 37.4330 GB
+(Worker_TP2_EP2 pid=245) INFO 12-01 02:28:22 [model_runner_v1.py:4145] Model runner load_model total time: 643.13 seconds
+(Worker_TP4_EP4 pid=319) INFO 12-01 02:28:22 [model_runner_v1.py:4092] Loading model weights took 37.4330 GB
+(Worker_TP4_EP4 pid=319) INFO 12-01 02:28:22 [model_runner_v1.py:4145] Model runner load_model total time: 643.17 seconds
+(Worker_TP6_EP6 pid=395) INFO 12-01 02:28:22 [model_runner_v1.py:4092] Loading model weights took 37.4330 GB
+(Worker_TP6_EP6 pid=395) INFO 12-01 02:28:22 [model_runner_v1.py:4145] Model runner load_model total time: 643.19 seconds
+(Worker_TP3_EP3 pid=299) INFO 12-01 02:28:22 [model_runner_v1.py:4092] Loading model weights took 37.4330 GB
+(Worker_TP3_EP3 pid=299) INFO 12-01 02:28:22 [model_runner_v1.py:4145] Model runner load_model total time: 643.28 seconds
+(Worker_TP1_EP1 pid=225) INFO 12-01 02:28:22 [model_runner_v1.py:4092] Loading model weights took 37.4330 GB
+(Worker_TP1_EP1 pid=225) INFO 12-01 02:28:22 [model_runner_v1.py:4145] Model runner load_model total time: 643.29 seconds
+(Worker_TP5_EP5 pid=375) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'original_max_position_embeddings', 'factor', 'beta_slow'}
+(Worker_TP6_EP6 pid=395) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+(Worker_TP4_EP4 pid=319) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(Worker_TP3_EP3 pid=299) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+(Worker_TP2_EP2 pid=245) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+(Worker_TP7_EP7 pid=451) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'factor', 'beta_fast', 'beta_slow', 'original_max_position_embeddings'}
+(Worker_TP1_EP1 pid=225) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'original_max_position_embeddings', 'factor', 'beta_fast', 'beta_slow'}
+(Worker_TP5_EP5 pid=375) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'original_max_position_embeddings', 'factor', 'beta_slow'}
+(Worker_TP4_EP4 pid=319) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(Worker_TP6_EP6 pid=395) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+(Worker_TP0_EP0 pid=216) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+(Worker_TP3_EP3 pid=299) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+(Worker_TP2_EP2 pid=245) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+(Worker_TP7_EP7 pid=451) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'factor', 'beta_fast', 'beta_slow', 'original_max_position_embeddings'}
+(Worker_TP1_EP1 pid=225) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'original_max_position_embeddings', 'factor', 'beta_fast', 'beta_slow'}
+(Worker_TP0_EP0 pid=216) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+(Worker_TP5_EP5 pid=375) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'original_max_position_embeddings', 'factor', 'beta_slow'}
+(Worker_TP4_EP4 pid=319) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(Worker_TP6_EP6 pid=395) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+(Worker_TP2_EP2 pid=245) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+(Worker_TP3_EP3 pid=299) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+(Worker_TP7_EP7 pid=451) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'factor', 'beta_fast', 'beta_slow', 'original_max_position_embeddings'}
+(Worker_TP1_EP1 pid=225) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'original_max_position_embeddings', 'factor', 'beta_fast', 'beta_slow'}
+(Worker_TP0_EP0 pid=216) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+(Worker_TP3_EP3 pid=299) /usr/local/python3.12.13/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2056: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS="+dynamo" for a DEBUG stack trace.
+(Worker_TP3_EP3 pid=299)   torch._dynamo.utils.warn_once(msg)
+(Worker_TP1_EP1 pid=225) /usr/local/python3.12.13/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2056: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS="+dynamo" for a DEBUG stack trace.
+(Worker_TP1_EP1 pid=225)   torch._dynamo.utils.warn_once(msg)
+(Worker_TP2_EP2 pid=245) /usr/local/python3.12.13/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2056: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS="+dynamo" for a DEBUG stack trace.
+(Worker_TP2_EP2 pid=245)   torch._dynamo.utils.warn_once(msg)
+(Worker_TP4_EP4 pid=319) /usr/local/python3.12.13/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2056: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS="+dynamo" for a DEBUG stack trace.
+(Worker_TP4_EP4 pid=319)   torch._dynamo.utils.warn_once(msg)
+(Worker_TP0_EP0 pid=216) /usr/local/python3.12.13/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2056: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS="+dynamo" for a DEBUG stack trace.
+(Worker_TP0_EP0 pid=216)   torch._dynamo.utils.warn_once(msg)
+(Worker_TP5_EP5 pid=375) /usr/local/python3.12.13/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2056: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS="+dynamo" for a DEBUG stack trace.
+(Worker_TP5_EP5 pid=375)   torch._dynamo.utils.warn_once(msg)
+(Worker_TP7_EP7 pid=451) /usr/local/python3.12.13/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2056: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS="+dynamo" for a DEBUG stack trace.
+(Worker_TP7_EP7 pid=451)   torch._dynamo.utils.warn_once(msg)
+(Worker_TP6_EP6 pid=395) /usr/local/python3.12.13/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2056: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS="+dynamo" for a DEBUG stack trace.
+(Worker_TP6_EP6 pid=395)   torch._dynamo.utils.warn_once(msg)
+(Worker_TP3_EP3 pid=299) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+(Worker_TP3_EP3 pid=299) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+(Worker_TP3_EP3 pid=299) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+(Worker_TP3_EP3 pid=299) INFO 12-01 02:28:29 [compiler_interface.py:248] AscendCompiler hash factors: {'torch_npu_version': '2.10.0.post4', 'enable_npugraph_ex': False, 'enable_static_kernel': False}
+(Worker_TP3_EP3 pid=299) WARNING 12-01 02:28:29 [backends.py:1053] Failed to read file <frozen os>
+(Worker_TP7_EP7 pid=451) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'factor', 'beta_fast', 'beta_slow', 'original_max_position_embeddings'}
+(Worker_TP7_EP7 pid=451) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'factor', 'beta_fast', 'beta_slow', 'original_max_position_embeddings'}
+(Worker_TP7_EP7 pid=451) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'factor', 'beta_fast', 'beta_slow', 'original_max_position_embeddings'}
+(Worker_TP7_EP7 pid=451) INFO 12-01 02:28:29 [compiler_interface.py:248] AscendCompiler hash factors: {'torch_npu_version': '2.10.0.post4', 'enable_npugraph_ex': False, 'enable_static_kernel': False}
+(Worker_TP7_EP7 pid=451) WARNING 12-01 02:28:29 [backends.py:1053] Failed to read file <frozen os>
+(Worker_TP2_EP2 pid=245) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+(Worker_TP2_EP2 pid=245) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+(Worker_TP2_EP2 pid=245) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+(Worker_TP2_EP2 pid=245) INFO 12-01 02:28:29 [compiler_interface.py:248] AscendCompiler hash factors: {'torch_npu_version': '2.10.0.post4', 'enable_npugraph_ex': False, 'enable_static_kernel': False}
+(Worker_TP2_EP2 pid=245) WARNING 12-01 02:28:29 [backends.py:1053] Failed to read file <frozen os>
+(Worker_TP1_EP1 pid=225) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'original_max_position_embeddings', 'factor', 'beta_fast', 'beta_slow'}
+(Worker_TP1_EP1 pid=225) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'original_max_position_embeddings', 'factor', 'beta_fast', 'beta_slow'}
+(Worker_TP1_EP1 pid=225) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'original_max_position_embeddings', 'factor', 'beta_fast', 'beta_slow'}
+(Worker_TP1_EP1 pid=225) INFO 12-01 02:28:29 [compiler_interface.py:248] AscendCompiler hash factors: {'torch_npu_version': '2.10.0.post4', 'enable_npugraph_ex': False, 'enable_static_kernel': False}
+(Worker_TP1_EP1 pid=225) WARNING 12-01 02:28:29 [backends.py:1053] Failed to read file <frozen os>
+(Worker_TP0_EP0 pid=216) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+(Worker_TP0_EP0 pid=216) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+(Worker_TP0_EP0 pid=216) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'beta_fast', 'original_max_position_embeddings', 'factor'}
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:28:29 [compiler_interface.py:248] AscendCompiler hash factors: {'torch_npu_version': '2.10.0.post4', 'enable_npugraph_ex': False, 'enable_static_kernel': False}
+(Worker_TP0_EP0 pid=216) WARNING 12-01 02:28:29 [backends.py:1053] Failed to read file <frozen os>
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:28:29 [backends.py:1094] Using cache directory: /workspace/cache/vllm/torch_compile_cache/157eaf2d5a/rank_0_0/backbone for vLLM's torch.compile
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:28:29 [backends.py:1155] Dynamo bytecode transform time: 5.79 s
+(Worker_TP4_EP4 pid=319) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(Worker_TP4_EP4 pid=319) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(Worker_TP4_EP4 pid=319) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(Worker_TP4_EP4 pid=319) INFO 12-01 02:28:29 [compiler_interface.py:248] AscendCompiler hash factors: {'torch_npu_version': '2.10.0.post4', 'enable_npugraph_ex': False, 'enable_static_kernel': False}
+(Worker_TP4_EP4 pid=319) WARNING 12-01 02:28:29 [backends.py:1053] Failed to read file <frozen os>
+(Worker_TP5_EP5 pid=375) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'original_max_position_embeddings', 'factor', 'beta_slow'}
+(Worker_TP5_EP5 pid=375) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'original_max_position_embeddings', 'factor', 'beta_slow'}
+(Worker_TP5_EP5 pid=375) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'original_max_position_embeddings', 'factor', 'beta_slow'}
+(Worker_TP5_EP5 pid=375) INFO 12-01 02:28:29 [compiler_interface.py:248] AscendCompiler hash factors: {'torch_npu_version': '2.10.0.post4', 'enable_npugraph_ex': False, 'enable_static_kernel': False}
+(Worker_TP5_EP5 pid=375) WARNING 12-01 02:28:29 [backends.py:1053] Failed to read file <frozen os>
+(Worker_TP6_EP6 pid=395) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+(Worker_TP6_EP6 pid=395) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+(Worker_TP6_EP6 pid=395) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'original_max_position_embeddings', 'factor'}
+(Worker_TP6_EP6 pid=395) INFO 12-01 02:28:29 [compiler_interface.py:248] AscendCompiler hash factors: {'torch_npu_version': '2.10.0.post4', 'enable_npugraph_ex': False, 'enable_static_kernel': False}
+(Worker_TP6_EP6 pid=395) WARNING 12-01 02:28:29 [backends.py:1053] Failed to read file <frozen os>
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:28:37 [backends.py:393] Compiling a graph for compile range (1, 8192) takes 7.65 s
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:28:40 [decorators.py:708] saved AOT compiled function to /workspace/cache/vllm/torch_compile_cache/torch_aot_compile/f20444a769b4135dfdd9da51bf0c4a6974bd7fb5d987273bd1878120108445d4/rank_0_0/model
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:28:40 [monitor.py:53] torch.compile took 16.44 s in total
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:28:41 [monitor.py:81] Initial profiling/warmup run took 1.35 s
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:28:41 [gpu_model_runner.py:6465] Encoder cache will be initialized with a budget of 8192 tokens, and profiled with 7 image items of the maximum feature size.
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:28:48 [worker.py:628] Available KV cache memory: 8.00 GiB
+(EngineCore pid=199) INFO 12-01 02:28:49 [kv_cache_utils.py:2235] GPU KV cache size: 181,976 tokens
+(EngineCore pid=199) INFO 12-01 02:28:49 [kv_cache_utils.py:2236] Maximum concurrency for 8,192 tokens per request: 22.21x
+(Worker_TP4_EP4 pid=319) INFO 12-01 02:28:50 [kernel_warmup.py:44] Starting Triton kernel warmup.
+(Worker_TP2_EP2 pid=245) INFO 12-01 02:28:50 [kernel_warmup.py:44] Starting Triton kernel warmup.
+(Worker_TP4_EP4 pid=319) INFO 12-01 02:28:50 [kernel_warmup.py:36] rejection_sampler Triton warmup complete in 0.000s.
+(Worker_TP5_EP5 pid=375) INFO 12-01 02:28:50 [kernel_warmup.py:44] Starting Triton kernel warmup.
+(Worker_TP7_EP7 pid=451) INFO 12-01 02:28:50 [kernel_warmup.py:44] Starting Triton kernel warmup.
+(Worker_TP2_EP2 pid=245) INFO 12-01 02:28:50 [kernel_warmup.py:36] rejection_sampler Triton warmup complete in 0.000s.
+(Worker_TP5_EP5 pid=375) INFO 12-01 02:28:50 [kernel_warmup.py:36] rejection_sampler Triton warmup complete in 0.000s.
+(Worker_TP7_EP7 pid=451) INFO 12-01 02:28:50 [kernel_warmup.py:36] rejection_sampler Triton warmup complete in 0.000s.
+(Worker_TP1_EP1 pid=225) INFO 12-01 02:28:50 [kernel_warmup.py:44] Starting Triton kernel warmup.
+(Worker_TP3_EP3 pid=299) INFO 12-01 02:28:50 [kernel_warmup.py:44] Starting Triton kernel warmup.
+(Worker_TP1_EP1 pid=225) INFO 12-01 02:28:50 [kernel_warmup.py:36] rejection_sampler Triton warmup complete in 0.000s.
+(Worker_TP6_EP6 pid=395) INFO 12-01 02:28:50 [kernel_warmup.py:44] Starting Triton kernel warmup.
+(Worker_TP3_EP3 pid=299) INFO 12-01 02:28:50 [kernel_warmup.py:36] rejection_sampler Triton warmup complete in 0.000s.
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:28:50 [kernel_warmup.py:44] Starting Triton kernel warmup.
+(Worker_TP6_EP6 pid=395) INFO 12-01 02:28:50 [kernel_warmup.py:36] rejection_sampler Triton warmup complete in 0.000s.
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:28:50 [kernel_warmup.py:36] rejection_sampler Triton warmup complete in 0.000s.
+(Worker_TP5_EP5 pid=375) [WARNING] AutoBlockify disabled for kernel 'token_bin_counts_and_mask_kernel'. Unsafe ops: atomic operations. Enabling may cause correctness issues. To force enable: set has_auto_blockify_blacklist_op=False.
+(Worker_TP5_EP5 pid=375) INFO 12-01 02:28:56 [kernel_warmup.py:36] penalties Triton warmup complete in 6.077s.
+(Worker_TP5_EP5 pid=375) INFO 12-01 02:28:56 [kernel_warmup.py:36] rms Triton warmup complete in 0.000s.
+(Worker_TP0_EP0 pid=216) [WARNING] AutoBlockify disabled for kernel 'token_bin_counts_and_mask_kernel'. Unsafe ops: atomic operations. Enabling may cause correctness issues. To force enable: set has_auto_blockify_blacklist_op=False.
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:28:56 [kernel_warmup.py:36] penalties Triton warmup complete in 6.090s.
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:28:56 [kernel_warmup.py:36] rms Triton warmup complete in 0.000s.
+(Worker_TP2_EP2 pid=245) [WARNING] AutoBlockify disabled for kernel 'token_bin_counts_and_mask_kernel'. Unsafe ops: atomic operations. Enabling may cause correctness issues. To force enable: set has_auto_blockify_blacklist_op=False.
+(Worker_TP2_EP2 pid=245) INFO 12-01 02:28:56 [kernel_warmup.py:36] penalties Triton warmup complete in 6.230s.
+(Worker_TP2_EP2 pid=245) INFO 12-01 02:28:56 [kernel_warmup.py:36] rms Triton warmup complete in 0.000s.
+(Worker_TP1_EP1 pid=225) [WARNING] AutoBlockify disabled for kernel 'token_bin_counts_and_mask_kernel'. Unsafe ops: atomic operations. Enabling may cause correctness issues. To force enable: set has_auto_blockify_blacklist_op=False.
+(Worker_TP1_EP1 pid=225) INFO 12-01 02:28:56 [kernel_warmup.py:36] penalties Triton warmup complete in 6.247s.
+(Worker_TP1_EP1 pid=225) INFO 12-01 02:28:56 [kernel_warmup.py:36] rms Triton warmup complete in 0.000s.
+(Worker_TP4_EP4 pid=319) [WARNING] AutoBlockify disabled for kernel 'token_bin_counts_and_mask_kernel'. Unsafe ops: atomic operations. Enabling may cause correctness issues. To force enable: set has_auto_blockify_blacklist_op=False.
+(Worker_TP4_EP4 pid=319) INFO 12-01 02:28:56 [kernel_warmup.py:36] penalties Triton warmup complete in 6.301s.
+(Worker_TP4_EP4 pid=319) INFO 12-01 02:28:56 [kernel_warmup.py:36] rms Triton warmup complete in 0.000s.
+(Worker_TP7_EP7 pid=451) [WARNING] AutoBlockify disabled for kernel 'token_bin_counts_and_mask_kernel'. Unsafe ops: atomic operations. Enabling may cause correctness issues. To force enable: set has_auto_blockify_blacklist_op=False.
+(Worker_TP7_EP7 pid=451) INFO 12-01 02:28:56 [kernel_warmup.py:36] penalties Triton warmup complete in 6.329s.
+(Worker_TP7_EP7 pid=451) INFO 12-01 02:28:56 [kernel_warmup.py:36] rms Triton warmup complete in 0.000s.
+(Worker_TP3_EP3 pid=299) [WARNING] AutoBlockify disabled for kernel 'token_bin_counts_and_mask_kernel'. Unsafe ops: atomic operations. Enabling may cause correctness issues. To force enable: set has_auto_blockify_blacklist_op=False.
+(Worker_TP3_EP3 pid=299) INFO 12-01 02:28:56 [kernel_warmup.py:36] penalties Triton warmup complete in 6.344s.
+(Worker_TP3_EP3 pid=299) INFO 12-01 02:28:56 [kernel_warmup.py:36] rms Triton warmup complete in 0.000s.
+(Worker_TP6_EP6 pid=395) [WARNING] AutoBlockify disabled for kernel 'token_bin_counts_and_mask_kernel'. Unsafe ops: atomic operations. Enabling may cause correctness issues. To force enable: set has_auto_blockify_blacklist_op=False.
+(Worker_TP6_EP6 pid=395) INFO 12-01 02:28:56 [kernel_warmup.py:36] penalties Triton warmup complete in 6.360s.
+(Worker_TP6_EP6 pid=395) INFO 12-01 02:28:56 [kernel_warmup.py:36] rms Triton warmup complete in 0.000s.
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:29:17 [kernel_warmup.py:36] deepseek_v41_indexer Triton warmup complete in 21.573s.
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:29:17 [kernel_warmup.py:53] Triton kernel warmup finished in 27.663s.
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:29:17 [gpu_model_runner.py:6867] Rank 0: Torch profiler disabled for CUDA graph capture
+(Worker_TP5_EP5 pid=375) INFO 12-01 02:29:17 [kernel_warmup.py:36] deepseek_v41_indexer Triton warmup complete in 21.653s.
+(Worker_TP5_EP5 pid=375) INFO 12-01 02:29:17 [kernel_warmup.py:53] Triton kernel warmup finished in 27.730s.
+(Worker_TP2_EP2 pid=245) INFO 12-01 02:29:18 [kernel_warmup.py:36] deepseek_v41_indexer Triton warmup complete in 22.282s.
+(Worker_TP2_EP2 pid=245) INFO 12-01 02:29:18 [kernel_warmup.py:53] Triton kernel warmup finished in 28.513s.
+(Worker_TP4_EP4 pid=319) INFO 12-01 02:29:18 [kernel_warmup.py:36] deepseek_v41_indexer Triton warmup complete in 22.448s.
+(Worker_TP4_EP4 pid=319) INFO 12-01 02:29:18 [kernel_warmup.py:53] Triton kernel warmup finished in 28.750s.
+(Worker_TP1_EP1 pid=225) INFO 12-01 02:29:18 [kernel_warmup.py:36] deepseek_v41_indexer Triton warmup complete in 22.511s.
+(Worker_TP1_EP1 pid=225) INFO 12-01 02:29:18 [kernel_warmup.py:53] Triton kernel warmup finished in 28.759s.
+(Worker_TP7_EP7 pid=451) INFO 12-01 02:29:19 [kernel_warmup.py:36] deepseek_v41_indexer Triton warmup complete in 22.646s.
+(Worker_TP7_EP7 pid=451) INFO 12-01 02:29:19 [kernel_warmup.py:53] Triton kernel warmup finished in 28.976s.
+(Worker_TP6_EP6 pid=395) INFO 12-01 02:29:19 [kernel_warmup.py:36] deepseek_v41_indexer Triton warmup complete in 22.640s.
+(Worker_TP6_EP6 pid=395) INFO 12-01 02:29:19 [kernel_warmup.py:53] Triton kernel warmup finished in 29.002s.
+(Worker_TP3_EP3 pid=299) INFO 12-01 02:29:19 [kernel_warmup.py:36] deepseek_v41_indexer Triton warmup complete in 22.715s.
+(Worker_TP3_EP3 pid=299) INFO 12-01 02:29:19 [kernel_warmup.py:53] Triton kernel warmup finished in 29.060s.
+(Worker_TP0_EP0 pid=216) Capturing CUDA graphs (decode, FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 1/1 [00:10<00:00, 10.03s/it]Capturing CUDA graphs (decode, FULL): 100%|██████████| 1/1 [00:10<00:00, 10.03s/it]
+(Worker_TP5_EP5 pid=375) INFO 12-01 02:29:28 [worker.py:826] Free memory on device (61.13/61.28 GiB) on startup. Desired GPU memory utilization is (0.85, 52.09 GiB). Actual usage: 37.43 GiB for weights, 3.52 GiB for peak activation, 3.12 GiB for non-torch memory, 0.27 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=8157397708` (7.6 GiB) to fit into requested memory, or `--kv-cache-memory=17863804416` (16.64 GiB) to fully utilize NPU free memory. Current KV cache memory: 8.01 GiB. After warmup: torch reserved memory 46.2 GiB, torch allocated memory 45.71 GiB.
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:29:28 [gpu_model_runner.py:6913] Graph capturing finished in 11 secs, took 0.27 GiB
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:29:28 [worker.py:826] Free memory on device (60.9/61.27 GiB) on startup. Desired GPU memory utilization is (0.85, 52.08 GiB). Actual usage: 37.43 GiB for weights, 3.52 GiB for peak activation, 3.12 GiB for non-torch memory, 0.27 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=8142161408` (7.58 GiB) to fit into requested memory, or `--kv-cache-memory=17608693248` (16.4 GiB) to fully utilize NPU free memory. Current KV cache memory: 8.0 GiB. After warmup: torch reserved memory 46.2 GiB, torch allocated memory 45.71 GiB.
+(Worker_TP7_EP7 pid=451) INFO 12-01 02:29:29 [worker.py:826] Free memory on device (61.13/61.28 GiB) on startup. Desired GPU memory utilization is (0.85, 52.09 GiB). Actual usage: 37.43 GiB for weights, 3.52 GiB for peak activation, 3.12 GiB for non-torch memory, 0.27 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=8158147276` (7.6 GiB) to fit into requested memory, or `--kv-cache-memory=17864553984` (16.64 GiB) to fully utilize NPU free memory. Current KV cache memory: 8.01 GiB. After warmup: torch reserved memory 46.2 GiB, torch allocated memory 45.71 GiB.
+(Worker_TP3_EP3 pid=299) INFO 12-01 02:29:29 [worker.py:826] Free memory on device (61.14/61.28 GiB) on startup. Desired GPU memory utilization is (0.85, 52.09 GiB). Actual usage: 37.43 GiB for weights, 3.52 GiB for peak activation, 3.12 GiB for non-torch memory, 0.27 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=8157319884` (7.6 GiB) to fit into requested memory, or `--kv-cache-memory=17876096512` (16.65 GiB) to fully utilize NPU free memory. Current KV cache memory: 8.01 GiB. After warmup: torch reserved memory 46.2 GiB, torch allocated memory 45.71 GiB.
+(Worker_TP6_EP6 pid=395) INFO 12-01 02:29:29 [worker.py:826] Free memory on device (60.91/61.27 GiB) on startup. Desired GPU memory utilization is (0.85, 52.08 GiB). Actual usage: 37.43 GiB for weights, 3.52 GiB for peak activation, 3.12 GiB for non-torch memory, 0.28 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=8140690944` (7.58 GiB) to fit into requested memory, or `--kv-cache-memory=17621870080` (16.41 GiB) to fully utilize NPU free memory. Current KV cache memory: 8.0 GiB. After warmup: torch reserved memory 46.2 GiB, torch allocated memory 45.71 GiB.
+(Worker_TP1_EP1 pid=225) INFO 12-01 02:29:29 [worker.py:826] Free memory on device (61.14/61.28 GiB) on startup. Desired GPU memory utilization is (0.85, 52.09 GiB). Actual usage: 37.43 GiB for weights, 3.52 GiB for peak activation, 3.12 GiB for non-torch memory, 0.27 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=8156328652` (7.6 GiB) to fit into requested memory, or `--kv-cache-memory=17875310080` (16.65 GiB) to fully utilize NPU free memory. Current KV cache memory: 8.01 GiB. After warmup: torch reserved memory 46.2 GiB, torch allocated memory 45.71 GiB.
+(Worker_TP4_EP4 pid=319) INFO 12-01 02:29:29 [worker.py:826] Free memory on device (60.91/61.27 GiB) on startup. Desired GPU memory utilization is (0.85, 52.08 GiB). Actual usage: 37.43 GiB for weights, 3.52 GiB for peak activation, 3.12 GiB for non-torch memory, 0.27 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=8147330560` (7.59 GiB) to fit into requested memory, or `--kv-cache-memory=17627952640` (16.42 GiB) to fully utilize NPU free memory. Current KV cache memory: 8.0 GiB. After warmup: torch reserved memory 46.2 GiB, torch allocated memory 45.71 GiB.
+(Worker_TP2_EP2 pid=245) INFO 12-01 02:29:29 [worker.py:826] Free memory on device (60.9/61.27 GiB) on startup. Desired GPU memory utilization is (0.85, 52.08 GiB). Actual usage: 37.43 GiB for weights, 3.52 GiB for peak activation, 3.12 GiB for non-torch memory, 0.27 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=8140281344` (7.58 GiB) to fit into requested memory, or `--kv-cache-memory=17609537024` (16.4 GiB) to fully utilize NPU free memory. Current KV cache memory: 8.0 GiB. After warmup: torch reserved memory 46.2 GiB, torch allocated memory 45.71 GiB.
+(EngineCore pid=199) INFO 12-01 02:29:29 [core.py:348] init engine (profile, create kv cache, warmup model) took 67.05 s (compilation: 16.89 s)
+(EngineCore pid=199) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'factor', 'original_max_position_embeddings'}
+(EngineCore pid=199) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_fast', 'beta_slow', 'factor', 'original_max_position_embeddings'}
+(EngineCore pid=199) INFO 12-01 02:29:30 [ascend_config.py:161] Dynamic EPLB is False
+(EngineCore pid=199) INFO 12-01 02:29:30 [ascend_config.py:162] The number of redundant experts is 0
+(EngineCore pid=199) INFO 12-01 02:29:30 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore pid=199) INFO 12-01 02:29:30 [platform.py:863] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(EngineCore pid=199) INFO 12-01 02:29:30 [platform.py:1167] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(EngineCore pid=199) INFO 12-01 02:29:30 [utils.py:1221] Block size is set to 128 if prefix cache or chunked prefill is enabled.
+(EngineCore pid=199) INFO 12-01 02:29:30 [platform.py:1356] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(EngineCore pid=199) INFO 12-01 02:29:30 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=1) INFO 12-01 02:29:30 [api_server.py:678] Supported tasks: ['generate']
+(APIServer pid=1) INFO 12-01 02:29:31 [base.py:235] Multi-modal warmup completed in 0.401s
+(APIServer pid=1) INFO 12-01 02:29:31 [base.py:235] Readonly multi-modal warmup completed in 0.025s
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) [transformers] Unrecognized keys in `rope_parameters` for 'rope_type'='default': {'beta_slow', 'factor', 'beta_fast', 'original_max_position_embeddings'}
+(APIServer pid=1) INFO 12-01 02:29:31 [api_server.py:682] Starting vLLM server on http://127.0.0.1:18561
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:37] Available routes are:
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /docs, Methods: HEAD, GET
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /load, Methods: GET
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /version, Methods: GET
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /health, Methods: GET
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /metrics, Methods: GET
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /tokenize, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /detokenize, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /v1/models, Methods: GET
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /ping, Methods: GET
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /ping, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /invocations, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /v1/responses, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /v1/completions, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /v1/messages, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /generative_scoring, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /v1/completions/render, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:46] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:99] API server: waiting for HTTP server to start
+(APIServer pid=1) INFO:     Started server process [1]
+(APIServer pid=1) INFO:     Waiting for application startup.
+(APIServer pid=1) INFO:     Application startup complete.
+(APIServer pid=1) INFO 12-01 02:29:31 [launcher.py:105] API server: HTTP server started
+(APIServer pid=1) INFO:     127.0.0.1:49804 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=1) INFO:     127.0.0.1:49812 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=1) INFO:     127.0.0.1:49824 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1) INFO:     127.0.0.1:49830 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-01 02:29:51 [loggers.py:310] Engine 000: Avg prompt throughput: 0.6 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(Worker_TP0_EP0 pid=216) INFO 12-01 02:29:53 [acl_graph.py:252] Replaying aclgraph
+(Worker_TP5_EP5 pid=375) [bneck] mode=stock steps=20 dec=17 d2h=53.078 hash=0.445 hp=1731.693 meta=0.002 pad=0.129 route=99.899 total=155.173 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP6_EP6 pid=395) [bneck] mode=stock steps=20 dec=17 d2h=51.717 hash=0.445 hp=1645.329 meta=0.003 pad=0.139 route=2.240 total=56.127 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP4_EP4 pid=319) [bneck] mode=stock steps=20 dec=17 d2h=37.471 hash=0.429 hp=1659.556 meta=0.003 pad=0.133 route=30.153 total=69.822 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP3_EP3 pid=299) [bneck] mode=stock steps=20 dec=17 d2h=40.355 hash=0.432 hp=1638.746 meta=0.002 pad=0.135 route=7.898 total=50.445 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP2_EP2 pid=245) [bneck] mode=stock steps=20 dec=17 d2h=35.983 hash=0.431 hp=1673.077 meta=0.003 pad=0.135 route=45.877 total=84.059 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP0_EP0 pid=216) [bneck] mode=stock steps=20 dec=17 d2h=48.901 hash=0.385 hp=1733.649 meta=0.002 pad=0.139 route=104.535 total=155.369 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP1_EP1 pid=225) [bneck] mode=stock steps=20 dec=17 d2h=44.064 hash=0.432 hp=1655.785 meta=0.003 pad=0.163 route=23.964 total=70.234 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP7_EP7 pid=451) [bneck] mode=stock steps=20 dec=17 d2h=52.812 hash=0.436 hp=1645.674 meta=0.003 pad=0.157 route=2.289 total=57.235 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP6_EP6 pid=395) [bneck] mode=stock steps=40 dec=20 d2h=19.162 hash=0.366 hp=31.922 meta=0.002 pad=0.127 route=1.922 total=21.997 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP3_EP3 pid=299) [bneck] mode=stock steps=40 dec=20 d2h=19.227 hash=0.358 hp=31.924 meta=0.002 pad=0.125 route=1.907 total=22.064 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP4_EP4 pid=319) [bneck] mode=stock steps=40 dec=20 d2h=19.088 hash=0.365 hp=31.921 meta=0.002 pad=0.125 route=1.896 total=21.912 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP5_EP5 pid=375) [bneck] mode=stock steps=40 dec=20 d2h=19.190 hash=0.350 hp=31.927 meta=0.002 pad=0.123 route=1.897 total=22.009 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP2_EP2 pid=245) [bneck] mode=stock steps=40 dec=20 d2h=19.129 hash=0.360 hp=31.921 meta=0.002 pad=0.124 route=1.916 total=21.976 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP7_EP7 pid=451) [bneck] mode=stock steps=40 dec=20 d2h=18.460 hash=0.372 hp=31.853 meta=0.002 pad=0.136 route=1.929 total=21.313 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP1_EP1 pid=225) [bneck] mode=stock steps=40 dec=20 d2h=17.916 hash=0.362 hp=31.924 meta=0.002 pad=0.156 route=1.934 total=20.766 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP0_EP0 pid=216) [bneck] mode=stock steps=40 dec=20 d2h=18.633 hash=0.345 hp=31.919 meta=0.002 pad=0.136 route=2.153 total=21.504 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP4_EP4 pid=319) [bneck] mode=stock steps=60 dec=20 d2h=19.204 hash=0.360 hp=31.979 meta=0.002 pad=0.123 route=1.903 total=22.027 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP7_EP7 pid=451) [bneck] mode=stock steps=60 dec=20 d2h=19.284 hash=0.357 hp=31.977 meta=0.002 pad=0.124 route=1.899 total=22.107 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP5_EP5 pid=375) [bneck] mode=stock steps=60 dec=20 d2h=19.294 hash=0.351 hp=31.977 meta=0.002 pad=0.122 route=1.903 total=22.116 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP3_EP3 pid=299) [bneck] mode=stock steps=60 dec=20 d2h=19.084 hash=0.366 hp=32.016 meta=0.002 pad=0.124 route=1.911 total=21.930 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP2_EP2 pid=245) [bneck] mode=stock steps=60 dec=20 d2h=19.189 hash=0.359 hp=31.987 meta=0.002 pad=0.127 route=1.913 total=22.022 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP6_EP6 pid=395) [bneck] mode=stock steps=60 dec=20 d2h=19.117 hash=0.372 hp=31.996 meta=0.002 pad=0.127 route=1.907 total=22.003 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP1_EP1 pid=225) [bneck] mode=stock steps=60 dec=20 d2h=18.008 hash=0.362 hp=31.979 meta=0.002 pad=0.154 route=1.930 total=20.853 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP0_EP0 pid=216) [bneck] mode=stock steps=60 dec=20 d2h=18.724 hash=0.345 hp=31.982 meta=0.002 pad=0.135 route=2.139 total=21.582 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP3_EP3 pid=299) [bneck] mode=stock steps=80 dec=20 d2h=18.638 hash=0.379 hp=31.968 meta=0.002 pad=0.129 route=1.907 total=21.470 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP5_EP5 pid=375) [bneck] mode=stock steps=80 dec=20 d2h=19.285 hash=0.348 hp=31.970 meta=0.002 pad=0.124 route=1.902 total=22.097 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP2_EP2 pid=245) [bneck] mode=stock steps=80 dec=20 d2h=19.133 hash=0.363 hp=31.960 meta=0.002 pad=0.133 route=1.949 total=21.978 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP7_EP7 pid=451) [bneck] mode=stock steps=80 dec=20 d2h=19.295 hash=0.355 hp=31.972 meta=0.002 pad=0.125 route=1.888 total=22.099 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP4_EP4 pid=319) [bneck] mode=stock steps=80 dec=20 d2h=19.173 hash=0.361 hp=31.975 meta=0.002 pad=0.126 route=1.898 total=21.984 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP6_EP6 pid=395) [bneck] mode=stock steps=80 dec=20 d2h=19.049 hash=0.381 hp=31.967 meta=0.002 pad=0.134 route=1.881 total=21.856 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP1_EP1 pid=225) [bneck] mode=stock steps=80 dec=20 d2h=18.000 hash=0.358 hp=31.969 meta=0.002 pad=0.155 route=1.935 total=20.846 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP0_EP0 pid=216) [bneck] mode=stock steps=80 dec=20 d2h=18.709 hash=0.340 hp=31.975 meta=0.002 pad=0.135 route=2.137 total=21.586 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP7_EP7 pid=451) [bneck] mode=stock steps=100 dec=20 d2h=19.231 hash=0.356 hp=31.896 meta=0.002 pad=0.124 route=1.871 total=22.015 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP2_EP2 pid=245) [bneck] mode=stock steps=100 dec=20 d2h=19.339 hash=0.350 hp=31.894 meta=0.002 pad=0.122 route=1.871 total=22.118 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP5_EP5 pid=375) [bneck] mode=stock steps=100 dec=20 d2h=19.239 hash=0.344 hp=31.894 meta=0.002 pad=0.122 route=1.870 total=22.009 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP4_EP4 pid=319) [bneck] mode=stock steps=100 dec=20 d2h=19.093 hash=0.362 hp=31.898 meta=0.002 pad=0.125 route=1.865 total=21.864 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP6_EP6 pid=395) [bneck] mode=stock steps=100 dec=20 d2h=19.069 hash=0.371 hp=31.889 meta=0.002 pad=0.128 route=1.870 total=21.843 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP3_EP3 pid=299) [bneck] mode=stock steps=100 dec=20 d2h=18.508 hash=0.383 hp=31.993 meta=0.002 pad=0.127 route=1.862 total=21.298 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP0_EP0 pid=216) [bneck] mode=stock steps=100 dec=20 d2h=19.030 hash=0.346 hp=31.875 meta=0.002 pad=0.125 route=2.094 total=21.821 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP1_EP1 pid=225) [bneck] mode=stock steps=100 dec=20 d2h=17.951 hash=0.358 hp=31.895 meta=0.002 pad=0.155 route=1.933 total=20.754 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP2_EP2 pid=245) [bneck] mode=stock steps=120 dec=20 d2h=19.421 hash=0.349 hp=31.854 meta=0.002 pad=0.122 route=1.831 total=22.118 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP4_EP4 pid=319) [bneck] mode=stock steps=120 dec=20 d2h=19.199 hash=0.357 hp=31.852 meta=0.002 pad=0.125 route=1.831 total=21.892 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP5_EP5 pid=375) [bneck] mode=stock steps=120 dec=20 d2h=19.325 hash=0.341 hp=31.864 meta=0.002 pad=0.122 route=1.835 total=22.013 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP7_EP7 pid=451) [bneck] mode=stock steps=120 dec=20 d2h=19.316 hash=0.356 hp=31.857 meta=0.002 pad=0.123 route=1.841 total=22.020 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP0_EP0 pid=216) [bneck] mode=stock steps=120 dec=20 d2h=19.050 hash=0.350 hp=31.856 meta=0.002 pad=0.125 route=2.022 total=21.773 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP3_EP3 pid=299) [bneck] mode=stock steps=120 dec=20 d2h=19.081 hash=0.361 hp=31.771 meta=0.002 pad=0.127 route=1.834 total=21.785 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP6_EP6 pid=395) [bneck] mode=stock steps=120 dec=20 d2h=19.151 hash=0.366 hp=31.870 meta=0.002 pad=0.129 route=1.848 total=21.851 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP1_EP1 pid=225) [bneck] mode=stock steps=120 dec=20 d2h=17.981 hash=0.359 hp=31.861 meta=0.002 pad=0.155 route=1.859 total=20.700 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP4_EP4 pid=319) [bneck] mode=stock steps=140 dec=20 d2h=19.169 hash=0.358 hp=31.806 meta=0.002 pad=0.124 route=1.828 total=21.856 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP5_EP5 pid=375) [bneck] mode=stock steps=140 dec=20 d2h=19.238 hash=0.342 hp=31.806 meta=0.002 pad=0.124 route=1.834 total=21.927 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP7_EP7 pid=451) [bneck] mode=stock steps=140 dec=20 d2h=19.224 hash=0.355 hp=31.809 meta=0.002 pad=0.124 route=1.836 total=21.924 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP2_EP2 pid=245) [bneck] mode=stock steps=140 dec=20 d2h=19.322 hash=0.349 hp=31.807 meta=0.002 pad=0.123 route=1.824 total=22.008 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP0_EP0 pid=216) [bneck] mode=stock steps=140 dec=20 d2h=19.049 hash=0.345 hp=31.806 meta=0.002 pad=0.125 route=2.021 total=21.764 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP6_EP6 pid=395) [bneck] mode=stock steps=140 dec=20 d2h=19.008 hash=0.391 hp=31.800 meta=0.002 pad=0.140 route=1.788 total=21.691 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP3_EP3 pid=299) [bneck] mode=stock steps=140 dec=20 d2h=18.309 hash=0.360 hp=31.810 meta=0.002 pad=0.145 route=1.841 total=21.010 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP1_EP1 pid=225) [bneck] mode=stock steps=140 dec=20 d2h=17.916 hash=0.358 hp=31.809 meta=0.002 pad=0.154 route=1.854 total=20.626 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP2_EP2 pid=245) [bneck] mode=stock steps=160 dec=20 d2h=19.091 hash=0.368 hp=32.091 meta=0.002 pad=0.122 route=1.925 total=21.891 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP7_EP7 pid=451) [bneck] mode=stock steps=160 dec=20 d2h=19.342 hash=0.354 hp=32.060 meta=0.002 pad=0.123 route=1.943 total=22.187 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP4_EP4 pid=319) [bneck] mode=stock steps=160 dec=20 d2h=19.282 hash=0.357 hp=32.067 meta=0.002 pad=0.124 route=1.922 total=22.067 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP5_EP5 pid=375) [bneck] mode=stock steps=160 dec=20 d2h=19.401 hash=0.341 hp=32.062 meta=0.002 pad=0.122 route=1.940 total=22.196 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP1_EP1 pid=225) [bneck] mode=stock steps=160 dec=20 d2h=18.018 hash=0.357 hp=32.064 meta=0.002 pad=0.153 route=1.953 total=20.828 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP0_EP0 pid=216) [bneck] mode=stock steps=160 dec=20 d2h=19.092 hash=0.348 hp=32.061 meta=0.002 pad=0.123 route=2.124 total=21.931 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP6_EP6 pid=395) [bneck] mode=stock steps=160 dec=20 d2h=19.212 hash=0.389 hp=32.062 meta=0.002 pad=0.138 route=1.889 total=21.997 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP3_EP3 pid=299) [bneck] mode=stock steps=160 dec=20 d2h=18.449 hash=0.356 hp=32.063 meta=0.002 pad=0.144 route=1.942 total=21.251 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP5_EP5 pid=375) [bneck] mode=stock steps=180 dec=20 d2h=19.214 hash=0.340 hp=31.753 meta=0.002 pad=0.123 route=1.836 total=21.897 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP4_EP4 pid=319) [bneck] mode=stock steps=180 dec=20 d2h=19.071 hash=0.359 hp=31.760 meta=0.002 pad=0.125 route=1.826 total=21.756 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP2_EP2 pid=245) [bneck] mode=stock steps=180 dec=20 d2h=19.360 hash=0.344 hp=31.730 meta=0.002 pad=0.121 route=1.815 total=22.030 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP7_EP7 pid=451) [bneck] mode=stock steps=180 dec=20 d2h=19.201 hash=0.354 hp=31.762 meta=0.002 pad=0.124 route=1.833 total=21.892 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP3_EP3 pid=299) [bneck] mode=stock steps=180 dec=20 d2h=18.227 hash=0.356 hp=31.760 meta=0.002 pad=0.145 route=1.846 total=20.928 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP6_EP6 pid=395) [bneck] mode=stock steps=180 dec=20 d2h=19.114 hash=0.389 hp=31.756 meta=0.002 pad=0.135 route=1.789 total=21.796 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP1_EP1 pid=225) [bneck] mode=stock steps=180 dec=20 d2h=17.844 hash=0.357 hp=31.756 meta=0.002 pad=0.153 route=1.860 total=20.559 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP0_EP0 pid=216) [bneck] mode=stock steps=180 dec=20 d2h=19.015 hash=0.345 hp=31.779 meta=0.002 pad=0.123 route=2.014 total=21.724 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP2_EP2 pid=245) [bneck] mode=stock steps=200 dec=20 d2h=19.489 hash=0.343 hp=31.877 meta=0.002 pad=0.120 route=1.814 total=22.188 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP4_EP4 pid=319) [bneck] mode=stock steps=200 dec=20 d2h=19.146 hash=0.359 hp=31.880 meta=0.002 pad=0.124 route=1.822 total=21.851 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP5_EP5 pid=375) [bneck] mode=stock steps=200 dec=20 d2h=19.320 hash=0.341 hp=31.879 meta=0.002 pad=0.122 route=1.859 total=22.031 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP7_EP7 pid=451) [bneck] mode=stock steps=200 dec=20 d2h=19.188 hash=0.356 hp=31.959 meta=0.002 pad=0.123 route=1.822 total=21.898 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP1_EP1 pid=225) [bneck] mode=stock steps=200 dec=20 d2h=17.928 hash=0.356 hp=31.882 meta=0.002 pad=0.153 route=1.863 total=20.671 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP3_EP3 pid=299) [bneck] mode=stock steps=200 dec=20 d2h=18.335 hash=0.356 hp=31.882 meta=0.002 pad=0.144 route=1.859 total=21.077 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP0_EP0 pid=216) [bneck] mode=stock steps=200 dec=20 d2h=19.138 hash=0.343 hp=31.859 meta=0.002 pad=0.122 route=2.041 total=21.868 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP6_EP6 pid=395) [bneck] mode=stock steps=200 dec=20 d2h=19.224 hash=0.390 hp=31.877 meta=0.002 pad=0.138 route=1.791 total=21.938 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP5_EP5 pid=375) [bneck] mode=stock steps=220 dec=20 d2h=19.420 hash=0.341 hp=31.944 meta=0.002 pad=0.121 route=1.847 total=22.120 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP7_EP7 pid=451) [bneck] mode=stock steps=220 dec=20 d2h=19.346 hash=0.355 hp=31.860 meta=0.002 pad=0.123 route=1.847 total=22.050 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP2_EP2 pid=245) [bneck] mode=stock steps=220 dec=20 d2h=19.547 hash=0.342 hp=31.943 meta=0.002 pad=0.121 route=1.851 total=22.248 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP4_EP4 pid=319) [bneck] mode=stock steps=220 dec=20 d2h=19.106 hash=0.358 hp=31.939 meta=0.002 pad=0.124 route=1.957 total=21.909 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP1_EP1 pid=225) [bneck] mode=stock steps=220 dec=20 d2h=18.230 hash=0.360 hp=31.907 meta=0.002 pad=0.149 route=1.862 total=20.951 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP3_EP3 pid=299) [bneck] mode=stock steps=220 dec=20 d2h=18.404 hash=0.355 hp=31.944 meta=0.002 pad=0.144 route=1.884 total=21.139 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP0_EP0 pid=216) [bneck] mode=stock steps=220 dec=20 d2h=19.086 hash=0.346 hp=31.941 meta=0.002 pad=0.123 route=2.038 total=21.914 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP6_EP6 pid=395) [bneck] mode=stock steps=220 dec=20 d2h=19.345 hash=0.386 hp=31.938 meta=0.002 pad=0.138 route=1.814 total=22.046 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP2_EP2 pid=245) [bneck] mode=stock steps=240 dec=20 d2h=19.468 hash=0.348 hp=31.849 meta=0.002 pad=0.121 route=1.830 total=22.160 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP5_EP5 pid=375) [bneck] mode=stock steps=240 dec=20 d2h=19.318 hash=0.345 hp=31.853 meta=0.002 pad=0.123 route=1.820 total=22.006 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP4_EP4 pid=319) [bneck] mode=stock steps=240 dec=20 d2h=19.137 hash=0.361 hp=31.850 meta=0.002 pad=0.125 route=1.822 total=21.819 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP7_EP7 pid=451) [bneck] mode=stock steps=240 dec=20 d2h=19.226 hash=0.356 hp=31.854 meta=0.002 pad=0.124 route=1.827 total=21.917 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP6_EP6 pid=395) [bneck] mode=stock steps=240 dec=20 d2h=19.289 hash=0.388 hp=31.847 meta=0.002 pad=0.132 route=1.787 total=21.967 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP3_EP3 pid=299) [bneck] mode=stock steps=240 dec=20 d2h=18.334 hash=0.355 hp=31.844 meta=0.002 pad=0.144 route=1.858 total=21.052 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP1_EP1 pid=225) [bneck] mode=stock steps=240 dec=20 d2h=18.577 hash=0.359 hp=31.851 meta=0.002 pad=0.144 route=1.837 total=21.290 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP0_EP0 pid=216) [bneck] mode=stock steps=240 dec=20 d2h=19.083 hash=0.346 hp=31.853 meta=0.002 pad=0.123 route=2.025 total=21.801 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP2_EP2 pid=245) [bneck] mode=stock steps=260 dec=20 d2h=19.526 hash=0.341 hp=31.952 meta=0.002 pad=0.122 route=1.815 total=22.283 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP7_EP7 pid=451) [bneck] mode=stock steps=260 dec=20 d2h=19.337 hash=0.352 hp=31.952 meta=0.002 pad=0.123 route=1.819 total=22.050 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP5_EP5 pid=375) [bneck] mode=stock steps=260 dec=20 d2h=19.410 hash=0.338 hp=31.954 meta=0.002 pad=0.122 route=1.827 total=22.128 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP4_EP4 pid=319) [bneck] mode=stock steps=260 dec=20 d2h=19.198 hash=0.359 hp=31.954 meta=0.002 pad=0.125 route=1.826 total=21.915 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP1_EP1 pid=225) [bneck] mode=stock steps=260 dec=20 d2h=18.668 hash=0.355 hp=31.953 meta=0.002 pad=0.144 route=1.839 total=21.409 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP3_EP3 pid=299) [bneck] mode=stock steps=260 dec=20 d2h=18.403 hash=0.354 hp=31.955 meta=0.002 pad=0.144 route=1.866 total=21.154 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP0_EP0 pid=216) [bneck] mode=stock steps=260 dec=20 d2h=19.167 hash=0.344 hp=31.953 meta=0.002 pad=0.123 route=2.057 total=21.916 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(Worker_TP6_EP6 pid=395) [bneck] mode=stock steps=260 dec=20 d2h=19.394 hash=0.384 hp=31.959 meta=0.002 pad=0.141 route=1.836 total=22.117 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+(APIServer pid=1) INFO:     127.0.0.1:49414 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-01 02:30:01 [loggers.py:310] Engine 000: Avg prompt throughput: 102.4 tokens/s, Avg generation throughput: 25.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO:     127.0.0.1:42732 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1) INFO:     127.0.0.1:42738 - "GET /health HTTP/1.1" 200 OK

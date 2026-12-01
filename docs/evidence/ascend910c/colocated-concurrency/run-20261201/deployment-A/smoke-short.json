@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "colocated-a",
+    "prompt": "The capital city of France is",
+    "temperature": 0,
+    "min_tokens": 1,
+    "max_tokens": 1,
+    "ignore_eos": true,
+    "add_special_tokens": false,
+    "stream": false
+  },
+  "response": {
+    "id": "cmpl-89d75a38f3033a4a",
+    "object": "text_completion",
+    "created": 1796092176,
+    "model": "colocated-a",
+    "choices": [
+      {
+        "index": 0,
+        "text": " Paris",
+        "logprobs": null,
+        "finish_reason": "length",
+        "stop_reason": null,
+        "token_ids": null,
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "routed_experts": null
+      }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.27.1-tp8-ep-29f225ee",
+    "usage": {
+      "prompt_tokens": 6,
+      "total_tokens": 7,
+      "completion_tokens": 1,
+      "prompt_tokens_details": null
+    },
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+  },
+  "elapsed_s": 10.705189255997539,
+  "utc": "2026-12-01T02:29:47.434688+00:00"
+}

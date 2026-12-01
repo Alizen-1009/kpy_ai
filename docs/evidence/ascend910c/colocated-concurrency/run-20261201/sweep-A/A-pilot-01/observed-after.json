@@ -1,0 +1,50 @@
+{
+  "utc": "2026-12-01T02:54:31.922785+00:00",
+  "cid": "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3",
+  "labels": {
+    "experiment": "colocated-concurrency",
+    "org.opencontainers.image.version": "22.04",
+    "owner": "yuhao-vllm-repro",
+    "replica": "A",
+    "run_id": "colocated-a-20261201"
+  },
+  "state": {
+    "Status": "running",
+    "Running": true,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 253522,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-01T02:15:27.189053488Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  },
+  "image": "sha256:1f2c08195c5b119aa9a107861fa2efa5d2b93b161f1ae91cb5358923a78cbcef",
+  "restart_count": 0,
+  "host_memory": [
+    "MemAvailable:   732906816 kB",
+    "Mlocked:               0 kB",
+    "Shmem:            248168 kB"
+  ],
+  "cgroup_memory_bytes": {
+    "memory.usage_in_bytes": "625849499648",
+    "memory.max_usage_in_bytes": "628512620544",
+    "memory.failcnt": "0"
+  },
+  "http": {
+    "/health": {
+      "status": 200,
+      "body": ""
+    },
+    "/v1/models": {
+      "status": 200,
+      "body": "{\"object\":\"list\",\"data\":[{\"id\":\"colocated-a\",\"object\":\"model\",\"created\":1796093671,\"owned_by\":\"vllm\",\"root\":\"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model\",\"parent\":null,\"max_model_len\":8192,\"permission\":[{\"id\":\"modelperm-a0e49588873f44c5\",\"object\":\"model_permission\",\"created\":1796093671,\"allow_create_engine\":false,\"allow_sampling\":true,\"allow_logprobs\":true,\"allow_search_indices\":false,\"allow_view\":true,\"allow_fine_tuning\":false,\"organization\":\"*\",\"group\":null,\"is_blocking\":false}]}]}"
+    },
+    "/metrics": {
+      "status": 200,
+      "body": "vllm:num_requests_running{engine=\"0\",model_name=\"colocated-a\"} 0.0\nvllm:num_requests_waiting{engine=\"0\",model_name=\"colocated-a\"} 0.0\nvllm:kv_cache_usage_perc{engine=\"0\",model_name=\"colocated-a\"} 0.0\nvllm:num_preemptions_total{engine=\"0\",model_name=\"colocated-a\"} 0.0\nvllm:generation_tokens_total{engine=\"0\",model_name=\"colocated-a\"} 158450.0\nvllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"colocated-a\"} 0.0\nvllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"colocated-a\"} 614.0\nvllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"colocated-a\"} 0.0\nvllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"colocated-a\"} 0.0\nvllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"colocated-a\"} 0.0"
+    }
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "torch": "2.10.0+cpu",
+  "torch_npu": "2.10.0.post4",
+  "schema": "npu::npu_quant_matmul(Tensor x1, Tensor x2, Tensor scale, *, Tensor? offset=None, Tensor? pertoken_scale=None, Tensor? bias=None, int? output_dtype=None, int? x1_dtype=None, int? x2_dtype=None, int? pertoken_scale_dtype=None, int? scale_dtype=None, int[]? group_sizes=None, Tensor? y_scale=None) -> Tensor",
+  "layout": "ND INT8 A[M,K], W[K,N]",
+  "results": [
+    {
+      "representation": "fp32",
+      "shape": [
+        1,
+        32,
+        64
+      ],
+      "kind": "power2",
+      "exact": true,
+      "finite": true,
+      "maxabs": 0.0,
+      "input_unchanged": true,
+      "output_shape": [
+        1,
+        32
+      ]
+    },
+    {
+      "representation": "fp32",
+      "shape": [
+        1,
+        32,
+        64
+      ],
+      "kind": "nonuniform",
+      "exact": true,
+      "finite": true,
+      "maxabs": 0.0,
+      "input_unchanged": true,
+      "output_shape": [
+        1,
+        32
+      ]
+    },
+    {
+      "representation": "fp32",
+      "shape": [
+        1,
+        32,
+        64
+      ],
+      "kind": "zeros",
+      "exact": true,
+      "finite": true,
+      "maxabs": 0.0,
+      "input_unchanged": true,
+      "output_shape": [
+        1,
+        32
+      ]
+    },
+    {
+      "representation": "fp32",
+      "shape": [
+        3,
+        64,
+        128
+      ],
+      "kind": "power2",
+      "exact": true,
+      "finite": true,
+      "maxabs": 0.0,
+      "input_unchanged": true,
+      "output_shape": [
+        3,
+        64
+      ]
+    },
+    {
+      "representation": "fp32",
+      "shape": [
+        3,
+        64,
+        128
+      ],
+      "kind": "nonuniform",
+      "exact": true,
+      "finite": true,
+      "maxabs": 0.0,
+      "input_unchanged": true,
+      "output_shape": [
+        3,
+        64
+      ]
+    },
+    {
+      "representation": "fp32",
+      "shape": [
+        3,
+        64,
+        128
+      ],
+      "kind": "zeros",
+      "exact": true,
+      "finite": true,
+      "maxabs": 0.0,
+      "input_unchanged": true,
+      "output_shape": [
+        3,
+        64
+      ]
+    },
+    {
+      "representation": "fp32",
+      "shape": [
+        8,
+        32,
+        64
+      ],
+      "kind": "power2",
+      "exact": true,
+      "finite": true,
+      "maxabs": 0.0,
+      "input_unchanged": true,
+      "output_shape": [
+        8,
+        32
+      ]
+    },
+    {
+      "representation": "fp32",
+      "shape": [
+        8,
+        32,
+        64
+      ],
+      "kind": "nonuniform",
+      "exact": true,
+      "finite": true,
+      "maxabs": 0.0,
+      "input_unchanged": true,
+      "output_shape": [
+        8,
+        32
+      ]
+    },
+    {
+      "representation": "fp32",
+      "shape": [
+        8,
+        32,
+        64
+      ],
+      "kind": "zeros",
+      "exact": true,
+      "finite": true,
+      "maxabs": 0.0,
+      "input_unchanged": true,
+      "output_shape": [
+        8,
+        32
+      ]
+    },
+    {
+      "representation": "bits_int64",
+      "shape": [
+        1,
+        32,
+        64
+      ],
+      "kind": "power2",
+      "exact": false,
+      "error": "RuntimeError: npu_quant_matmul:../third_party/op-plugin/op_plugin/ops/opapi/QuantMatmulKernelNpuOpApi.cpp:297 NPU function error: call aclnnQuantMatmulV5 failed, error code is 161002\n[ERROR] 2026-11-22-03:29:17 (PID:1, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\n[PID: 1] 2026-11-22-03:29:17.866.148 Invalid_Argument_Tensor_Dtype(EZ0020): Parameter x2Scale(scale) of aclnnQuantMatmulV5GetWorkspaceSize has incorrect dtype DT_UINT64. Reason: the dtype of x2Scale(scale) must be in dtype support list [DT_BFLOAT16,DT_FLOAT,].\n        Solution: Check whether the dtype of input/output tensor meets the condition.\n"
+    },
+    {
+      "representation": "bits_int64",
+      "shape": [
+        1,
+        32,
+        64
+      ],
+      "kind": "nonuniform",
+      "exact": false,
+      "error": "RuntimeError: npu_quant_matmul:../third_party/op-plugin/op_plugin/ops/opapi/QuantMatmulKernelNpuOpApi.cpp:297 NPU function error: call aclnnQuantMatmulV5 failed, error code is 161002\n[ERROR] 2026-11-22-03:29:17 (PID:1, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\n[PID: 1] 2026-11-22-03:29:17.882.847 Invalid_Argument_Tensor_Dtype(EZ0020): Parameter x2Scale(scale) of aclnnQuantMatmulV5GetWorkspaceSize has incorrect dtype DT_UINT64. Reason: the dtype of x2Scale(scale) must be in dtype support list [DT_BFLOAT16,DT_FLOAT,].\n        Solution: Check whether the dtype of input/output tensor meets the condition.\n"
+    },
+    {
+      "representation": "bits_int64",
+      "shape": [
+        1,
+        32,
+        64
+      ],
+      "kind": "zeros",
+      "exact": false,
+      "error": "RuntimeError: npu_quant_matmul:../third_party/op-plugin/op_plugin/ops/opapi/QuantMatmulKernelNpuOpApi.cpp:297 NPU function error: call aclnnQuantMatmulV5 failed, error code is 161002\n[ERROR] 2026-11-22-03:29:17 (PID:1, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\n[PID: 1] 2026-11-22-03:29:17.883.663 Invalid_Argument_Tensor_Dtype(EZ0020): Parameter x2Scale(scale) of aclnnQuantMatmulV5GetWorkspaceSize has incorrect dtype DT_UINT64. Reason: the dtype of x2Scale(scale) must be in dtype support list [DT_BFLOAT16,DT_FLOAT,].\n        Solution: Check whether the dtype of input/output tensor meets the condition.\n"
+    },
+    {
+      "representation": "bits_int64",
+      "shape": [
+        3,
+        64,
+        128
+      ],
+      "kind": "power2",
+      "exact": false,
+      "error": "RuntimeError: npu_quant_matmul:../third_party/op-plugin/op_plugin/ops/opapi/QuantMatmulKernelNpuOpApi.cpp:297 NPU function error: call aclnnQuantMatmulV5 failed, error code is 161002\n[ERROR] 2026-11-22-03:29:17 (PID:1, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\n[PID: 1] 2026-11-22-03:29:17.884.434 Invalid_Argument_Tensor_Dtype(EZ0020): Parameter x2Scale(scale) of aclnnQuantMatmulV5GetWorkspaceSize has incorrect dtype DT_UINT64. Reason: the dtype of x2Scale(scale) must be in dtype support list [DT_BFLOAT16,DT_FLOAT,].\n        Solution: Check whether the dtype of input/output tensor meets the condition.\n"
+    },
+    {
+      "representation": "bits_int64",
+      "shape": [
+        3,
+        64,
+        128
+      ],
+      "kind": "nonuniform",
+      "exact": false,
+      "error": "RuntimeError: npu_quant_matmul:../third_party/op-plugin/op_plugin/ops/opapi/QuantMatmulKernelNpuOpApi.cpp:297 NPU function error: call aclnnQuantMatmulV5 failed, error code is 161002\n[ERROR] 2026-11-22-03:29:17 (PID:1, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\n[PID: 1] 2026-11-22-03:29:17.885.241 Invalid_Argument_Tensor_Dtype(EZ0020): Parameter x2Scale(scale) of aclnnQuantMatmulV5GetWorkspaceSize has incorrect dtype DT_UINT64. Reason: the dtype of x2Scale(scale) must be in dtype support list [DT_BFLOAT16,DT_FLOAT,].\n        Solution: Check whether the dtype of input/output tensor meets the condition.\n"
+    },
+    {
+      "representation": "bits_int64",
+      "shape": [
+        3,
+        64,
+        128
+      ],
+      "kind": "zeros",
+      "exact": false,
+      "error": "RuntimeError: npu_quant_matmul:../third_party/op-plugin/op_plugin/ops/opapi/QuantMatmulKernelNpuOpApi.cpp:297 NPU function error: call aclnnQuantMatmulV5 failed, error code is 161002\n[ERROR] 2026-11-22-03:29:17 (PID:1, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\n[PID: 1] 2026-11-22-03:29:17.886.005 Invalid_Argument_Tensor_Dtype(EZ0020): Parameter x2Scale(scale) of aclnnQuantMatmulV5GetWorkspaceSize has incorrect dtype DT_UINT64. Reason: the dtype of x2Scale(scale) must be in dtype support list [DT_BFLOAT16,DT_FLOAT,].\n        Solution: Check whether the dtype of input/output tensor meets the condition.\n"
+    },
+    {
+      "representation": "bits_int64",
+      "shape": [
+        8,
+        32,
+        64
+      ],
+      "kind": "power2",
+      "exact": false,
+      "error": "RuntimeError: npu_quant_matmul:../third_party/op-plugin/op_plugin/ops/opapi/QuantMatmulKernelNpuOpApi.cpp:297 NPU function error: call aclnnQuantMatmulV5 failed, error code is 161002\n[ERROR] 2026-11-22-03:29:17 (PID:1, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\n[PID: 1] 2026-11-22-03:29:17.886.833 Invalid_Argument_Tensor_Dtype(EZ0020): Parameter x2Scale(scale) of aclnnQuantMatmulV5GetWorkspaceSize has incorrect dtype DT_UINT64. Reason: the dtype of x2Scale(scale) must be in dtype support list [DT_BFLOAT16,DT_FLOAT,].\n        Solution: Check whether the dtype of input/output tensor meets the condition.\n"
+    },
+    {
+      "representation": "bits_int64",
+      "shape": [
+        8,
+        32,
+        64
+      ],
+      "kind": "nonuniform",
+      "exact": false,
+      "error": "RuntimeError: npu_quant_matmul:../third_party/op-plugin/op_plugin/ops/opapi/QuantMatmulKernelNpuOpApi.cpp:297 NPU function error: call aclnnQuantMatmulV5 failed, error code is 161002\n[ERROR] 2026-11-22-03:29:17 (PID:1, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\n[PID: 1] 2026-11-22-03:29:17.887.600 Invalid_Argument_Tensor_Dtype(EZ0020): Parameter x2Scale(scale) of aclnnQuantMatmulV5GetWorkspaceSize has incorrect dtype DT_UINT64. Reason: the dtype of x2Scale(scale) must be in dtype support list [DT_BFLOAT16,DT_FLOAT,].\n        Solution: Check whether the dtype of input/output tensor meets the condition.\n"
+    },
+    {
+      "representation": "bits_int64",
+      "shape": [
+        8,
+        32,
+        64
+      ],
+      "kind": "zeros",
+      "exact": false,
+      "error": "RuntimeError: npu_quant_matmul:../third_party/op-plugin/op_plugin/ops/opapi/QuantMatmulKernelNpuOpApi.cpp:297 NPU function error: call aclnnQuantMatmulV5 failed, error code is 161002\n[ERROR] 2026-11-22-03:29:17 (PID:1, Device:0, RankID:-1) ERR00100 PTA call acl api failed.\n[PID: 1] 2026-11-22-03:29:17.888.309 Invalid_Argument_Tensor_Dtype(EZ0020): Parameter x2Scale(scale) of aclnnQuantMatmulV5GetWorkspaceSize has incorrect dtype DT_UINT64. Reason: the dtype of x2Scale(scale) must be in dtype support list [DT_BFLOAT16,DT_FLOAT,].\n        Solution: Check whether the dtype of input/output tensor meets the condition.\n"
+    }
+  ],
+  "passing_representations": [
+    "fp32"
+  ],
+  "model_quality_pass": null,
+  "real_weight_validation": false
+}

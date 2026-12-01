@@ -1,0 +1,108 @@
+/vllm-workspace/vllm/vllm/v1/cudagraph_dispatcher.py sha256=51f632753af729aeee6ce4a802d9d74b64f22eef02a524f36e2a24b07ef0cf63
+256:             valid_modes: Set of cudagraph modes that are allowed. None means
+257:                 all modes are allowed.
+258:             invalid_modes: Set of cudagraph modes to exclude. Subtracted from
+259:                 valid_modes to compute allowed modes. (e.g., {FULL} for
+260:                 features like cascade attention not supported by full
+261:                 cudagraphs). None means no modes are excluded.
+262:         """
+263:         allowed_modes = valid_modes or CUDAGraphMode.valid_runtime_modes()
+264: 
+265:         if invalid_modes:
+266:             allowed_modes -= invalid_modes
+267: 
+268:         assert len(allowed_modes) >= 1, (
+269:             f"No allowed cudagraph modes: valid_modes={valid_modes}, "
+270:             f"invalid_modes={invalid_modes}"
+271:         )
+272:         max_size = self.compilation_config.max_cudagraph_capture_size
+273: 
+274:         if (
+275:             not self.keys_initialized
+276:             or self.cudagraph_mode == CUDAGraphMode.NONE
+277:             or max_size is None
+278:             or num_tokens > max_size
+279:             or allowed_modes <= {CUDAGraphMode.NONE}
+280:         ):
+281:             return CUDAGraphMode.NONE, BatchDescriptor(num_tokens)
+282: 
+283:         effective_num_active_loras = num_active_loras
+284:         if has_lora and num_active_loras > 0:
+285:             if self.specialize_lora_count:
+297:                 assert self.vllm_config.lora_config is not None, (
+298:                     "LoRA config must be set when has_lora is True."
+299:                 )
+300:                 effective_num_active_loras = self.vllm_config.lora_config.max_loras + 1
+301: 
+302:         normalized_uniform = uniform_decode and self.cudagraph_mode.separate_routine()
+303:         batch_desc = self._create_padded_batch_descriptor(
+304:             num_tokens, normalized_uniform, has_lora, effective_num_active_loras
+305:         )
+306: 
+307:         if CUDAGraphMode.FULL in allowed_modes:
+308:             # check if key exists for full cudagraph
+309:             batch_desc_to_check = batch_desc
+310:             if batch_desc_to_check in self.cudagraph_keys[CUDAGraphMode.FULL]:
+311:                 return CUDAGraphMode.FULL, batch_desc_to_check
+312: 
+313:         if CUDAGraphMode.PIECEWISE in allowed_modes:
+314:             # also check if the relaxed key exists for more "general"
+315:             # piecewise cudagraph
+316:             batch_desc_to_check = replace(batch_desc, num_reqs=None, uniform=False)
+317:             if batch_desc_to_check in self.cudagraph_keys[CUDAGraphMode.PIECEWISE]:
+318:                 return CUDAGraphMode.PIECEWISE, batch_desc_to_check
+319: 
+320:         assert CUDAGraphMode.NONE in allowed_modes, (
+321:             f"No matching cudagraph found and NONE is not in "
+322:             f"allowed_modes={allowed_modes}"
+323:         )
+324:         return CUDAGraphMode.NONE, BatchDescriptor(num_tokens)
+325: 
+/vllm-workspace/vllm-ascend/vllm_ascend/worker/model_runner_v1.py sha256=67035d97f1cea4ae2df31adcc33f1de952f4cab6d8421e76df512296e0e3185e
+3080:     ) -> tuple[CUDAGraphMode, BatchDescriptor, bool, torch.Tensor | None, CUDAGraphStat | None]:
+3081:         num_tokens_padded = self._pad_for_sequence_parallelism(num_tokens)
+3082:         # A stateful P/D handoff can use a uniform decode graph even at
+3083:         # prompt_len - 1 computed tokens. Keep first-token prefills out.
+3084:         has_initial_state = np.all(self.input_batch.num_computed_tokens_cpu[:num_reqs] > 0)
+3085:         uniform_decode = (
+3086:             (
+3087:                 has_initial_state
+3088:                 and (max_num_scheduled_tokens == self.uniform_decode_query_len)
+3089:                 and (num_tokens == max_num_scheduled_tokens * num_reqs)
+3090:             )
+3091:             if force_uniform_decode is None
+3092:             else force_uniform_decode
+3093:         )
+3094:         # Encoder-decoder models only support CG for decoder_step > 0 (no enc_output
+3095:         # is present). Also, chunked-prefill is disabled, so batch are uniform.
+3096:         has_encoder_output = self.model_config.is_encoder_decoder and num_encoder_reqs > 0
+3097:         num_active_loras = (
+3098:             force_num_active_loras
+3099:             if force_num_active_loras is not None
+3100:             else len(self.input_batch.lora_id_to_lora_request)
+3101:         )
+3102:         has_lora = num_active_loras > 0 if force_has_lora is None else force_has_lora
+3103: 
+3104:         # ruff: noqa: E731
+3105:         def dispatch_cudagraph(num_tokens, disable_full=False, valid_modes=None):
+3106:             if force_eager:
+3107:                 return (CUDAGraphMode.NONE, BatchDescriptor(num_tokens_padded))
+3108: 
+3109:             return self.cudagraph_dispatcher.dispatch(
+3110:                 num_tokens=num_tokens,
+3111:                 has_lora=has_lora,
+3112:                 uniform_decode=uniform_decode,
+3113:                 valid_modes=valid_modes,
+3114:                 invalid_modes={CUDAGraphMode.FULL} if disable_full else None,
+3115:                 num_active_loras=num_active_loras,
+3116:             )
+3117: 
+3118:         cudagraph_mode, batch_descriptor = dispatch_cudagraph(num_tokens_padded, use_cascade_attn or has_encoder_output)
+3119:         num_tokens_padded = batch_descriptor.num_tokens
+3120:         if enable_sp(self.vllm_config):
+3121:             assert batch_descriptor.num_tokens % self.vllm_config.parallel_config.tensor_parallel_size == 0, (
+3122:                 "Sequence parallelism requires num_tokens to be a multiple of tensor parallel size"
+3123:             )
+3124:         # Extra coordination when running data-parallel since we need to coordinate
+3125:         # across ranks
+3126:         should_ubatch, num_tokens_across_dp = False, None
