@@ -9,7 +9,7 @@
 
 两档均先串行校准两条，usage 是 2×(1024/256)，生成计数增量均为 512。无 usage fallback。C128 的 514 个 POST（含校准 2 条）在 A 访问日志中均 HTTP 200；32 条失败都曾收到首个非空文本，但无完整 usage / finish。时间轴：停止补发 `701.1008 s`，失败在 `881.1412–881.1433 s`，距停发约 **180.04 s**，而非逐请求 300 s；32 条的客户端错误均为 `TimeoutError: wall-clock deadline exceeded`，同一排空截止。没有将部分生成 token 记为通过。成功请求实际最长 234.74 s，排空预算比排队中的请求生命周期短。阶段结束 A 为原 CID、restart_count=0、OOMKilled=false，/health=200，running/waiting=0/0；采样日志未见引擎错误/Traceback。故不把失败归为图崩溃或 OOM。
 
-已归档 [C128 逐请求记录](A-pilot-01/C128/requests.jsonl)、[校准/截止与计数](A-pilot-01/C128/summary.json)、[HTTP 与引擎日志](A-pilot-01/C128-engine.log.gz)、[结束状态](A-pilot-01/observed-after.json)、[C32 原始汇总](A-pilot-01/C32/summary.json)。请求可按 `prompt_id` 对应固定语料；同一 HTTP 200 并不保证流式响应完整。没有在 A 正式测量期间额外发 replay 请求。
+已归档 [C128 逐请求记录](A-pilot-01/C128/requests.jsonl)、[校准/截止与计数](A-pilot-01/C128/summary.json)、[HTTP 与引擎日志](A-pilot-01/C128-engine.log.gz)、[结束状态](A-pilot-01/observed-after.json)、[C32 原始汇总](A-pilot-01/C32/summary.json)。请求可按 `prompt_id` 对应固定语料；同一 HTTP 200 并不保证流式响应完整。没有在 A 正式测量期间额外发 replay 请求。事后按 `prompt_id` 核对：失败的 32 条正是 ID 480–511；相同配置、同样 C128 的三次正式重复均自然重放这 32 条，96/96 响应为 HTTP 200、finish=length、usage=1024/256，三次实际排空分别需 215.15、220.89、217.08 s，均超过原 180 s。见[正式 C128 原始记录](A-measure-01/C128/requests.jsonl)及[三次汇总](A-measure-01/C128/summary.json)。
 
 ## 正式配置
 

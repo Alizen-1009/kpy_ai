@@ -1,0 +1,42 @@
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py", line 385, in <module>
+    run(layout,int(budget),mode,[(1024,levels),(4096,levels)],tag,*extra)
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py", line 327, in run
+    accepted(folder/'accept',p,d,oracle,['short','1024-0','1024-1'])
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/layer_accept.py", line 84, in accepted
+    case(folder,p,d,label,g.read(oracle_dir/(label+"-response.json")),
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/layer_accept.py", line 19, in case
+    response=post(d[1],dbody)
+             ^^^^^^^^^^^^^^^^
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/pd_requests.py", line 35, in post
+    with g.HTTP.open(req,timeout=timeout) as response: return json.load(response)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib64/python3.11/urllib/request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/urllib/request.py", line 1352, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/http/client.py", line 1407, in getresponse
+    response.begin()
+  File "/usr/lib64/python3.11/http/client.py", line 323, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/http/client.py", line 284, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/socket.py", line 718, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/guard_requests.py", line 23, in interrupt
+    raise ResourceDrift(('live 910C resource or owner changed',errors[-1] if errors else path))
+guard_requests.ResourceDrift: ('live 910C resource or owner changed', 'RuntimeError("(\'RAM or changed container set\', {\'MemFree\': 325307928, \'MemAvailable\': 752216928, \'Mlocked\': 0, \'SwapFree\': 4099252, \'Shmem\': 369432}, {\'3594268b5578e010b6cba431ea005ef102a78db13176e9b413d87e48c54118cf\'}, {\'3594268b5578e010b6cba431ea005ef102a78db13176e9b413d87e48c54118cf\', \'da8a0a13e00b47caf8e5625f9cd8d9ad450068681f1226522777b30ecb03c8b4\'})")')

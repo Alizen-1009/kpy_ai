@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py", line 385, in <module>
+    run(layout,int(budget),mode,[(1024,levels),(4096,levels)],tag,*extra)
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py", line 328, in run
+    else:accept(folder/'accept',plabel,dlabel,oracle)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/pd_requests.py", line 262, in accept
+    raise MonolithicMismatch(str(mismatches))
+pd_requests.MonolithicMismatch: ['/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/t7b8192-split-p8192-dspec0/accept/short/output-comparison.json', '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/t7b8192-split-p8192-dspec0/accept/1024-0/output-comparison.json', '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/t7b8192-split-p8192-dspec0/accept/1024-1/output-comparison.json']

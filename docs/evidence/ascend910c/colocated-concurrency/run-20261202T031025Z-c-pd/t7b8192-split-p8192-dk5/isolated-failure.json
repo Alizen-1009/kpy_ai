@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-02T13:23:19.375597+00:00",
+  "cause": "model deployment or transport gate failure",
+  "producer_healthy": true,
+  "raw_log": "t7b8192-split-k5.log",
+  "last_error": "_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py\", line 385, in <module>\n    run(layout,int(budget),mode,[(1024,levels),(4096,levels)],tag,*extra)\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py\", line 272, in run\n    attest(d,[p],False)\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/engine_watch.py\", line 116, in attest\n    _,workers=g.snapshot(d/'ready-site.jsonl',expected_original=original)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/site_guard.py\", line 207, in snapshot\n    samples[cid]=idle(cfg['port'],cfg['name'])\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/site_guard.py\", line 104, in idle\n    need(not row['established_connections']['stdout'],('live connections',port,row['established_connections']))\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/site_guard.py\", line 26, in need\n    raise RuntimeError(str(msg))\nRuntimeError: ('live connections', 18674, {'utc': '2026-12-02T13:23:10.586381+00:00', 'argv': ['ss', '-Hnt', 'state', 'established', 'sport', '=', ':18674'], 'stdout': '0      0      127.0.0.1:18674 127.0.0.1:48566'})\n",
+  "numerical_gate": null
+}

@@ -1,0 +1,19 @@
+--- model_runner_history.py
++++ model_runner_seed.py
+@@ -2266,6 +2266,7 @@
+                     num_encoder_reqs=len(scheduler_output.scheduled_encoder_inputs),
+                 )
+ 
++                __import__("bench_seeded_handoff").graph(self,req_ids,num_reqs,cudagraph_mode)
+                 if not getattr(self,"_bench_decode_graph_proved",False):
+                     import bench_pd_audit
+                     if ced_prompt_tail_eager or (getattr(self,"_bench_tail_proved",False) and cudagraph_mode==CUDAGraphMode.FULL):
+@@ -3016,7 +3017,7 @@
+         prepare_engram = getattr(self.model, "prepare_engram_inputs", None)
+         if prepare_engram is not None:
+             import bench_ngram_boundary
+-            with bench_ngram_boundary.batch(self.input_batch):
++            with bench_ngram_boundary.batch(self.input_batch,self.requests):
+                 model_inputs.update(prepare_engram(input_ids, positions, num_tokens_padded))
+         run_model = partial(self.model, **model_inputs)
+ 

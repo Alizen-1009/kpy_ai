@@ -1,0 +1,21 @@
+--- fixed-image/scheduler.py
++++ readonly-overlay/scheduler.py
+@@ -1327,6 +1327,9 @@
+         num_scheduled_tokens = scheduler_output.num_scheduled_tokens
+         for req_id, num_scheduled_token in num_scheduled_tokens.items():
+             request = self.requests[req_id]
++            if request.num_computed_tokens < request.num_prompt_tokens and num_scheduled_token > 0:
++                import bench_pd_audit
++                bench_pd_audit.submitted_prompt(scheduler_output,request,num_scheduled_token)
+             request.num_computed_tokens += num_scheduled_token
+             request.num_in_flight_tokens += num_scheduled_token
+             if self.defer_block_free:
+@@ -1680,6 +1683,8 @@
+         num_nans_in_logits = model_runner_output.num_nans_in_logits
+         kv_connector_output = model_runner_output.kv_connector_output
+         cudagraph_stats = model_runner_output.cudagraph_stats
++        import bench_pd_audit
++        bench_pd_audit.confirmed_prompt(scheduler_output,model_runner_output)
+ 
+         # Every GPU write enqueued by this and earlier steps has completed, so it is
+         # safe to return deferred-free blocks to the pool.

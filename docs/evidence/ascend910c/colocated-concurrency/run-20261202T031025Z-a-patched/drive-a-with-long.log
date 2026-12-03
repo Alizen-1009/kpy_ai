@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/drive_a_with_long.py", line 23, in <module>
+    launch('k5-left','k5','left',True)
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/launch_arm.py", line 27, in launch
+    g.launch_gate(parent)
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/site_guard.py", line 208, in launch_gate
+    snapshot(candidate/'preflight.jsonl',cfg['dies'],(cfg['port'],cfg['control']),
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/site_guard.py", line 188, in snapshot
+    need(di not in expected and di not in workers and dies[di]['aicore']==0 and dies[di]['hbm_mib']<=4096,('occupied target',di,dies[di],workers.get(di)))
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/site_guard.py", line 26, in need
+    raise RuntimeError(str(msg))
+RuntimeError: ('occupied target', 0, {'card': 0, 'chip': 0, 'bus': '0000:9D:00.0', 'aicore': 0, 'hbm_mib': 57652}, None)

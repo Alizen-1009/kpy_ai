@@ -1,0 +1,75 @@
+{
+  "p": {
+    "prefill": [
+      {
+        "rid": "cmpl-pb-91f40f445f2f40a28af25f4a102d948a-0-a0b9b1c7",
+        "prompt": 1023,
+        "local_compute": 1023,
+        "external": 0,
+        "local_cache": 0
+      }
+    ],
+    "finished": [
+      {
+        "rid": "cmpl-pb-91f40f445f2f40a28af25f4a102d948a-0",
+        "arrival_wall_s": 1796228366.6881304,
+        "queued_s": 288524.778768582,
+        "scheduled_s": 288524.778787153,
+        "first_token_s": 288530.511047878,
+        "last_token_s": 288530.511047878,
+        "queue_s": 1.857103779911995e-05,
+        "prefill_s": 5.732260724995285,
+        "decode_s": 0.0,
+        "n_prompt": 1024,
+        "n_output": 1,
+        "cached": 0,
+        "tpot_s": 0
+      }
+    ],
+    "boundary": {
+      "rid": "cmpl-pb-91f40f445f2f40a28af25f4a102d948a-0-a0b9b1c7",
+      "prompt": 1023,
+      "computed": 1023,
+      "processed": 1023,
+      "measurement": "scheduled final prefix after 40 NPU write events and completed transfers"
+    }
+  },
+  "d": {
+    "prefill": [
+      {
+        "rid": "cmpl-pb-91f40f445f2f40a28af25f4a102d948a-0-b2c298ae",
+        "prompt": 1024,
+        "local_compute": 1,
+        "external": 1023,
+        "local_cache": 0
+      }
+    ],
+    "finished": [
+      {
+        "rid": "cmpl-pb-91f40f445f2f40a28af25f4a102d948a-0",
+        "arrival_wall_s": 1796228366.6814055,
+        "queued_s": 288524.772090795,
+        "scheduled_s": 288530.522895263,
+        "first_token_s": 288530.713922524,
+        "last_token_s": 288538.935368856,
+        "queue_s": 5.750804467999842,
+        "prefill_s": 0.19102726102573797,
+        "decode_s": 8.221446331997868,
+        "n_prompt": 1024,
+        "n_output": 256,
+        "cached": 1023,
+        "tpot_s": 0.03224096600783478
+      }
+    ]
+  },
+  "confirmed_prompt_work": {
+    "p": {
+      "tokens": 1023,
+      "model_batches": 1
+    },
+    "d": {
+      "tokens": 1,
+      "model_batches": 1
+    }
+  }
+}

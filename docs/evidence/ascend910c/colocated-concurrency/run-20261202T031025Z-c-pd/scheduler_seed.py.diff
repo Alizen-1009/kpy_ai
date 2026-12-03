@@ -1,0 +1,13 @@
+--- scheduler_control.py
++++ scheduler_seed.py
+@@ -1330,7 +1330,9 @@
+         num_scheduled_tokens = scheduler_output.num_scheduled_tokens
+         for req_id, num_scheduled_token in num_scheduled_tokens.items():
+             request = self.requests[req_id]
+-            if request.num_computed_tokens < request.num_prompt_tokens and num_scheduled_token > 0:
++            is_seed_step=(request.num_computed_tokens==request.num_prompt_tokens and
++                          'bench_seed_output' in (request.kv_transfer_params or {}))
++            if (request.num_computed_tokens < request.num_prompt_tokens or is_seed_step) and num_scheduled_token > 0:
+                 import bench_pd_audit
+                 bench_pd_audit.submitted_prompt(scheduler_output,request,num_scheduled_token)
+             request.num_computed_tokens += num_scheduled_token

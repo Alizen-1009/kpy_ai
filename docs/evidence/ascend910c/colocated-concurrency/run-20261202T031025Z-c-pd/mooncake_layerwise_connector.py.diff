@@ -1,0 +1,350 @@
+--- fixed-image/mooncake_layerwise_connector.py
++++ readonly-overlay/mooncake_layerwise_connector.py
+@@ -17,6 +17,7 @@
+ from typing import TYPE_CHECKING, Any
+ 
+ import httpx
++import bench_layer_transport as v41_layers
+ import msgspec
+ import numpy as np
+ import numpy.typing as npt
+@@ -91,6 +92,8 @@
+     kv_caches_base_addr: list[int]
+     block_len: list[int]
+     block_size_scale: list[int]
++    stride_bytes: list[int] = field(default_factory=list)
++    page_capacity: int = 0
+ 
+ 
+ class MooncakeAgentMetadata(msgspec.Struct, omit_defaults=True, dict=True):
+@@ -283,6 +286,8 @@
+             error = self._transfer_kv_cache(send_task)
+         except Exception as e:
+             error = str(e)
++            self.bench_failed=error
++            v41_layers.audit.record('failures',{'stage':'layer transfer','layer':send_task.layer_idx,'error':repr(e)})
+             self.failed_reqs.update(send_task.send_request)
+         finally:
+             if error is not None:
+@@ -491,83 +496,8 @@
+         return (src_list, dst_list, length_list)
+ 
+     def _transfer_kv_cache(self, send_task: SendTask) -> str | None:
+-        key = send_task.k_cache
+-        value = send_task.v_cache
+-        if self.pd_head_ratio > 1 and key is not None and value is not None:
+-            with npu_stream_switch(self.resharding_stream):
+-                key = key.view(-1, key.shape[-1])  # type:ignore
+-                value = value.view(-1, key.shape[-1])  # type:ignore
+-                self.k_buffer[: key.shape[0]].copy_(key)  # [:4, 128] ->
+-                self.v_buffer[: value.shape[0]].copy_(value)
+-        if send_task.k_quant_cache is not None:
+-            with npu_stream_switch(self.resharding_stream):
+-                key_quant = send_task.k_quant_cache
+-                key_quant = key_quant.view(-1, key_quant.shape[-1])  # type:ignore
+-                self.k_buffer[: key_quant.shape[0]].copy_(key_quant)
+-                value_quant = send_task.v_quant_cache
+-                value_quant = value_quant.view(-1, value_quant.shape[-1])  # type:ignore
+-                self.v_buffer[: value_quant.shape[0]].copy_(value_quant)
+-
+-        # Merge transmission tasks of the same session
+-        session_meta: dict[str, TransferMeta] = {}
+-        layer_names = send_task.layer_names or [send_task.layer_name]
+-        layer_group_idx = self.layer_metadata[send_task.layer_name].tensor_group_idx[0]
+-        for req_id, req_meta in send_task.send_request.items():
+-            session_id = f"{req_meta.remote_host}:{req_meta.remote_te_rpc_port}"
+-            if session_id not in session_meta:
+-                session_meta[session_id] = TransferMeta(src=[], dst=[], length=[], req_ids=[])
+-
+-            for layer_name in layer_names:
+-                src_list, dst_list, length_list = self.get_transfer_meta(
+-                    send_task,
+-                    req_id,
+-                    req_meta,
+-                    layer_name,
+-                    layer_group_idx,
+-                )
+-                session_meta[session_id].src.extend(src_list)
+-                session_meta[session_id].dst.extend(dst_list)
+-                session_meta[session_id].length.extend(length_list)
+-            session_meta[session_id].req_ids.append(req_id)
+-
+-        if send_task.k_quant_cache is not None:
+-            self.resharding_stream.synchronize()
+-        elif self.pd_head_ratio == 1:
+-            """
+-            Note: Due to a bug in ADXL, calling current_event.synchronize() may occasionally hang.
+-            This issue will be fixed in CANN version 8.5.rc1.
+-            You can manually build the master branch of the project at https://gitcode.com/cann/hixl
+-            to resolve this issue before the 8.5.RC1 release.
+-            """
+-            send_task.wait_event.synchronize()  # type:ignore
+-        elif self.pd_head_ratio > 1:
+-            self.resharding_stream.synchronize()
+-
+-        transfer_errors: list[str] = []
+-        for session_id, transfer_meta in session_meta.items():
+-            if len(transfer_meta.src) > 0:
+-                req_start_time = time.perf_counter()
+-                ret = self.engine.batch_transfer_sync_write(
+-                    session_id, transfer_meta.src, transfer_meta.dst, transfer_meta.length
+-                )
+-                if ret < 0:
+-                    self.failed_reqs.update(transfer_meta.req_ids)
+-                    transfer_errors.append(
+-                        "Mooncake transfer failed for send requests. "
+-                        f"req_ids={transfer_meta.req_ids}, destination={session_id}, ret={ret}"
+-                    )
+-                else:
+-                    req_end_time = time.perf_counter()
+-                    total_transfer_size = sum(transfer_meta.length) / 1024
+-                    req_transfer_elapsed = (req_end_time - req_start_time) * 1000
+-                    logger.debug(
+-                        "Layer%d KV cache transfer task %dKB to remote_session_id [%s] took %.3f ms.",
+-                        send_task.layer_idx,
+-                        total_transfer_size,
+-                        session_id,
+-                        req_transfer_elapsed,
+-                    )
+-        return "; ".join(transfer_errors) if transfer_errors else None
++        v41_layers.transfer(self,send_task)
++        return None
+ 
+ 
+ class KVCacheRecvingLayerThread(threading.Thread):
+@@ -677,7 +607,17 @@
+                         request_id = msg[1]
+                         trans_count = msg[2]
+                         side_channel_path = msg[3]
+-                        self.update_done_task(request_id, trans_count, side_channel_path)
++                        receipt=msg[4]
++                        v41_layers.require(receipt["rank"]==self.tp_rank and trans_count==1,"wrong sender")
++                        with self.lock:
++                            previous=self.bench_ack.get(request_id)
++                            if previous is None:
++                                self.bench_receipts[request_id]=receipt
++                                self.bench_ack[request_id]=receipt["sync_end_ns"]
++                            else:
++                                v41_layers.require(previous==receipt["sync_end_ns"],"different duplicate receipt")
++                        if previous is None:
++                            self.update_done_task(request_id,trans_count,side_channel_path)
+                         sock.send_multipart((identity, b"", b"ACK"))
+                     elif msg[0] == FAILED_SENDING_MSG:
+                         request_id = msg[1]
+@@ -843,8 +783,7 @@
+         self.connector_worker.save_kv_layer(layer_name, kv_layer, attn_metadata, self._connector_metadata)
+ 
+     def wait_for_save(self):
+-        """MooncakeLayerwiseConnector does not save explicitly."""
+-        pass
++        v41_layers.wait_for_data(self)
+ 
+ 
+ class MooncakeLayerwiseConnectorScheduler:
+@@ -876,7 +815,7 @@
+         # the scheduler. Used to make metadata passed to Worker.
+         self._reqs_need_recv: dict[str, tuple[Request, list[int], list[list[int]]]] = {}
+         self._reqs_need_send_layerwise: dict[str, SendReqInfo] = {}
+-        self.need_truncate = self._has_attn_mamba_hybrid_cache(kv_cache_config)
++        self.need_truncate = True  # The V4.1 state ring must represent exactly the first N-1 tokens.
+         self.executor = ThreadPoolExecutor(32)
+         tls_config: dict[str, Any] = vllm_config.kv_transfer_config.get_from_extra_config("tls_config", {})
+         ssl_keyfile = tls_config.get("ssl_keyfile")
+@@ -996,7 +935,7 @@
+         if params is not None and params.get("do_remote_prefill"):
+             do_virtual = params.get("do_virtual", False)
+             local_block_ids = (blocks.get_block_ids()) if num_external_tokens > 0 else []
+-            remote_block_ids = self._trim_hybrid_remote_block_ids(local_block_ids, len(request.prompt_token_ids))
++            remote_block_ids = v41_layers.live_tables(self.kv_cache_config.kv_cache_groups,local_block_ids,len(request.prompt_token_ids)-1)
+             remote_cached_tokens = request.num_computed_tokens
+             # Get unhashed blocks to pull from remote.
+             logger.debug(
+@@ -1152,7 +1091,8 @@
+         while retry < 3 and success is False:
+             retry += 1
+             try:
+-                self.metaserver_client.post(url, json=message)
++                v41_layers.require(url=="http://127.0.0.1:18676/blocks","wrong benchmark metaserver")
++                self.metaserver_client.post(url,json=message).raise_for_status()
+                 success = True
+             except Exception as e:
+                 logger.error("Failed to connect to metaserver. url=%s, retry=%d. ", url, retry)
+@@ -1461,6 +1401,7 @@
+             register_regions = collect_storage_merged_register_regions(kv_caches)
+ 
+         validate_register_region_count(register_regions)
++        v41_layers.check_geometry(self,kv_caches,register_regions)
+         global_te.register_buffer(register_regions.ptrs, register_regions.lengths)
+ 
+         if kv_buffer is not None:
+@@ -1468,23 +1409,11 @@
+ 
+         model_type = self.vllm_config.model_config.hf_text_config.model_type
+         num_attn_module = 2 if model_type in ("longcat_flash", "longcat_flash_ngram") else 1
+-        mtp_layer_name = ""
+-        for layer_name in kv_caches:
+-            if "mtp" in layer_name:
+-                mtp_layer_name = layer_name
+-                continue
+-            layer_idx = extract_layer_index(layer_name, num_attn_module)
+-            self.index_to_name[layer_idx].append(layer_name)
+-        for layer_names in self.index_to_name.values():
+-            layer_names.sort(key=lambda name: "indexer" in name.lower())
+-            primary_group_idx = self.layer_metadata[layer_names[0]].tensor_group_idx[0]
+-            assert all(self.layer_metadata[name].tensor_group_idx[0] == primary_group_idx for name in layer_names), (
+-                f"Mooncake layerwise merged components must share one KV cache group. layer_names={layer_names}"
+-            )
+-        if mtp_layer_name != "":
+-            self.index_to_name[max(self.index_to_name.keys()) + 1].append(mtp_layer_name)
+-        if self.index_to_name:
+-            self.total_layers = max(self.total_layers, max(self.index_to_name) + 1)
++        for name in sorted(self.target_names):
++            self.index_to_name[v41_layers.layer_number(name)].append(name)
++        v41_layers.require(set(self.index_to_name)==set(range(40)), "missing target layer")
++        for names in self.index_to_name.values():
++            names.sort()
+ 
+         self._init_layerwise_reuse_state()
+ 
+@@ -1518,6 +1447,8 @@
+                 callback_func=self.send_done_send_signal,
+                 reuse_completion_callback=self._complete_layer_reuse,
+             )
++            self.kv_send_layer_thread.bench_worker=self
++            self.kv_send_layer_thread.history={}
+             self.kv_send_layer_thread.start()
+             ready_event.wait()
+ 
+@@ -1532,6 +1463,8 @@
+                 metadata,
+                 ready_event,
+             )
++            self.kv_recv_layer_thread.bench_receipts={}
++            self.kv_recv_layer_thread.bench_ack={}
+             self.kv_recv_layer_thread.start()
+             ready_event.wait()
+ 
+@@ -1543,6 +1476,7 @@
+             else set()
+         )
+         done_recving = {self.request_map[s] for s in done_recving if s in self.request_map}
++        v41_layers.consumer_finished(self, done_recving)
+         done_recving.update(self.virtual_request)
+         self.virtual_request = set()
+ 
+@@ -1740,91 +1674,7 @@
+ 
+     def start_load_kv(self, metadata: MooncakeLayerwiseConnectorMetadata):
+         """Start loading KV blocks from remote engine."""
+-        self.current_layer = 0
+-        self._cache_write_events = [None] * self.total_layers
+-        if self.vllm_config.kv_transfer_config.is_kv_consumer:
+-            for req_id, meta in metadata.requests.items():
+-                if meta.do_virtual:
+-                    self.virtual_request.add(req_id)
+-                    continue
+-                external_req_id = get_external_request_id(req_id)
+-                assert self.kv_recv_layer_thread is not None
+-                self.request_map[external_req_id] = req_id
+-                self._recving_metadata[req_id] = meta
+-        elif self.vllm_config.kv_transfer_config.is_kv_producer:
+-            # update trans info
+-            update_metadata = {}
+-            for req_idx, (req_id, req_meta) in enumerate(metadata.requests.items()):
+-                transfer_mappings: dict[tuple[str, int], dict[str, Any]] = {}
+-                self._align_remote_block_ids(req_meta)
+-                for i, kv_cache_spec in enumerate(self.kv_cache_specs):
+-                    if isinstance(kv_cache_spec, MambaSpec):
+-                        single_group_transfer_mappings = self._get_kv_split_metadata_for_mamba(
+-                            req_meta, req_idx, req_id, i
+-                        )
+-                    else:
+-                        single_group_transfer_mappings = self._get_kv_split_metadata(req_meta, req_idx, req_id, i)
+-                    for (host, port), block_dict in single_group_transfer_mappings.items():
+-                        if (host, port) not in transfer_mappings:
+-                            transfer_mappings[(host, port)] = {
+-                                "local_block_ids": [[] for _ in range(self.num_kv_cache_groups)],
+-                                "remote_block_ids": [[] for _ in range(self.num_kv_cache_groups)],
+-                                "trans_count": [0 for _ in range(self.num_kv_cache_groups)],
+-                            }
+-                        transfer_mappings[(host, port)]["local_block_ids"][i].extend(
+-                            single_group_transfer_mappings[(host, port)]["local_block_ids"]
+-                        )
+-                        transfer_mappings[(host, port)]["remote_block_ids"][i].extend(
+-                            single_group_transfer_mappings[(host, port)]["remote_block_ids"]
+-                        )
+-                        transfer_mappings[(host, port)]["trans_count"][i] = single_group_transfer_mappings[
+-                            (host, port)
+-                        ]["trans_count"]
+-                assert len(transfer_mappings) <= 1, f"Not support add mutil transfer task for req_id:{req_id}"
+-                update_req_meta = copy.deepcopy(req_meta)
+-                for (host, port), block_dict in transfer_mappings.items():
+-                    update_req_meta.remote_host = host
+-                    update_req_meta.remote_port = port
+-                    update_req_meta.local_block_ids = self._get_kernel_block_ids(block_dict["local_block_ids"])
+-                    update_req_meta.remote_block_ids = self._get_kernel_block_ids(block_dict["remote_block_ids"])
+-                    update_req_meta.trans_count = block_dict["trans_count"]
+-                    update_metadata[req_id] = update_req_meta
+-            metadata.requests = {}
+-            for req_id, req_meta in update_metadata.items():
+-                metadata.requests[req_id] = update_metadata[req_id]
+-
+-            # update send task trans block info
+-            if self.pd_head_ratio != 1 or self.enable_kv_quant or self.enable_c8_quant:
+-                send_task = metadata.send_task
+-                send_task.group_rearrange_block_ids = [[] for _ in range(self.num_kv_cache_groups)]
+-                send_task.group_num_blocks = [0 for _ in range(self.num_kv_cache_groups)]
+-                send_task.group_num_tokens = [0 for _ in range(self.num_kv_cache_groups)]
+-                send_task.group_block_table = [None for _ in range(self.num_kv_cache_groups)]
+-                send_task.group_block_len_tensor = [None for _ in range(self.num_kv_cache_groups)]
+-                send_task.group_seq_start_tensor = [None for _ in range(self.num_kv_cache_groups)]
+-                device = self.k_buffer.device  # type: ignore
+-                for i in self.attn_resharding_group_idx:
+-                    send_task.group_rearrange_block_ids[i].extend(
+-                        sorted(
+-                            {
+-                                block_id
+-                                for req_id in metadata.requests
+-                                for block_id in metadata.requests[req_id].local_block_ids[i]
+-                            }
+-                        )
+-                    )
+-                    flat_block_ids = send_task.group_rearrange_block_ids[i]
+-                    block_ids_tensor = torch.tensor(flat_block_ids, dtype=torch.int32, device=device)
+-                    send_task.group_num_blocks[i] = len(flat_block_ids)
+-                    send_task.group_num_tokens[i] = send_task.group_num_blocks[i] * (
+-                        self.block_size[i] // self.kernel_block_size_scale[i]
+-                    )
+-
+-                    send_task.group_block_table[i] = block_ids_tensor.view(1, -1)
+-                    send_task.group_block_len_tensor[i] = torch.tensor(
+-                        [send_task.group_num_tokens[i]], dtype=torch.int32, device=device
+-                    )
+-                    send_task.group_seq_start_tensor[i] = torch.tensor([0], dtype=torch.int32, device=device)
++        v41_layers.prepare_step(self,metadata)
+ 
+     def on_kv_cache_written(self, layer_name: str) -> None:
+         if self.current_layer >= self.total_layers:
+@@ -1998,6 +1848,7 @@
+                 # and start H2D before this transfer is registered as pending.
+                 self._mark_layer_reuse_pending(self.current_layer)
+             try:
++                layer_send_task.bench_submit_ns=time.monotonic_ns()
+                 self.kv_send_layer_thread.send_queue.put(layer_send_task)
+             except Exception as error:
+                 if needs_reuse_gate:
+@@ -2100,9 +1951,11 @@
+             path = make_zmq_path("tcp", req_meta.remote_host, req_meta.remote_port)
+             msg_encoder = msgspec.msgpack.Encoder()
+             side_channel_path = f"{self.side_channel_host}:{self.handshake_port}"
+-            encoded_data = msg_encoder.encode(
+-                (send_msg_type, external_req_id, req_meta.trans_count[group_idx], side_channel_path)
+-            )
++            history=self.kv_send_layer_thread.history.pop(req_id,{})
++            contract=history.get("contract")
++            if trans_flag:
++                v41_layers.require(contract and len(contract["layers"])==40,"missing completed layer contract")
++            encoded_data=msg_encoder.encode((send_msg_type,external_req_id,req_meta.trans_count[group_idx],side_channel_path,contract))
+             max_retries = 3
+             for attempt in range(1, max_retries + 1):
+                 try:

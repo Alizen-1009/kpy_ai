@@ -1,0 +1,39 @@
+--- frozen/colocated_load.py
++++ PD/pd_load.py
+@@ -21,7 +21,9 @@
+ 
+ 
+ CORPUS = Path(__file__).resolve().parents[2] / 'docs/evidence/ascend910c/colocated-concurrency/corpus/prompts.jsonl.gz'
+-INPUT, OUTPUT = 1024, 256
++import os
++INPUT, OUTPUT = int(os.environ.get('PD_INPUT_TOKENS','1024')), 256
++assert INPUT in (1024,4096)
+ FAMILIES = {'generation_tokens_total', 'num_requests_running', 'num_requests_waiting',
+             'kv_cache_usage_perc', 'gpu_cache_usage_perc', 'num_preemptions_total', 'request_success_total'}
+ FAMILIES.update({'spec_decode_num_drafts_total', 'spec_decode_num_draft_tokens_total',
+@@ -182,7 +184,7 @@
+     u = rec['usage']
+     if not isinstance(u, dict) or any(type(u.get(k)) is not int or u[k] != v for k, v in
+                                       [('prompt_tokens', INPUT), ('completion_tokens', OUTPUT)]):
+-        raise UsageMismatch('usage != 1024/256')
++        raise UsageMismatch('usage != configured input/output')
+     if 'total_tokens' in u and (type(u['total_tokens']) is not int or u['total_tokens'] != INPUT + OUTPUT):
+         raise UsageMismatch('incorrect total_tokens')
+ 
+@@ -275,7 +277,7 @@
+         try:
+             with self.guard.connection(self.eps[i], lambda: min(end_by, cutoff()), self.args.drain_timeout) as conn:
+                 conn.request('POST', '/v1/completions', self.prefixes[i] + prompt + b'}',
+-                             {'Content-Type': 'application/json', 'Accept': 'text/event-stream'})
++                             {'Content-Type': 'application/json', 'Accept': 'text/event-stream', 'X-Bench-Seq': str(seq)})
+                 with conn.getresponse() as resp:
+                     rec['http_status'] = resp.status
+                     if resp.status != 200:
+@@ -558,6 +560,7 @@
+             client = Client(args, eps, prompts, files)
+             stack.callback(client.close)
+             result["client_origin_unix_s"] = client.origin_unix_s
++            result["client_origin_monotonic_s"] = client.origin
+             counters = client.check(result['calibration'])
+             result['calibration']['source_by_endpoint'] = ['generation_counter' if x else 'completed_usage_fallback' for x in counters]
+             save(out / 'summary.json', result)

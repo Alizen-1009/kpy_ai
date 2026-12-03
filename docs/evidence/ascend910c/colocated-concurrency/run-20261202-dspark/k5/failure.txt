@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-dspark-20261202/experiment.py", line 247, in track
+    stage(candidate, cid, arm, name, "pilot", c)
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-dspark-20261202/experiment.py", line 221, in stage
+    d.require(proc.returncode == 0, f"load client failed: {proc.returncode}")
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-dspark-20261202/deploy.py", line 40, in require
+    raise RuntimeError(message)
+RuntimeError: load client failed: 1

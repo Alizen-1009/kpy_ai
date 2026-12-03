@@ -1,0 +1,183 @@
+--- fixed-image/mooncake_hybrid_connector.py
++++ readonly-overlay/mooncake_hybrid_connector.py
+@@ -20,6 +20,7 @@
+ import torch
+ import torch_npu
+ import zmq
++import bench_pd_audit as audit
+ from mooncake.engine import TransferEngine  # type: ignore
+ from vllm import envs
+ from vllm.config import VllmConfig
+@@ -88,6 +89,7 @@
+     num_blocks: int
+     block_lens: list[int]
+     ssm_sizes: tuple[int, int]
++    target_slot_digests: list[str]
+     local_ip: str = ""
+ 
+ 
+@@ -442,7 +444,7 @@
+         self.kv_cache_config = kv_cache_config
+         self.model_config = self.vllm_config.model_config
+         self.use_mla = self.model_config.is_deepseek_mla
+-        self.use_compress = hasattr(self.vllm_config.model_config.hf_config, "compress_ratios")
++        self.use_compress = audit.compressed_model(self.vllm_config)
+         self.use_hybrid = use_hybrid
+         self.has_mamba = has_mamba
+         self.kv_cache_specs = [g.kv_cache_spec for g in kv_cache_config.kv_cache_groups]
+@@ -606,7 +608,11 @@
+             logger.debug("Finished transferring KV cache for request %s.", remote_request_id)
+         except Exception:
+             logger.exception("Failed to transfer KV cache for request %s.", remote_request_id)
+-        finally:
++            self.bench_fatal=str(remote_request_id)
++            audit.record("failures",{"request":remote_request_id,"kind":"transfer failed"})
++            self.request_queue.task_done()
++            return
++        else:
+             self._send_done_signal_to_free_remote_port(remote_request_id, remote_host, remote_port_send_num)
+             if self._mark_request_task_done(request_id, all_task_done):
+                 if len(req_meta["local_block_ids"]) > 0:
+@@ -649,6 +655,7 @@
+ 
+         # Full prefix cache hit: do not need to read remote blocks, just notify
+         # P worker that we have the blocks we need.
++        remote_block_ids = audit.check_pair(self,remote_request_id,local_block_ids,remote_block_ids)
+         num_local_blocks = sum(len(group_block_ids) for group_block_ids in local_block_ids)
+         if num_local_blocks == 0:
+             return
+@@ -705,15 +712,21 @@
+ 
+         req_start_time = time.perf_counter()
+         src_list, dst_list, length_list = [], [], []
++        src_groups=[[] for _ in range(12)]
++        dst_groups=[[] for _ in range(12)]
++        byte_counts=[0]*12
+         for i in range(self.hma_group_size):
+             if not remote_block_ids[i] or not local_block_ids[i]:
+                 continue
+             cur_remote_block_ids = remote_block_ids[i]
+             cur_local_block_ids = local_block_ids[i]
+-            if not isinstance(self.kv_cache_specs[i], MambaSpec) and len(cur_local_block_ids) < len(
+-                cur_remote_block_ids
+-            ):
+-                cur_remote_block_ids = cur_remote_block_ids[-len(cur_local_block_ids) :]
++            cur_remote_block_ids,cur_local_block_ids=audit.align_pages(cur_remote_block_ids,cur_local_block_ids)
++            if len(cur_remote_block_ids)!=len(cur_local_block_ids) or i>=12: raise RuntimeError("target block count mismatch")
++            src_groups[i]=list(cur_remote_block_ids)
++            dst_groups[i]=list(cur_local_block_ids)
++            if any(x < 0 or x >= self.kv_cache_config.num_blocks for x in cur_local_block_ids): raise RuntimeError("local block range")
++            limit=self._bench_remote_blocks[(remote_engine_id,remote_handshake_port)]
++            if any(x < 0 or x >= limit for x in cur_remote_block_ids): raise RuntimeError("remote block range")
+             grouped_remote_block_ids, grouped_local_block_ids = group_concurrent_contiguous(
+                 cur_remote_block_ids, cur_local_block_ids
+             )
+@@ -731,9 +744,12 @@
+                     src_list.append(src)
+                     dst_list.append(dst)
+                     length_list.append(length)
+-
++                    byte_counts[i]+=length
++
++        if remote_handshake_port != int(os.environ["BENCH_P_KV_PORT"])+self.tp_rank: raise RuntimeError("unexpected P/D TP-rank mapping")
++        begin_sync=time.monotonic_ns()
+         ret = self.engine.batch_transfer_sync_read(session_id, src_list, dst_list, length_list)
+-        if ret < 0:
++        if ret != 0:
+             logger.error(
+                 "Mooncake transfer failed for request. remote_request_id=%s, ret=%d. ",
+                 req_meta["remote_request_id"],
+@@ -741,6 +757,7 @@
+             )
+             raise RuntimeError(f"Mooncake transfer failed, ret: {ret}")
+ 
++        audit.completed(self,req_meta,dst_groups,src_groups,byte_counts,begin_sync,time.monotonic_ns(),len(length_list))
+         req_end_time = time.perf_counter()
+         req_transfer_elapsed = (req_end_time - req_start_time) * 1000
+         logger.info(
+@@ -1004,6 +1021,10 @@
+                 f"Conflict engine id {engine_id} with local engine id {self.local_engine_id}."
+             )
+             with self.remote_metadata_lock:
++                if list(agent_meta.block_lens)!=list(self.block_len_per_addr): raise ValueError("P/D page sizes differ")
++                if list(agent_meta.target_slot_digests)!=self.bench_slot_digests: raise ValueError("P/D target plane offsets or slot membership differ")
++                if not hasattr(self,"_bench_remote_blocks"): self._bench_remote_blocks={}
++                self._bench_remote_blocks[(engine_id,remote_handshake_port)]=agent_meta.num_blocks
+                 self.kv_caches_base_addr[engine_id][remote_handshake_port] = agent_meta.kv_caches_base_addr
+                 self.remote_te_port[engine_id][remote_handshake_port] = agent_meta.te_rpc_port
+         except Exception:
+@@ -1265,7 +1286,7 @@
+             and any(not isinstance(g.kv_cache_spec, FullAttentionSpec) for g in kv_cache_config.kv_cache_groups)
+             and len(kv_cache_config.kv_cache_groups) > 1
+         )
+-        self.use_compress = hasattr(self.vllm_config.model_config.hf_config, "compress_ratios")
++        self.use_compress = audit.compressed_model(self.vllm_config)
+ 
+         self.kv_cache_specs = []
+         self.need_truncate = self.use_compress
+@@ -1417,7 +1438,7 @@
+         if params is not None and params.get("do_remote_prefill"):
+             if params.get("remote_block_ids"):
+                 if all(p in params for p in ("remote_engine_id", "remote_host", "remote_port", "remote_request_id")):
+-                    local_block_ids = blocks.get_unhashed_block_ids_all_groups() if num_external_tokens > 0 else []
++                    local_block_ids = audit.destination_tables(self,request,blocks,num_external_tokens)
+                     # Get unhashed blocks to pull from remote.
+                     self._reqs_need_recv[request.request_id] = (request, local_block_ids, num_external_tokens)
+                 else:
+@@ -1481,6 +1502,7 @@
+         # prompt length. Drop those unwritten blocks before SWA tail clipping.
+         computed_block_ids = self._compute_transfer_block_ids(block_ids, request.num_prompt_tokens)
+         computed_block_ids = self.get_sw_clipped_blocks(computed_block_ids)
++        audit.source_contract(request,computed_block_ids)
+         computed_block_lens = [len(block_id_list) for block_id_list in computed_block_ids]
+         delay_free_blocks = sum(computed_block_lens) > 0
+         if delay_free_blocks:
+@@ -1611,7 +1633,7 @@
+                 ssm_shape.numel() * ssm_nbytes,
+             )
+         self._mamba_ssm_size = mamba_ssm_size
+-        self.use_compress = hasattr(self.vllm_config.model_config.hf_config, "compress_ratios")
++        self.use_compress = audit.compressed_model(self.vllm_config)
+ 
+         # Handshake base port
+         self.side_channel_port = (
+@@ -1749,6 +1771,7 @@
+         else:
+             raise TypeError("Mooncake connector does not support this type kv_cache now.")
+ 
++        audit.registration(self,ptrs,lengths)
+         global_te.register_buffer(ptrs, lengths)
+         # After KV Caches registered, start the sending or receiving thread.
+         metadata = MooncakeAgentMetadata(
+@@ -1758,6 +1781,7 @@
+             kv_caches_base_addr=self.kv_caches_base_addr,
+             num_blocks=self.num_blocks,
+             block_lens=self.block_len_per_addr,
++            target_slot_digests=self.bench_slot_digests,
+             ssm_sizes=self._mamba_ssm_size,
+             local_ip=get_ip(),
+         )
+@@ -1800,6 +1824,7 @@
+                 self.kv_caches,
+                 self._prefill_pp_layer_partition,
+             )
++            self.kv_recv_thread.bench_slot_digests=self.bench_slot_digests
+             self.kv_recv_thread.start()
+ 
+         start_wait_time = time.time()
+@@ -1813,6 +1838,7 @@
+             time.sleep(3)
+ 
+     def get_finished(self) -> tuple[set[str], set[str]]:
++        if getattr(self.kv_recv_thread,"bench_fatal",None): raise RuntimeError("required KV receive failed")
+         done_sending = (
+             self.kv_send_thread.get_and_clear_finished_requests(  # type: ignore[union-attr]
+             )
+@@ -1836,6 +1862,7 @@
+     def start_load_kv(self, metadata: MooncakeConnectorMetadata):
+         """Start loading KV blocks from remote engine."""
+         for req_id, meta in metadata.requests.items():
++            audit.prepare_draft(self,meta)
+             logger.debug(
+                 "start_load_kv for request %s from remote engine %s. "
+                 "Num local_block_ids: %s. Num remote_block_ids: %s. ",

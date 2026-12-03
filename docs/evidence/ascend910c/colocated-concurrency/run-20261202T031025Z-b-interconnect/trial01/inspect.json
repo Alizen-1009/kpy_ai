@@ -1,0 +1,173 @@
+{
+  "Id": "2101a6a4f3950ba8d881ea55a1a6c666a1ae555170be661f9f20a353fbc810ed",
+  "Name": "/condescending_borg",
+  "Image": "sha256:1f2c08195c5b119aa9a107861fa2efa5d2b93b161f1ae91cb5358923a78cbcef",
+  "State": {
+    "Status": "created",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "0001-01-01T00:00:00Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  },
+  "RestartCount": 0,
+  "Mounts": [
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-b-interconnect/trial01/inputs/hbm.py",
+      "Destination": "/opt/hbm.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-b-interconnect/trial01/inputs/run_micro.sh",
+      "Destination": "/opt/run_micro.sh",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-b-interconnect/trial01/work",
+      "Destination": "/work",
+      "Mode": "",
+      "RW": true,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/usr/local/Ascend/driver",
+      "Destination": "/usr/local/Ascend/driver",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-b-interconnect/trial01/inputs/link_bench.cpp",
+      "Destination": "/opt/link_bench.cpp",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    }
+  ],
+  "labels": {
+    "org.opencontainers.image.version": "22.04",
+    "owner": "yuhao-vllm-repro",
+    "run_id": "b-031025-trial01"
+  },
+  "devices": [
+    {
+      "PathOnHost": "/dev/davinci0",
+      "PathInContainer": "/dev/davinci0",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci1",
+      "PathInContainer": "/dev/davinci1",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci2",
+      "PathInContainer": "/dev/davinci2",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci3",
+      "PathInContainer": "/dev/davinci3",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci4",
+      "PathInContainer": "/dev/davinci4",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci5",
+      "PathInContainer": "/dev/davinci5",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci6",
+      "PathInContainer": "/dev/davinci6",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci7",
+      "PathInContainer": "/dev/davinci7",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci8",
+      "PathInContainer": "/dev/davinci8",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci9",
+      "PathInContainer": "/dev/davinci9",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci10",
+      "PathInContainer": "/dev/davinci10",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci11",
+      "PathInContainer": "/dev/davinci11",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci12",
+      "PathInContainer": "/dev/davinci12",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci13",
+      "PathInContainer": "/dev/davinci13",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci14",
+      "PathInContainer": "/dev/davinci14",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci15",
+      "PathInContainer": "/dev/davinci15",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci_manager",
+      "PathInContainer": "/dev/davinci_manager",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/devmm_svm",
+      "PathInContainer": "/dev/devmm_svm",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/hisi_hdc",
+      "PathInContainer": "/dev/hisi_hdc",
+      "CgroupPermissions": "rwm"
+    }
+  ],
+  "security": {
+    "Privileged": false,
+    "SecurityOpt": [
+      "no-new-privileges"
+    ],
+    "IpcMode": "private",
+    "Memory": 103079215104,
+    "PidsLimit": 2048,
+    "OomKillDisable": false
+  }
+}

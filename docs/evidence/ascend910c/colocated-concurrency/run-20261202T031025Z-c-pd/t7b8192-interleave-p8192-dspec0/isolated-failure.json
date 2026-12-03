@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-02T13:46:29.857654+00:00",
+  "cause": "monolithic-output-divergence",
+  "producer_healthy": true,
+  "raw_log": "t7b8192-interleave-spec0.log",
+  "last_error": "Traceback (most recent call last):\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py\", line 385, in <module>\n    from serial_retry import maybe as retry_interrupted_configuration\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py\", line 328, in run\n    accepted(folder/'accept',p,d,oracle,['short','1024-0','1024-1'])\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/pd_requests.py\", line 262, in accept\n    try:audit_case(folder,p,d,label,g.read(oracle_dir/(label+'-response.json')),g.read(oracle_dir/(label+'-request.json')))\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npd_requests.MonolithicMismatch: ['/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/t7b8192-interleave-p8192-dspec0/accept/1024-0/output-comparison.json', '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/t7b8192-interleave-p8192-dspec0/accept/1024-1/output-comparison.json']\n",
+  "numerical_gate": "gate-rejected.json"
+}

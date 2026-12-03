@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/continue_after_cache.py", line 91, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/continue_after_cache.py", line 74, in main
+    g.need(not rejected,('numerical gate rejections',rejected))
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/site_guard.py", line 26, in need
+    raise RuntimeError(str(msg))
+RuntimeError: ('numerical gate rejections', ['t7b8192-split-p8192-dspec0/isolated-failure.json', 't7b8192-split-p8192-dk5/isolated-failure.json', 't7b8192-interleave-p8192-dspec0/isolated-failure.json', 't7b8192-interleave-p8192-dk5/isolated-failure.json', 'ly7b8192-split-p8192-dspec0/isolated-failure.json', 'ly7b8192-split-p8192-dk5/isolated-failure.json', 'ly7b8192-interleave-p8192-dspec0/isolated-failure.json', 'ly7b8192-interleave-p8192-dk5/isolated-failure.json', 'ly7b2048-split-p2048-dspec0/isolated-failure.json', 'ly7b2048-split-p2048-dk5/isolated-failure.json', 'ly7b2048-interleave-p2048-dspec0/isolated-failure.json', 'ly7b2048-interleave-p2048-dk5/isolated-failure.json', 't7b2048-split-p2048-dspec0/isolated-failure.json', 't7b2048-split-p2048-dk5/isolated-failure.json', 't7b2048-interleave-p2048-dspec0/isolated-failure.json', 't7b2048-interleave-p2048-dk5/isolated-failure.json'])

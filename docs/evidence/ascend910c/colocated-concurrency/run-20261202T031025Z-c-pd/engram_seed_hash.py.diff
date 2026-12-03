@@ -1,0 +1,11 @@
+--- engram_history.py
++++ engram_seed_hash.py
+@@ -500,7 +500,7 @@
+                 history[rows[present], shift] = values[present]
+                 active[rows] = present
+         import bench_ngram_boundary
+-        bench_ngram_boundary.restore(self,history,positions,request_ids,block_table,block_size)
++        bench_ngram_boundary.restore(self,history,positions,request_ids,block_table,block_size,input_ids)
+         products = history[:, None] * self.multipliers
+         rolling, hashes = products[..., 0], []
+         for shift in range(1, self.lookback):

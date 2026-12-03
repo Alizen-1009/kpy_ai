@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/drive_after_a_all.py", line 57, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/drive_after_a_all.py", line 43, in main
+    interconnect()
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/drive_after_a_all.py", line 10, in interconnect
+    run(B,"measure_request_cache.py",["bytes01"],"bytes01-driver.log")
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/drive_after_a.py", line 17, in run
+    subprocess.run([sys.executable,'-Bu',str(folder/file),*args],cwd=folder,
+  File "/usr/lib64/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-Bu', '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-b-interconnect/measure_request_cache.py', 'bytes01']' returned non-zero exit status 1.

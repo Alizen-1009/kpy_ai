@@ -1,0 +1,86 @@
+{
+  "utc": "2026-12-02T11:09:44.068840+00:00",
+  "user_prompt_tokens": 1024,
+  "user_target_tokens": 256,
+  "p_model_prompt": 1024,
+  "p_emitted": 9854,
+  "oracle_first": 9854,
+  "d_input_position": 1024,
+  "d_target_tokens": 255,
+  "model_work": {
+    "p": {
+      "tokens": 1024,
+      "model_batches": 1
+    },
+    "d": {
+      "tokens": 1,
+      "model_batches": 1
+    }
+  },
+  "producer_boundary": {
+    "rid": "cmpl-pb-d641f54457e749afa23a7cff63da3b97-0-b64f8626",
+    "prompt": 1024,
+    "computed": 1024,
+    "in_flight": 0,
+    "processed": 1024
+  },
+  "stats": {
+    "p": {
+      "prefill": [
+        {
+          "rid": "cmpl-pb-d641f54457e749afa23a7cff63da3b97-0-b64f8626",
+          "prompt": 1024,
+          "local_compute": 1024,
+          "external": 0,
+          "local_cache": 0
+        }
+      ],
+      "finished": [
+        {
+          "rid": "cmpl-pb-d641f54457e749afa23a7cff63da3b97-0",
+          "arrival_wall_s": 1796209775.1018975,
+          "queued_s": 269933.192354945,
+          "scheduled_s": 269933.192363475,
+          "first_token_s": 269933.650283469,
+          "last_token_s": 269933.650283469,
+          "queue_s": 8.529983460903168e-06,
+          "prefill_s": 0.45791999401990324,
+          "decode_s": 0.0,
+          "n_prompt": 1025,
+          "n_output": 1,
+          "cached": 0,
+          "tpot_s": 0
+        }
+      ]
+    },
+    "d": {
+      "prefill": [
+        {
+          "rid": "cmpl-pb-d641f54457e749afa23a7cff63da3b97-0-91fae78c",
+          "prompt": 1025,
+          "local_compute": 1,
+          "external": 1024,
+          "local_cache": 0
+        }
+      ],
+      "finished": [
+        {
+          "rid": "cmpl-pb-d641f54457e749afa23a7cff63da3b97-0",
+          "arrival_wall_s": 1796209775.7859123,
+          "queued_s": 269933.876392116,
+          "scheduled_s": 269933.917958827,
+          "first_token_s": 269934.088665651,
+          "last_token_s": 269942.115514193,
+          "queue_s": 0.04156671097734943,
+          "prefill_s": 0.17070682399207726,
+          "decode_s": 8.026848542038351,
+          "n_prompt": 1025,
+          "n_output": 255,
+          "cached": 1024,
+          "tpot_s": 0.03160176591353682
+        }
+      ]
+    }
+  },
+  "merged_output_matches": false
+}

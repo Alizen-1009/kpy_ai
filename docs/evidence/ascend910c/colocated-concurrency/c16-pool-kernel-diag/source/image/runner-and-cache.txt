@@ -1,0 +1,673 @@
+Frozen image vllm_ascend/worker/model_runner_v1.py
+67035d97f1cea4ae2df31adcc33f1de952f4cab6d8421e76df512296e0e3185e
+   854	    def _update_states(self, scheduler_output: "SchedulerOutput") -> Callable | None:
+   855	        # Temporary rewind guard for KV-load-failure recompute.
+   856	        # This can be removed after the upstream fix is merged.
+   857	        req_data = scheduler_output.scheduled_cached_reqs
+   858	
+   859	        if self.use_async_scheduling:
+   860	            for i, req_id in enumerate(req_data.req_ids):
+   861	                req_state = self.requests.get(req_id)
+   862	                if req_state is None:
+   863	                    continue
+   864	
+   865	                num_computed_tokens = req_data.num_computed_tokens[i]
+   866	                if num_computed_tokens < req_state.num_computed_tokens:
+   867	                    req_state.prev_num_draft_len = 0
+   868	
+   869	        self._apply_pp_sampled_tokens_from_scheduler_output(scheduler_output)
+   870	        sampling_metadata = super()._update_states(scheduler_output)
+   871	        self._track_tmp_encoder_cache_refs(scheduler_output)
+   872	        return sampling_metadata
+  1191	        # Determine if it's a splitfuse batch
+  1192	        with_prefill = attn_state not in [AscendAttentionState.DecodeOnly, AscendAttentionState.SpecDecoding]
+  1193	        self.with_prefill = with_prefill
+  1194	
+  1195	        # Get positions.
+  1196	        cu_num_tokens = self._get_cumsum_and_arange(
+  1197	            num_scheduled_tokens, self.query_pos.np
+  1198	        )
+  1199	        positions_np = self._positions_np_buf[:total_num_scheduled_tokens]
+  1200	        np.add(
+  1201	            self.input_batch.num_computed_tokens_cpu[req_indices],
+  1202	            self.query_pos.np[: cu_num_tokens[-1]],
+  1203	            out=positions_np,
+  1204	        )
+  1300	                    )
+  1301	
+  1302	                output_idx += num_sched
+  1303	
+  1304	        self.query_start_loc.np[0] = 0
+  1305	        self.query_start_loc.np[1 : num_reqs + 1] = cu_num_tokens
+  1306	        self.query_start_loc.copy_to_gpu()
+  1307	
+  1308	        # Now, query_start_loc is padded.
+  1309	        # But gdn needs an unpadded one.
+  1310	        # gdn_query_start_loc is an unpadded version of query_start_loc.
+  1311	        # TODO delete it if fia's check is removed.
+  1312	        if self._has_gdn:
+  1313	            self.gdn_query_start_loc.np[0] = 0
+  1314	            self.gdn_query_start_loc.np[1 : num_reqs + 1] = cu_num_tokens
+  1315	            self.gdn_query_start_loc.np[num_reqs + 1 :].fill(cu_num_tokens[-1])
+  1316	            self.gdn_query_start_loc.copy_to_gpu()
+  1317	
+  1318	
+  1319	        # Compute optimistic seq_lens (assumes all draft tokens from previous
+  1320	        # iteration accepted). Store in optimistic_seq_lens_cpu for use by
+  1321	        # _build_attention_metadata (max_seq_len) and discard_request_mask.
+  1322	        # seq_lens (GPU) will be computed later using the same optimistic values.
+  1323	        torch.add(
+  1324	            self.input_batch.num_computed_tokens_cpu_tensor[:num_reqs],
+  1325	            torch.from_numpy(num_scheduled_tokens),
+  1326	            out=self.optimistic_seq_lens_cpu[:num_reqs],
+  1327	        )
+  1328	        self.optimistic_seq_lens_cpu[num_reqs:].fill_(0)
+  1329	
+  1330	        # Fill unused with -1. Needed for reshape_and_cache in attention_cp
+  1331	        self.query_start_loc.gpu[num_reqs + 1 :].fill_(-1)
+  1332	
+  1461	                    positions_np[:total_num_scheduled_tokens]
+  1462	                ).to(self.device),
+  1463	                non_blocking=True,
+  1464	            )
+  1465	        else:
+  1466	            self.positions[:total_num_scheduled_tokens] = (
+  1467	                self.num_computed_tokens[req_indices_gpu].to(torch.int64)
+  1468	                + self.query_pos.gpu[:total_num_scheduled_tokens]
+  1469	            )
+  1470	
+  1471	        self.seq_lens[:num_reqs] = (
+  1472	            self.num_computed_tokens[:num_reqs] + num_scheduled_tokens_gpu
+  1473	        )
+  1474	        self.seq_lens[num_reqs:].fill_(0)
+  1475	
+  1476	        # In async spec decode mode, optimistic_seq_lens_cpu assumes all
+  1477	        # tokens from the previous speculative step were accepted. Correct it
+  2195	                    return self.kv_connector_no_forward(scheduler_output, self.vllm_config)
+  2196	                if self.cache_config.kv_sharing_fast_prefill:
+  2197	                    assert not self.num_prompt_logprobs, (
+  2198	                        "--kv-sharing-fast-prefill produces incorrect "
+  2199	                        "logprobs for prompt tokens, tokens, please disable "
+  2200	                        "it when the requests need prompt logprobs"
+  2201	                    )
+  2202	
+  2203	                num_reqs = self.input_batch.num_reqs
+  2204	                req_ids = self.input_batch.req_ids
+  2205	                tokens = [scheduler_output.num_scheduled_tokens[i] for i in req_ids]
+  2206	                if (scheduler_output.total_num_scheduled_tokens <= 0
+  2207	                        or not tokens or sum(tokens) == 0):
+  2208	                    if not has_kv_transfer_group():
+  2209	                        return EMPTY_MODEL_RUNNER_OUTPUT
+  2210	                    return self.kv_connector_no_forward(scheduler_output, self.vllm_config)
+  2211	                self._start_dump_data(scheduled_tokens = scheduler_output.num_scheduled_tokens)
+  2212	                num_scheduled_tokens_np = np.array(tokens, dtype=np.int32)
+  2213	                max_num_scheduled_tokens = int(num_scheduled_tokens_np.max())
+  2214	                (
+  2215	                    logits_indices,
+  2216	                    spec_decode_metadata,
+  2217	                    total_num_scheduled_tokens,
+  2218	                ) = self._prepare_inputs(
+  2219	                    scheduler_output,
+  2220	                    num_scheduled_tokens_np,
+  2221	                )
+  2222	
+  2223	                num_tokens_unpadded = scheduler_output.total_num_scheduled_tokens
+  2224	                cascade_attn_prefix_lens = None
+  2225	                # Disable cascade attention when using microbatching (DBO)
+  2226	                if self.cascade_attn_enabled and not self.parallel_config.enable_dbo:
+  2227	                    # Pre-compute cascade attention prefix lengths
+  2228	                    cascade_attn_prefix_lens = self._compute_cascade_attn_prefix_lens(
+  2229	                        num_scheduled_tokens_np,
+  2230	                        self.input_batch.num_computed_tokens_cpu[:num_reqs],
+  2231	                        scheduler_output.num_common_prefix_blocks,
+  2232	                    )
+  2233	
+  2234	                (
+  2235	                    cudagraph_mode,
+  2236	                    batch_desc,
+  2237	                    should_ubatch,
+  2238	                    num_tokens_across_dp,
+  2239	                    cudagraph_stats,
+  2240	                ) = self._determine_batch_execution_and_padding(
+  2241	                    num_tokens=num_tokens_unpadded,
+  2242	                    num_reqs=num_reqs,
+  2243	                    num_scheduled_tokens_np=num_scheduled_tokens_np,
+  2244	                    max_num_scheduled_tokens=max_num_scheduled_tokens,
+  2245	                    use_cascade_attn=cascade_attn_prefix_lens is not None,
+  2246	                    force_eager=self.model_config.enforce_eager,
+  2247	                    num_encoder_reqs=len(scheduler_output.scheduled_encoder_inputs),
+  2248	                )
+  2249	
+  2250	                if logger.isEnabledFor(logging.DEBUG):
+  2251	                    logger.debug(
+  2252	                        "Running batch with cudagraph_mode: %s, batch_descriptor: %s, "
+  2253	                        "should_ubatch: %s, num_tokens_across_dp: %s",
+  2254	                        cudagraph_mode,
+  2310	                            num_reqs,
+  2311	                            self.requests,
+  2312	                            self.mamba_state_idx,
+  2313	                        )
+  2314	
+  2315	                use_spec_decode = len(scheduler_output.scheduled_spec_decode_tokens) > 0
+  2316	                ubatch_slices_attn = ubatch_slices_padded if pad_attn else ubatch_slices
+  2317	
+  2318	                if (
+  2319	                    cudagraph_mode == CUDAGraphMode.FULL
+  2320	                    or (enable_sp() and not self.model_config.use_mla)
+  2321	                    and self.dcp_size == 1
+  2322	                ):
+  2323	                    # Currently, Graph Mode and SP will both pad num_tokens,
+  2324	                    # Another possible condition is num_tokens_padded != num_tokens_unpadded
+  2325	                    # but this scope is way too big and the consequences are unpredictable
+  2326	                    num_reqs_padded = self._pad_query_start_loc_for_fia(
+  2327	                        self.query_start_loc,
+  2328	                        num_tokens_padded,
+  2329	                        num_reqs_padded,
+  2330	                        num_reqs,
+  2331	                        cudagraph_mode,
+  2332	                        batch_desc.num_reqs,
+  2333	                    )
+  2334	
+  2335	                (attn_metadata, spec_decode_common_attn_metadata) = self._build_attention_metadata(
+  2336	                    num_tokens=num_tokens_unpadded,
+  2337	                    num_tokens_padded=num_tokens_padded,
+  2338	                    num_reqs=num_reqs,
+  2339	                    num_reqs_padded=num_reqs_padded,
+  2340	                    max_query_len=max_num_scheduled_tokens,
+  2341	                    ubatch_slices=ubatch_slices_attn,
+  2342	                    logits_indices=logits_indices,
+  2343	                    use_spec_decode=use_spec_decode,
+  2344	                    num_scheduled_tokens=scheduler_output.num_scheduled_tokens,
+  2345	                    num_scheduled_tokens_np=num_scheduled_tokens_np,
+  2346	                    cascade_attn_prefix_lens=cascade_attn_prefix_lens,
+  2347	                    cudagraph_runtime_mode=cudagraph_mode,
+  2348	                    batch_descriptor=batch_desc,
+  2349	                )
+  2350	
+  2351	                self._sanitize_placeholder_input_ids_for_forward(
+  2352	                    scheduler_output,
+  2353	                    num_tokens_padded,
+  2354	                )
+  2386	        # DeepSeek-V4 vision router needs raw sentinel ids during image
+  2387	        # prefill, so keep that pass eager.
+  2388	        num_encoder_reqs = len(scheduler_output.scheduled_encoder_inputs)
+  2389	        has_encoder_input = num_encoder_reqs > 0 and (
+  2390	            self.model_config.is_encoder_decoder
+  2391	            or self.model_config.requires_raw_input_tokens
+  2392	        )
+  2393	        # V4.1's Python reference compressor/indexer path is correctness-safe
+  2394	        # in eager mode, while only uniform decode is prepared for a full ACL
+  2395	        # graph. FULL_DECODE_ONLY dispatches prefills and unsupported decode
+  2396	        # shapes as runtime NONE; bypass the compiled model for those calls so
+  2397	        # the mode is genuinely "eager prefill + full-graph decode".
+  2398	        hf_model_type = getattr(self.model_config.hf_config, "model_type", None)
+  2399	        hf_text_model_type = getattr(
+  2400	            self.model_config.hf_text_config, "model_type", None
+  2401	        )
+  2402	        is_deepseek_v41 = (
+  2403	            hf_model_type in ("deepseek_v4.1", "deepseek_v41")
+  2404	            or hf_text_model_type in ("deepseek_v4.1_text", "deepseek_v41_text")
+  2405	        )
+  2406	        v41_eager_fallback = (
+  2407	            is_deepseek_v41 and cudagraph_mode == CUDAGraphMode.NONE
+  2408	        )
+  2409	
+  2410	        # Run forward pass
+  2411	        defer_kv_connector_finalize = self.speculative_config is not None and (
+  2412	            get_pp_group().is_last_rank or self.broadcast_pp_output
+  2413	        )
+  2414	        active_device_metadata_executor = self._prepare_device_metadata_for_forward(cudagraph_mode)
+  2415	        with (
+  2416	            record_function_or_nullcontext("forward"),
+  2417	            set_ascend_forward_context(
+  2418	                attn_metadata,
+  2419	                self.vllm_config,
+  2420	                num_tokens=num_tokens_padded,
+  2421	                num_tokens_across_dp=num_tokens_across_dp,
+  2422	                aclgraph_runtime_mode=cudagraph_mode,
+  2423	                batch_descriptor=batch_desc,
+  2424	                num_actual_tokens=scheduler_output.total_num_scheduled_tokens,
+  2425	                model_instance=self.model,
+  2426	                device_metadata_executor=active_device_metadata_executor,
+  2427	                skip_compiled=has_encoder_input or v41_eager_fallback,
+  2428	                has_sinks=self._has_sinks,
+  2429	                eplb_heat_collection_status=self.eplb_heat_collection_status if self.dynamic_eplb else False,
+  2430	            ),
+  2431	            self.maybe_get_kv_connector_output(
+  2432	                scheduler_output,
+  2433	                **(
+  2434	                    {"defer_finalize": defer_kv_connector_finalize}
+  2435	                ),
+  2436	            ) as kv_connector_output,
+  2437	        ):
+  2438	            # Mamba state copy must run AFTER the KV transfer load finishes,
+  2439	            # otherwise the copy would race with in-flight layerwise loads and
+  2440	            # read half-loaded state. With a layerwise-capable connector we
+  2441	            # defer the copy: prepare_mamba_state_copy stages per-layer copy
+  2442	            # metadata here, and each layer's copy is executed right after its
+  2443	            # own KV load completes (wait_for_layer_load), overlapping the copy
+  2444	            # with the remaining layers' loads. Non-layerwise connectors keep
+  2445	            # the batched copy after all loads finish (do_mamba_copy_block).
+  2446	            mamba_copy_connector = None
+  2447	            if self.cache_config.mamba_cache_mode == "align":
+  2448	                if has_kv_transfer_group():
+  2449	                    connector = get_kv_transfer_group()
+  2450	                    prepare_mamba_state_copy = getattr(
+  2451	                        connector,
+  2452	                        "prepare_mamba_state_copy",
+  2453	                        None,
+  2454	                    )
+  2455	                    if callable(prepare_mamba_state_copy) and prepare_mamba_state_copy(preprocess_bufs):
+  2456	                        mamba_copy_connector = connector
+  2457	                if mamba_copy_connector is None:
+  2458	                    mamba_utils.do_mamba_copy_block(preprocess_bufs)
+  2459	            hidden_states = self._model_forward(
+  2460	                num_tokens_padded, input_ids, positions, intermediate_tensors, inputs_embeds, **model_kwargs
+  2461	            )
+  2462	            # Verify every scheduled layer executed its deferred copy.
+  2463	            if self.cache_config.mamba_cache_mode == "align" and mamba_copy_connector is not None:
+  2464	                mamba_copy_connector.finish_mamba_state_copy()
+  2465	        if active_device_metadata_executor is not None:
+  2466	            active_device_metadata_executor.release()
+  2467	        with record_function_or_nullcontext("post process"):
+  3002	    def _prepare_device_metadata_for_forward(
+  3003	        self, cudagraph_runtime_mode: CUDAGraphMode
+  3004	    ) -> DeviceMetadataExecutor | None:
+  3005	        executor = self.device_metadata_executor
+  3006	        if executor is None or not executor.submission_in_flight:
+  3007	            return None
+  3008	        if cudagraph_runtime_mode == CUDAGraphMode.FULL and not executor.uses_external_events:
+  3009	            raise RuntimeError("Full-graph device metadata requires external events")
+  3010	        return executor
+  3011	
+  3012	    def _pad_for_sequence_parallelism(self, num_scheduled_tokens: int) -> int:
+  3013	        # Pad tokens to multiple of tensor_parallel_size when
+  3014	        # enabled collective fusion for SP
+  3015	        tp_size = self.vllm_config.parallel_config.tensor_parallel_size
+  3016	        # Native MoE SP and DSA-CP shard tokens at different boundaries, but
+  3017	        # both require equal token counts on every TP rank.
+  3018	        if enable_sp(self.vllm_config) or enable_dsa_cp():
+  3019	            return round_up(num_scheduled_tokens, tp_size)
+  3020	        return num_scheduled_tokens
+  3021	
+  3022	    # Keep PP intermediate tensors local to the sequence-parallel shard.
+  3023	    def sync_and_slice_intermediate_tensors(
+  3024	        self,
+  3025	        num_tokens: int,
+  3026	        intermediate_tensors: IntermediateTensors | None,
+  3027	        sync_self: bool,
+  3028	    ) -> IntermediateTensors:
+  3029	        assert self.intermediate_tensors is not None
+  3030	        tp = self.vllm_config.parallel_config.tensor_parallel_size
+  3031	
+  3032	        if sync_self:
+  3033	            assert intermediate_tensors is not None
+  3034	            for k, v in intermediate_tensors.items():
+  3035	                copy_len = (num_tokens + tp - 1) // tp if enable_sp() else num_tokens
+  3036	                if k not in self.intermediate_tensors.tensors:
+  3078	        force_num_active_loras: int | None = None,
+  3079	        num_encoder_reqs: int = 0,
+  3080	    ) -> tuple[CUDAGraphMode, BatchDescriptor, bool, torch.Tensor | None, CUDAGraphStat | None]:
+  3081	        num_tokens_padded = self._pad_for_sequence_parallelism(num_tokens)
+  3082	        # A stateful P/D handoff can use a uniform decode graph even at
+  3083	        # prompt_len - 1 computed tokens. Keep first-token prefills out.
+  3084	        has_initial_state = np.all(self.input_batch.num_computed_tokens_cpu[:num_reqs] > 0)
+  3085	        uniform_decode = (
+  3086	            (
+  3087	                has_initial_state
+  3088	                and (max_num_scheduled_tokens == self.uniform_decode_query_len)
+  3089	                and (num_tokens == max_num_scheduled_tokens * num_reqs)
+  3090	            )
+  3091	            if force_uniform_decode is None
+  3092	            else force_uniform_decode
+  3093	        )
+  3094	        # Encoder-decoder models only support CG for decoder_step > 0 (no enc_output
+  3095	        # is present). Also, chunked-prefill is disabled, so batch are uniform.
+  3184	        """
+  3185	        :return: tuple[attn_metadata, spec_decode_common_attn_metadata]
+  3186	        """
+  3187	        # Attention metadata is not needed for attention free models
+  3188	        if len(self.kv_cache_config.kv_cache_groups) == 0:
+  3189	            return {}, None
+  3190	        num_tokens_padded = num_tokens_padded or num_tokens
+  3191	        num_reqs_padded = num_reqs_padded or num_reqs
+  3192	        if self.sparse_kv_offload_enabled:
+  3193	            update_sparse_kv_offload_metadata(
+  3194	                num_tokens,
+  3195	                num_reqs,
+  3196	                num_tokens_padded,
+  3197	                num_reqs_padded,
+  3198	                self.input_batch.req_ids[:num_reqs],
+  3199	                self.query_start_loc,
+  3200	                self._offload_req_ids_tensor,
+  3201	                self._offload_token_to_req,
+  3202	            )
+  3203	        attn_metadata: PerLayerAttnMetadata = {}
+  3204	        device_metadata_tasks: list[DeviceMetadataTask] | None = (
+  3205	            [] if self.device_metadata_executor is not None else None
+  3206	        )
+  3207	        if ubatch_slices is not None:
+  3208	            attn_metadata = [dict() for _ in range(len(ubatch_slices))]
+  3209	
+  3210	        if for_cudagraph_capture:
+  3211	            # For some attention backends (e.g. FA) with sliding window models we need
+  3212	            # to make sure the backend see a max_seq_len that is larger to the sliding
+  3213	            # window size when capturing to make sure the correct kernel is selected.
+  3214	            max_seq_len = self.max_model_len
+  3215	        else:
+  3216	            max_seq_len = self.optimistic_seq_lens_cpu.numpy()[:num_reqs].max().item()
+  3217	
+  3218	
+  3219	        kv_cache_groups = self.kv_cache_config.kv_cache_groups
+  3220	
+  3221	        def _get_dcp_metadata(block_table_tensor):
+  3222	            if not self.use_dcp:
+  3223	                return None, block_table_tensor
+  3224	
+  3225	            fixed_decode_seq_lens_cpu = None
+  3226	            if self.use_async_spec_decode:
+  3227	                fixed_decode_seq_lens_cpu = self.optimistic_seq_lens_cpu[:num_reqs].numpy()
+  3228	
+  3229	            assert num_reqs_padded is not None
+  3230	            return self.dcp_manager.generate_dcp_metadata(
+  3231	                num_tokens,
+  3232	                self.query_lens,
+  3233	                self.input_batch,
+  3234	                num_scheduled_tokens_np,
+  3235	                block_table_tensor,
+  3236	                num_reqs_padded,
+  3237	                num_reqs,
+  3238	                fixed_decode_seq_lens_cpu,
+  3239	            )
+  3240	
+  3241	        def _get_block_table_and_slot_mapping(
+  3242	            kv_cache_gid: int,
+  3243	        ):
+  3244	            assert num_reqs_padded is not None and num_tokens_padded is not None
+  3245	            kv_cache_spec = kv_cache_groups[kv_cache_gid].kv_cache_spec
+  3246	            if isinstance(kv_cache_spec, EncoderOnlyAttentionSpec):
+  3247	                blk_table_tensor = torch.zeros(
+  3327	        cm_base = AscendCommonAttentionMetadata(
+  3328	            query_start_loc=self.query_start_loc.gpu[: num_reqs_padded + 1],
+  3329	            query_start_loc_cpu=self.query_start_loc.cpu[: num_reqs_padded + 1],
+  3330	            seq_lens=self.seq_lens[:num_reqs_padded],
+  3331	            # Always pass optimistic_seq_lens_cpu via _seq_lens_cpu so NPU
+  3332	            # attention backends can get CPU seq_lens without GPU->CPU sync.
+  3333	            # This is separate from seq_lens_cpu (None in async) which eagle
+  3334	            # proposer checks to distinguish async/non-async behavior.
+  3335	            _seq_lens_cpu=self.optimistic_seq_lens_cpu[:num_reqs_padded],
+  3336	            seq_lens_cpu_upper_bound=self.optimistic_seq_lens_cpu[:num_reqs_padded],
+  3337	            # TODO
+  3338	            seq_lens_cpu=seq_lens_cpu,
+  3339	            # TODO
+  3340	            # num_computed_tokens_cpu=self.input_batch.num_computed_tokens_cpu_tensor[:num_reqs_padded],
+  3341	            num_computed_tokens_cpu=num_computed_tokens_cpu,
+  3342	            num_reqs=num_reqs_padded,
+  3343	            num_actual_tokens=num_tokens,
+  3344	            max_query_len=max_query_len,
+  3345	            max_seq_len=max_seq_len,
+  3346	            block_table_tensor=block_table_gid_0,
+  3347	            slot_mapping=slot_mapping_gid_0,
+  3348	            causal=True,
+  3349	            is_prefilling=is_prefilling,
+  3350	            num_input_tokens=num_tokens_padded,
+  3351	            actual_seq_lengths_q=self.actual_seq_lengths_q,
+  3352	            positions=self.positions,
+  3353	            positions_cpu=None,
+  3354	            attn_state=self.attn_state,
+  3355	            decode_token_per_req=self.decode_token_per_req,
+  3428	            if (
+  3429	                use_spec_decode
+  3430	                and isinstance(builder, GDNAttentionMetadataBuilder)
+  3431	                and not is_gdn_noop
+  3432	            ):
+  3433	                assert ubid is None, "UBatching not supported with GDN yet"
+  3434	                extra_attn_metadata_args = dict(
+  3435	                    num_accepted_tokens=self.num_accepted_tokens.gpu[:num_reqs_padded],
+  3436	                    num_decode_draft_tokens_cpu=self.num_decode_draft_tokens.cpu[:num_reqs_padded],
+  3437	                )
+  3438	
+  3439	            if isinstance(builder, (AscendDSAMetadataBuilder, AscendDSACPMetadataBuilder)):
+  3548	                    common_v41_batch_metadata,
+  3549	                )
+  3550	        if req_doc_ranges is not None:
+  3551	            if isinstance(attn_metadata, list):
+  3552	                for ub_metadata in attn_metadata:
+  3553	                    for _metadata in ub_metadata.values():
+  3554	                        _metadata.mm_prefix_range = req_doc_ranges  # type: ignore[attr-defined]
+  3555	            else:
+  3556	                for _metadata in attn_metadata.values():
+  3557	                    _metadata.mm_prefix_range = req_doc_ranges  # type: ignore[attr-defined]
+  3558	
+  3559	        if spec_decode_common_attn_metadata is not None and (
+  3560	            num_reqs != num_reqs_padded or num_tokens != num_tokens_padded
+  3561	        ):
+  3562	            # Currently the drafter still only uses piecewise cudagraphs (and modifies
+  3563	            # the attention metadata in directly), and therefore does not want to use
+  3564	            # padded attention metadata.
+  3565	            spec_decode_common_attn_metadata = spec_decode_common_attn_metadata.unpadded(num_tokens, num_reqs)
+  3566	        if device_metadata_tasks:
+  3567	            assert self.device_metadata_executor is not None
+  3568	            self.device_metadata_executor.submit(
+  3569	                device_metadata_tasks,
+  3570	                batch_descriptor if cudagraph_runtime_mode == CUDAGraphMode.FULL else None,
+  3571	            )
+  3572	        return attn_metadata, spec_decode_common_attn_metadata
+  3573	
+  3574	    def _should_build_dummy_attn_metadata(
+  3575	        self,
+  3576	        force_attention: bool = False,
+  3577	        is_profile: bool = False,
+  4190	                kv_cache_config,
+  4191	                self.sparse_kv_offload_config,
+  4192	            )
+  4193	        kv_caches = self.initialize_kv_cache_tensors(kv_cache_config)
+  4194	        if any(is_circular_spec(g.kv_cache_spec) for g in kv_cache_config.kv_cache_groups):
+  4195	            # Lazy import avoids the model/cache registration cycle.
+  4196	            from vllm_ascend.models.deepseek_v41.compressor import DeepseekV41Compressor
+  4197	
+  4198	            for module in self.model.modules():
+  4199	                if isinstance(module, DeepseekV41Compressor) and module.ratio == 2:
+  4200	                    module.prepare_ring_compressor(self.max_num_tokens, self.device)
+  4201	
+  4202	        # TODO: refactor the logic of attention
+  4203	        if (
+  5327	        for i, attn_backend_map in enumerate(attention_backend_maps):
+  5328	            self.attn_groups.append(create_attn_groups(attn_backend_map, i))
+  5329	
+  5330	        device_metadata_providers = {
+  5331	            id(builder): builder
+  5332	            for attn_groups in self.attn_groups
+  5333	            for attn_group in attn_groups
+  5334	            for builder in attn_group.metadata_builders
+  5335	            if isinstance(builder, DeviceMetadataTaskProvider)
+  5336	        }
+  5337	        if device_metadata_providers:
+  5338	            self.device_metadata_executor = DeviceMetadataExecutor()
+  5339	            self.device_metadata_providers = device_metadata_providers
+  5340	            for provider in device_metadata_providers.values():
+  5341	                provider.enable_device_metadata()
+  5342	
+  5343	        # Calculate reorder batch threshold (if needed)
+  5344	        self.calculate_reorder_batch_threshold()
+Frozen image vllm/v1/worker/gpu_model_runner.py
+  1115	    def _may_reorder_batch(self, scheduler_output: "SchedulerOutput") -> None:
+  1116	        """
+  1117	        Update the order of requests in the batch based on the attention
+  1118	        backend's needs. For example, some attention backends (namely MLA) may
+  1119	        want to separate requests based on if the attention computation will be
+  1120	        compute-bound or memory-bound.
+  1121	
+  1122	        Args:
+  1123	            scheduler_output: The scheduler output.
+  1124	        """
+  1125	        # Attention free models have zero kv_cache_groups, however models
+  1126	        # like Mamba are also attention free but use the kv_cache for
+  1127	        # keeping its internal state. This is why we check the number
+  1128	        # of kv_cache groups instead of solely checking
+  1129	        # for self.model_config.is_attention_free.
+  1130	        if len(self.kv_cache_config.kv_cache_groups) == 0:
+  1131	            return
+  1132	
+  1133	        if self.reorder_batch_threshold is not None:
+  1134	            reorder_batch_to_split_decodes_and_prefills(
+  1135	                self.input_batch,
+  1136	                scheduler_output,
+  1137	                decode_threshold=self.reorder_batch_threshold,
+  1138	            )
+  1139	
+  1509	        # Add the new or resumed requests to the persistent batch.
+  1510	        # The smaller empty indices are filled first.
+  1511	        for request in reqs_to_add:
+  1512	            self.input_batch.add_request(request)
+  1513	            self.input_batch.update_req_spec_token_ids(request, scheduled_spec_tokens)
+  1514	
+  1515	        # Condense the batched states if there are gaps left by removed requests
+  1516	        self.input_batch.condense()
+  1517	        # Allow attention backend to reorder the batch, potentially
+  1518	        self._may_reorder_batch(scheduler_output)
+  1519	        # Refresh batch metadata with any pending updates.
+  1520	        self.input_batch.refresh_metadata()
+  7220	    def calculate_reorder_batch_threshold(self) -> None:
+  7221	        """
+  7222	        Choose the minimum reorder batch threshold from all attention groups.
+  7223	        Backends should be able to support lower threshold then what they request
+  7224	        just may have a performance penalty due to that backend treating decodes
+  7225	        as prefills.
+  7226	        """
+  7227	        min_none_high = lambda a, b: a if b is None else b if a is None else min(a, b)
+  7228	
+  7229	        reorder_batch_thresholds: list[int | None] = [
+  7230	            group.get_metadata_builder().reorder_batch_threshold
+  7231	            for group in self._attn_group_iterator()
+  7232	        ]
+  7233	        # If there are no attention groups (attention-free model) or no backend
+  7234	        # reports a threshold, leave reordering disabled.
+  7235	        if len(reorder_batch_thresholds) == 0:
+  7236	            self.reorder_batch_threshold = None
+  7237	            return
+  7238	        self.reorder_batch_threshold = reduce(min_none_high, reorder_batch_thresholds)  # type: ignore[assignment]
+Frozen image vllm/v1/cudagraph_dispatcher.py
+   263	        allowed_modes = valid_modes or CUDAGraphMode.valid_runtime_modes()
+   264	
+   265	        if invalid_modes:
+   266	            allowed_modes -= invalid_modes
+   267	
+   268	        assert len(allowed_modes) >= 1, (
+   269	            f"No allowed cudagraph modes: valid_modes={valid_modes}, "
+   270	            f"invalid_modes={invalid_modes}"
+   271	        )
+   272	        max_size = self.compilation_config.max_cudagraph_capture_size
+   273	
+   274	        if (
+   275	            not self.keys_initialized
+   276	            or self.cudagraph_mode == CUDAGraphMode.NONE
+   277	            or max_size is None
+   278	            or num_tokens > max_size
+   279	            or allowed_modes <= {CUDAGraphMode.NONE}
+   280	        ):
+   281	            return CUDAGraphMode.NONE, BatchDescriptor(num_tokens)
+Frozen image vllm_ascend/core/deepseek_v41.py
+    65	
+    66	
+    67	@dataclass(frozen=True, kw_only=True)
+    68	class DeepseekV41CompressorStateSpec(AscendCircularBufferSpec):
+    69	    """One private FP32 KV/score ring page for each active request."""
+    70	
+    71	    compress_ratio: int = 1
+    72	
+    73	    def __post_init__(self):
+    74	        if self.dtype != torch.float32 or self.block_size != STATE_RING_ROWS or self.compress_ratio != 1:
+    75	            raise ValueError("Aurora state requires a 32-row FP32 uncompressed ring")
+    76	        if self.num_kv_heads != 1:
+    77	            raise ValueError("Aurora state requires one packed KV/score plane")
+    78	
+    79	
+    80	def is_v41_spec(spec):
+    81	    return isinstance(
+    82	        spec,
+    83	        (
+    84	            DeepseekV41FullSpec,
+   265	
+   266	def allocate_cache_config(vllm_config, groups, available_memory):
+   267	    """Allocate four independent layer slots backed by one global block-ID pool."""
+   268	    slots = cache_slots_from_groups(groups)
+   269	    capacity = available_memory // sum(slot.page_size_bytes for slot in slots)
+   270	    num_blocks = may_override_num_blocks(vllm_config, capacity)
+   271	    if num_blocks <= 1 or num_blocks > capacity:
+   272	        raise ValueError("Insufficient V4.1 cache memory (including reserved null block), or unsafe block override")
+   273	    return num_blocks, [
+   274	        KVCacheTensor(
+   275	            size=num_blocks * slot.page_size_bytes,
+   276	            shared_by=[p.name for p in slot.placements],
+   277	            block_stride=slot.page_size_bytes,
+   278	        )
+   279	        for slot in slots
+   280	    ]
+   281	
+   282	
+   283	def reshape_cache(raw: torch.Tensor, spec, *, num_blocks, offset, block_stride):
+   284	    """Create typed per-page views using the containing slot's physical stride."""
+   285	    if raw.dtype != torch.uint8 or raw.ndim != 1 or not raw.is_contiguous():
+   286	        raise ValueError("V4.1 cache requires contiguous one-dimensional uint8 storage")
+   287	    if num_blocks <= 0 or block_stride <= 0 or raw.numel() != num_blocks * block_stride:
+   288	        raise ValueError("V4.1 cache backing does not match its declared layout")
+   289	    plane_sizes = _cache_plane_sizes(spec)
+   290	    if offset < 0 or offset + sum(plane_sizes) > block_stride:
+   291	        raise ValueError("V4.1 cache component exceeds its slot page")
+   292	    if isinstance(spec, DeepseekV41CompressorStateSpec) and sum(plane_sizes) != block_stride:
+   293	        raise ValueError("Aurora circular state must fill its slot with 32 contiguous FP32 rows")
+   294	
+   295	    def view(dtype, width, byte_offset):
+   296	        dtype_size = dtype.itemsize
+   297	        storage_offset = raw.storage_offset() + byte_offset
+   298	        if storage_offset % dtype_size or block_stride % dtype_size or raw.numel() % dtype_size:
+   299	            raise ValueError("V4.1 cache offset/stride is not dtype aligned")
+   300	        return torch.as_strided(
+   301	            raw.view(dtype),
+   302	            size=(num_blocks, spec.storage_block_size, spec.num_kv_heads, width),
+   303	            stride=(block_stride // dtype_size, spec.num_kv_heads * width, width, 1),
+   304	            storage_offset=storage_offset // dtype_size,
+   305	        )
+   306	
+   307	    key = view(spec.dtype, spec.head_size, offset)
+   308	    if isinstance(spec, DeepseekV41IndexerSpec):
+Frozen image vllm_ascend/platform.py
+  1337	def _set_pytorch_npu_alloc_env(vllm_config: VllmConfig) -> None:
+  1338	    # Set "PYTORCH_NPU_ALLOC_CONF=expandable_segments:True" by default to optimize NPU memory management.
+  1339	    # Find more details at https://docs.vllm.ai/projects/ascend/en/latest/faqs.html#how-to-handle-the-out-of-memory-issue
+  1340	    # NOTE: We should not set this environment variable in RL (sleep mode) scenarios.
+  1341	    # Find more details about how to configure this environment variable at https://www.hiascend.com/document/detail/zh/Pytorch/720/comref/Envvariables/Envir_012.html
+  1342	    if vllm_config.model_config and not vllm_config.model_config.enable_sleep_mode:
+  1343	        npu_alloc_configs = os.getenv("PYTORCH_NPU_ALLOC_CONF", "expandable_segments:True")
+  1344	        # This environment variable may have more than one key-value pairs.
+  1345	        # We should append ",expandable_segments:True" to the current configs.
+  1346	        # For example: "page_size:1g" + ",expandable_segments:True".
+  1347	        # NOTE: `max_split_size_mb` or `garbage_collection_threshold` cannot
+  1348	        # be enabled together with `expandable_segments=True`.
+  1349	        if (
+  1350	            "expandable_segments" not in npu_alloc_configs
+  1351	            and "max_split_size_mb" not in npu_alloc_configs
+  1352	            and "garbage_collection_threshold" not in npu_alloc_configs
+  1353	        ):
+  1354	            npu_alloc_configs += ",expandable_segments:True"
+  1355	        os.environ["PYTORCH_NPU_ALLOC_CONF"] = npu_alloc_configs
+  1356	        logger.info("Set PYTORCH_NPU_ALLOC_CONF=%s", npu_alloc_configs)
+  1357	
+  1358	
+  1359	def _disable_expandable_segments() -> None:
+  1360	    """Remove the allocator option that conflicts with sleep mode."""
+  1361	    npu_alloc_configs = os.getenv("PYTORCH_NPU_ALLOC_CONF", "")
+  1362	    if not npu_alloc_configs:
+  1363	        return
+  1364	
+  1365	    filtered_configs = [
+  1366	        config.strip()
+  1367	        for config in npu_alloc_configs.split(",")
+  1368	        if config.strip() and not config.strip().startswith("expandable_segments:")
+  1369	    ]
+  1370	    updated_configs = ",".join(filtered_configs)
+  1371	    if updated_configs != npu_alloc_configs:
+  1372	        os.environ["PYTORCH_NPU_ALLOC_CONF"] = updated_configs
+  1373	        logger.info("Removed expandable_segments from PYTORCH_NPU_ALLOC_CONF: %s", updated_configs)
+  1374	

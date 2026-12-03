@@ -1,0 +1,38 @@
+[
+  {
+    "path": "vllm_ascend/distributed/kv_transfer/././__init__.py",
+    "sha256": "0ba3e840203d010fd78defa29b81514ae02cb941430635e48d9e4948a6729622",
+    "selections": [
+      {
+        "line": 34,
+        "code": [
+          "",
+          "    KVConnectorFactory.register_connector(",
+          "        \"MooncakeHybridConnector\",",
+          "        \"vllm_ascend.distributed.kv_transfer.kv_p2p.mooncake_hybrid_connector\",",
+          "        \"MooncakeConnector\","
+        ]
+      },
+      {
+        "line": 52,
+        "code": [
+          "",
+          "    KVConnectorFactory.register_connector(",
+          "        \"MooncakeLayerwiseConnector\",",
+          "        \"vllm_ascend.distributed.kv_transfer.kv_p2p.mooncake_layerwise_connector\",",
+          "        \"MooncakeLayerwiseConnector\","
+        ]
+      },
+      {
+        "line": 54,
+        "code": [
+          "        \"MooncakeLayerwiseConnector\",",
+          "        \"vllm_ascend.distributed.kv_transfer.kv_p2p.mooncake_layerwise_connector\",",
+          "        \"MooncakeLayerwiseConnector\",",
+          "    )",
+          ""
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,376 @@
+{
+  "utc": "2026-12-02T12:15:14.456421+00:00",
+  "source_recovery": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/pd-window05-original-restored",
+  "original": {
+    "Id": "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3",
+    "Name": "/yuhao-colocated-a-20261201",
+    "Image": "sha256:1f2c08195c5b119aa9a107861fa2efa5d2b93b161f1ae91cb5358923a78cbcef",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 1600168,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T12:08:32.352972909Z",
+      "FinishedAt": "2026-12-02T11:49:09.444444194Z"
+    },
+    "RestartCount": 0,
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/engram_gate.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_gate.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/rope_dsv4.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ops/rope_dsv4.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/dsa_v1.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/attention/dsa_v1.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/token_dispatcher_moemask.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/token_dispatcher.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/engram_hash.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_hash.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/model.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/model.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/scripts/serve_v2.sh",
+        "Destination": "/opt/dsv41/scripts/serve_v2.sh",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-a-20261201/runtime/workspace",
+        "Destination": "/workspace",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/engram_hbm.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_hbm.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/ascend_forward_context.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ascend_forward_context.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-a-20261201/runtime/cache",
+        "Destination": "/numba_cache",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+        "Destination": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/engram_jit_kernel.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_jit_kernel.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/engram_plan_kernel.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_plan_kernel.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/usr/local/Ascend/driver",
+        "Destination": "/usr/local/Ascend/driver",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      }
+    ],
+    "labels": {
+      "experiment": "colocated-concurrency",
+      "org.opencontainers.image.version": "22.04",
+      "owner": "yuhao-vllm-repro",
+      "replica": "A",
+      "run_id": "colocated-a-20261201"
+    },
+    "devices": [
+      {
+        "PathOnHost": "/dev/davinci10",
+        "PathInContainer": "/dev/davinci10",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci11",
+        "PathInContainer": "/dev/davinci11",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci12",
+        "PathInContainer": "/dev/davinci12",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci13",
+        "PathInContainer": "/dev/davinci13",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci14",
+        "PathInContainer": "/dev/davinci14",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci15",
+        "PathInContainer": "/dev/davinci15",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci8",
+        "PathInContainer": "/dev/davinci8",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci9",
+        "PathInContainer": "/dev/davinci9",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci_manager",
+        "PathInContainer": "/dev/davinci_manager",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/devmm_svm",
+        "PathInContainer": "/dev/devmm_svm",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/hisi_hdc",
+        "PathInContainer": "/dev/hisi_hdc",
+        "CgroupPermissions": "rwm"
+      }
+    ],
+    "security": {
+      "Privileged": false,
+      "SecurityOpt": [
+        "no-new-privileges"
+      ],
+      "IpcMode": "private",
+      "Memory": 824633720832,
+      "PidsLimit": 8192,
+      "OomKillDisable": false
+    }
+  },
+  "baseline": {
+    "cid": "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3",
+    "started": "2026-12-02T12:08:32.352972909Z",
+    "pid": 1600168,
+    "metrics": {
+      "num_requests_running": 0.0,
+      "num_requests_waiting": 0.0,
+      "generation_tokens_total": 512.0,
+      "prompt_tokens_total": 2048.0
+    }
+  },
+  "idle": [
+    {
+      "name": "colocated-a",
+      "port": 18561,
+      "health_http_status": 200,
+      "health_body": "",
+      "models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "colocated-a",
+            "object": "model",
+            "created": 1796213711,
+            "owned_by": "vllm",
+            "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+            "parent": null,
+            "max_model_len": 8192,
+            "permission": [
+              {
+                "id": "modelperm-b570670987874f8d",
+                "object": "model_permission",
+                "created": 1796213711,
+                "allow_create_engine": false,
+                "allow_sampling": true,
+                "allow_logprobs": true,
+                "allow_search_indices": false,
+                "allow_view": true,
+                "allow_fine_tuning": false,
+                "organization": "*",
+                "group": null,
+                "is_blocking": false
+              }
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "generation_tokens_total": 512.0,
+        "prompt_tokens_total": 2048.0
+      },
+      "raw_gauges": {
+        "num_requests_running": "vllm:num_requests_running{engine=\"0\",model_name=\"colocated-a\"} 0.0",
+        "num_requests_waiting": "vllm:num_requests_waiting{engine=\"0\",model_name=\"colocated-a\"} 0.0",
+        "generation_tokens_total": "vllm:generation_tokens_total{engine=\"0\",model_name=\"colocated-a\"} 512.0",
+        "prompt_tokens_total": "vllm:prompt_tokens_total{engine=\"0\",model_name=\"colocated-a\"} 2048.0"
+      },
+      "established_connections": {
+        "utc": "2026-12-02T12:15:11.182998+00:00",
+        "argv": [
+          "ss",
+          "-Hnt",
+          "state",
+          "established",
+          "sport",
+          "=",
+          ":18561"
+        ],
+        "stdout": ""
+      }
+    },
+    {
+      "name": "colocated-a",
+      "port": 18561,
+      "health_http_status": 200,
+      "health_body": "",
+      "models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "colocated-a",
+            "object": "model",
+            "created": 1796213714,
+            "owned_by": "vllm",
+            "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+            "parent": null,
+            "max_model_len": 8192,
+            "permission": [
+              {
+                "id": "modelperm-935a90280771491e",
+                "object": "model_permission",
+                "created": 1796213714,
+                "allow_create_engine": false,
+                "allow_sampling": true,
+                "allow_logprobs": true,
+                "allow_search_indices": false,
+                "allow_view": true,
+                "allow_fine_tuning": false,
+                "organization": "*",
+                "group": null,
+                "is_blocking": false
+              }
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "generation_tokens_total": 512.0,
+        "prompt_tokens_total": 2048.0
+      },
+      "raw_gauges": {
+        "num_requests_running": "vllm:num_requests_running{engine=\"0\",model_name=\"colocated-a\"} 0.0",
+        "num_requests_waiting": "vllm:num_requests_waiting{engine=\"0\",model_name=\"colocated-a\"} 0.0",
+        "generation_tokens_total": "vllm:generation_tokens_total{engine=\"0\",model_name=\"colocated-a\"} 512.0",
+        "prompt_tokens_total": "vllm:prompt_tokens_total{engine=\"0\",model_name=\"colocated-a\"} 2048.0"
+      },
+      "established_connections": {
+        "utc": "2026-12-02T12:15:14.194705+00:00",
+        "argv": [
+          "ss",
+          "-Hnt",
+          "state",
+          "established",
+          "sport",
+          "=",
+          ":18561"
+        ],
+        "stdout": ""
+      }
+    }
+  ],
+  "restore": {
+    "verified_payloads": {
+      "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_hbm.py": "f8a762a93b932bbf655cc8edea20c637655d0579775f2aeceb5bdd6653401269",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_hash.py": "acf1aa4a9a75eef5ebe6dbf69bbeb8dd9195797c739ecc46751e3a79776ff4a8",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_jit_kernel.py": "1394bbe7e9752a0bcf3cc177f3ff3baf10c9c1d6847569855f5d5ed5237f38cf",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_plan_kernel.py": "87fd738eeb8c69d363d01105de1bb7067acc714e8d8e98739f146b6c547e8117",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_gate.py": "955e40b94e933aabddb37035ec295e701bdfe3c12fef586a6b7ba775a05e90a2",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/model.py": "dfbc3c0d3b0f9ce3349509de5dfb3799a47f834eec26a951769bf4a54e6c022b",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/ascend_forward_context.py": "eb8442f593c11d666743c18b0936e64a302e53b2d0972c691706b179efb3bdee",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/ops/rope_dsv4.py": "25151bcf62e49e1c1db780718eb7c29322c51767bf15693b46fe7b34ed3ba981",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/attention/dsa_v1.py": "f2633fd764203b14beff046a8029b48f4585d57df38914895be1cd432f41612c",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/token_dispatcher.py": "37f96f834b98e257b5b82eaab607c451199b191c9c01078f61213c4e592fc9b8",
+      "/opt/dsv41/scripts/serve_v2.sh": "814ef3abd53d7413653e2e2ac7c0b0bef83becff461996f93414de0a17106114"
+    },
+    "same_cid_restore": [
+      "docker",
+      "start",
+      "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3"
+    ],
+    "api": "LISTEN 0      2048   127.0.0.1:18561 0.0.0.0:*"
+  },
+  "active_load_clients": []
+}

@@ -1,0 +1,22 @@
+--- v1/launch_pd.py
++++ v2/launch_pd.py
+@@ -37,6 +37,7 @@
+     cfg['canonical_engram_boundary']=boundary_history
+     seeded=bool(generation and int(generation[1])>=4 and transfer=='whole-block')
+     cfg['seeded_handoff']=seeded
++    if transfer=='layerwise':cfg['physical_registration']='native compressed four-slot arena v2'
+     g.save(parent/'plan.json',cfg)
+     g.launch_gate(parent)
+     template=REF/('spec0-narrow' if mode=='spec0' else 'k5-eager-quiet-narrow')
+@@ -91,9 +92,9 @@
+     if transfer=='layerwise':
+         del extras['mooncake_hybrid_connector.py']
+         extras.update({
+-            'mooncake_layerwise_connector.py':'/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_p2p/mooncake_layerwise_connector.py',
++            'mooncake_layerwise_slots.py':'/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_p2p/mooncake_layerwise_connector.py',
+             'dsa_v41_layer_hook.py':'/vllm-workspace/vllm-ascend/vllm_ascend/attention/dsa_v41.py',
+-            'layer_transport.py':'/usr/local/python3.12.13/lib/python3.12/site-packages/bench_layer_transport.py',
++            'layer_transport_slots.py':'/usr/local/python3.12.13/lib/python3.12/site-packages/bench_layer_transport.py',
+         })
+     if seeded:
+         extras['mooncake_seeded.py']=extras.pop('mooncake_hybrid_connector.py')

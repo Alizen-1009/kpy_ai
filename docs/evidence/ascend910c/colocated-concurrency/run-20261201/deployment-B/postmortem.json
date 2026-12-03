@@ -1,0 +1,510 @@
+{
+  "utc": "2026-12-01T07:33:22.870170+00:00",
+  "a_state": {
+    "cid": "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3",
+    "pid": 253522,
+    "started": "2026-12-01T02:15:27.189053488Z",
+    "memory": {
+      "usage_in_bytes": 509284556800,
+      "max_usage_in_bytes": 629424312320,
+      "limit_in_bytes": 824633720832,
+      "failcnt": 0,
+      "total_cache": 208407818240,
+      "total_rss": 298790891520,
+      "total_shmem": 1609728,
+      "total_swap": 24576,
+      "total_unevictable": 0
+    },
+    "oom_killed": false,
+    "restart": 0
+  },
+  "a_endpoint": {
+    "model": [
+      {
+        "id": "colocated-a",
+        "object": "model",
+        "created": 1796110400,
+        "owned_by": "vllm",
+        "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+        "parent": null,
+        "max_model_len": 8192,
+        "permission": [
+          {
+            "id": "modelperm-9690b2b9fc692e0c",
+            "object": "model_permission",
+            "created": 1796110400,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ],
+    "metrics": {
+      "num_requests_running": 0.0,
+      "num_requests_waiting": 0.0,
+      "generation_tokens_total": 1773782.0,
+      "prompt_tokens_total": 7129094.0,
+      "kv_cache_usage_perc": 0.0,
+      "num_preemptions_total": 0.0
+    }
+  },
+  "a_request_success_counter": [
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"colocated-a\"} 0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"colocated-a\"} 6923.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"colocated-a\"} 0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"colocated-a\"} 0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"colocated-a\"} 0.0"
+  ],
+  "B_state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-01T06:44:56.528709178Z",
+    "FinishedAt": "2026-12-01T07:27:45.610083181Z"
+  },
+  "ports": {
+    "18561": "LISTEN 0      2048   127.0.0.1:18561 0.0.0.0:* users:((\"vllm\",pid=253522,fd=15))",
+    "28561": "LISTEN 0      4096   *:28561 *:* users:((\"VLLM::Worker_TP\",pid=254438,fd=41))",
+    "18562": "",
+    "28562": ""
+  },
+  "placement": {
+    "dies": {
+      "0": {
+        "card": 0,
+        "chip": 0,
+        "pci": "0000:9D:00.0",
+        "ai": 0,
+        "hbm_mb": 3119
+      },
+      "1": {
+        "card": 0,
+        "chip": 1,
+        "pci": "0000:9F:00.0",
+        "ai": 0,
+        "hbm_mb": 2876
+      },
+      "2": {
+        "card": 1,
+        "chip": 0,
+        "pci": "0000:99:00.0",
+        "ai": 0,
+        "hbm_mb": 3118
+      },
+      "3": {
+        "card": 1,
+        "chip": 1,
+        "pci": "0000:9B:00.0",
+        "ai": 0,
+        "hbm_mb": 2875
+      },
+      "4": {
+        "card": 2,
+        "chip": 0,
+        "pci": "0000:95:00.0",
+        "ai": 0,
+        "hbm_mb": 3119
+      },
+      "5": {
+        "card": 2,
+        "chip": 1,
+        "pci": "0000:97:00.0",
+        "ai": 0,
+        "hbm_mb": 2875
+      },
+      "6": {
+        "card": 3,
+        "chip": 0,
+        "pci": "0000:91:00.0",
+        "ai": 0,
+        "hbm_mb": 3119
+      },
+      "7": {
+        "card": 3,
+        "chip": 1,
+        "pci": "0000:93:00.0",
+        "ai": 0,
+        "hbm_mb": 2876
+      },
+      "8": {
+        "card": 4,
+        "chip": 0,
+        "pci": "0000:8D:00.0",
+        "ai": 0,
+        "hbm_mb": 59670
+      },
+      "9": {
+        "card": 4,
+        "chip": 1,
+        "pci": "0000:8F:00.0",
+        "ai": 0,
+        "hbm_mb": 59414
+      },
+      "10": {
+        "card": 5,
+        "chip": 0,
+        "pci": "0000:89:00.0",
+        "ai": 0,
+        "hbm_mb": 59669
+      },
+      "11": {
+        "card": 5,
+        "chip": 1,
+        "pci": "0000:8B:00.0",
+        "ai": 0,
+        "hbm_mb": 59415
+      },
+      "12": {
+        "card": 6,
+        "chip": 0,
+        "pci": "0000:85:00.0",
+        "ai": 0,
+        "hbm_mb": 59659
+      },
+      "13": {
+        "card": 6,
+        "chip": 1,
+        "pci": "0000:87:00.0",
+        "ai": 0,
+        "hbm_mb": 59424
+      },
+      "14": {
+        "card": 7,
+        "chip": 0,
+        "pci": "0000:81:00.0",
+        "ai": 0,
+        "hbm_mb": 59658
+      },
+      "15": {
+        "card": 7,
+        "chip": 1,
+        "pci": "0000:83:00.0",
+        "ai": 0,
+        "hbm_mb": 59425
+      }
+    },
+    "workers": {
+      "8": {
+        "pid": 254438,
+        "cid": "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3",
+        "rank": 0,
+        "title": "VLLM::Worker_TP0_EP0"
+      },
+      "9": {
+        "pid": 254461,
+        "cid": "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3",
+        "rank": 1,
+        "title": "VLLM::Worker_TP1_EP1"
+      },
+      "10": {
+        "pid": 254495,
+        "cid": "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3",
+        "rank": 2,
+        "title": "VLLM::Worker_TP2_EP2"
+      },
+      "11": {
+        "pid": 254564,
+        "cid": "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3",
+        "rank": 3,
+        "title": "VLLM::Worker_TP3_EP3"
+      },
+      "12": {
+        "pid": 254598,
+        "cid": "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3",
+        "rank": 4,
+        "title": "VLLM::Worker_TP4_EP4"
+      },
+      "13": {
+        "pid": 254666,
+        "cid": "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3",
+        "rank": 5,
+        "title": "VLLM::Worker_TP5_EP5"
+      },
+      "14": {
+        "pid": 254702,
+        "cid": "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3",
+        "rank": 6,
+        "title": "VLLM::Worker_TP6_EP6"
+      },
+      "15": {
+        "pid": 254771,
+        "cid": "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3",
+        "rank": 7,
+        "title": "VLLM::Worker_TP7_EP7"
+      }
+    },
+    "idle": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "host_kib": {
+    "MemTotal": 1054155056,
+    "MemFree": 353458320,
+    "MemAvailable": 733173092,
+    "Cached": 380045708,
+    "Unevictable": 0,
+    "Mlocked": 0,
+    "SwapFree": 4182524,
+    "Shmem": 271000
+  },
+  "CANN_log_files": [
+    {
+      "path": "debug/plog/plog-139_20261201072740366.log",
+      "sha256": "65da35cf18d06a52fd037433abab79633c1ec31c0e4585bbcfc33ec172cebb51",
+      "bytes": 9728
+    },
+    {
+      "path": "debug/plog/plog-148_20261201072740359.log",
+      "sha256": "4f36bb2590fbf8dc29b9ce5acb1a7b9691879cd4e33fee5745bc1f489e985268",
+      "bytes": 10751
+    },
+    {
+      "path": "debug/plog/plog-168_20261201072740223.log",
+      "sha256": "86958a6cab13f92557701c1f9c9042c22579276a099f03f1532a9fbdeb7621da",
+      "bytes": 10750
+    },
+    {
+      "path": "debug/plog/plog-222_20261201072740363.log",
+      "sha256": "3a142f5eaeebd66f958b1e67587b54e9b97e39b7d8895344d0e0281210fce624",
+      "bytes": 10752
+    },
+    {
+      "path": "debug/plog/plog-242_20261201072740348.log",
+      "sha256": "2cb1ac1e0c67c57d058937cc9049f09f2d6161be7d813ad7e34e5ea3541a50ee",
+      "bytes": 10752
+    },
+    {
+      "path": "debug/plog/plog-298_20261201072740348.log",
+      "sha256": "ddcd87e39f909c811ba9ebbe718b6a66d33ff7cc6b5e23d55016fda3e8d3766d",
+      "bytes": 9727
+    },
+    {
+      "path": "debug/plog/plog-318_20261201072740346.log",
+      "sha256": "b4d14525afae5fc5fccf78a0d882e50cdd5ceeaaa61721074a854fc871025d2a",
+      "bytes": 9729
+    },
+    {
+      "path": "debug/plog/plog-374_20261201072740349.log",
+      "sha256": "c7baf1f11780706c58c3554b4f3635bbb71a0084825ccba981960c625f898b26",
+      "bytes": 9729
+    },
+    {
+      "path": "run/device-0/device-139_20261201064612460.log",
+      "sha256": "3fa589aafb60a491fcc6b41dd29e2465497380b10dcfdbdc4565e1d9115c6921",
+      "bytes": 30980
+    },
+    {
+      "path": "run/device-1/device-148_20261201064612460.log",
+      "sha256": "882b50734eb7065cb46219c23bc8664444a1f5e47901f7064e3aabc06b4459e4",
+      "bytes": 31206
+    },
+    {
+      "path": "run/device-2/device-168_20261201064629998.log",
+      "sha256": "15df86bc598ac6ec07e9be11cc8b7149f0489e037be43bf108256ee16bf7d712",
+      "bytes": 31206
+    },
+    {
+      "path": "run/device-3/device-222_20261201064630998.log",
+      "sha256": "f34360b6e8d2d05e4234e4d1a7133b847ee5adb9c3699553497d27f07b24a7b6",
+      "bytes": 30980
+    },
+    {
+      "path": "run/device-4/device-242_20261201064648181.log",
+      "sha256": "ae8ae0e36827ff156fcc5841ec9af40595f86d92c16acadc67b48aed53e1dc41",
+      "bytes": 31212
+    },
+    {
+      "path": "run/device-5/device-298_20261201064649181.log",
+      "sha256": "31f216c1039382035e1c6858b12b127ff53c4ac6365944a296ee227d56a7bd5e",
+      "bytes": 30982
+    },
+    {
+      "path": "run/device-6/device-318_20261201064706336.log",
+      "sha256": "2bfa32db52bece93a5121ce65083e11c8520957f095c8577ef13db7f62dc67bf",
+      "bytes": 30981
+    },
+    {
+      "path": "run/device-7/device-374_20261201064707336.log",
+      "sha256": "b3f1f1602401875e5d8f45cbe083320df903a18a9c5674311bd53d06b16f4d65",
+      "bytes": 31207
+    },
+    {
+      "path": "run/plog/plog-103_20261201064520436.log",
+      "sha256": "e112ef6b39d0a063184ece5cf294878a4eb7ddbbad573bc5864b9a6bcb9ade90",
+      "bytes": 1919
+    },
+    {
+      "path": "run/plog/plog-122_20261201064535686.log",
+      "sha256": "0b78ef50567752085368c9a00008ac1eaf3ba483f1769dccaf5fe941bd4c9e1b",
+      "bytes": 1112
+    },
+    {
+      "path": "run/plog/plog-1232_20261201064923593.log",
+      "sha256": "b6f8d65a7f4291ae39038a5915c921a6e5434658c68145f6aae84d158887e56a",
+      "bytes": 1303
+    },
+    {
+      "path": "run/plog/plog-139_20261201064546638.log",
+      "sha256": "a63f068b7045c217557fd400aeec01150dabd9a6528ebaec8f98affefad81bc7",
+      "bytes": 291651
+    },
+    {
+      "path": "run/plog/plog-148_20261201064555774.log",
+      "sha256": "56cedbf1f016b1a1bea305121bb7f9906e061c5961503b34e26cfb9268465771",
+      "bytes": 257910
+    },
+    {
+      "path": "run/plog/plog-168_20261201064604897.log",
+      "sha256": "7bec33d63286464e4afdb653056add2bd2faf8262c1379e9c38d1dc97037017b",
+      "bytes": 271142
+    },
+    {
+      "path": "run/plog/plog-1_20261201064458219.log",
+      "sha256": "822ca3484fdf1d506128d0c37dbe277399a84186241384315432983392d1f9cf",
+      "bytes": 1867
+    },
+    {
+      "path": "run/plog/plog-222_20261201064614098.log",
+      "sha256": "d0dc10f3c06c0f668ef32ee9db2530e1221944dbfb9c56fc909d956b06f9eb58",
+      "bytes": 259460
+    },
+    {
+      "path": "run/plog/plog-242_20261201064623323.log",
+      "sha256": "f9391800f8502220f35e48bfd1dc2310c2abe2d71fbcf4c5e5dac0a28bf0bbb6",
+      "bytes": 272706
+    },
+    {
+      "path": "run/plog/plog-2645_20261201064933012.log",
+      "sha256": "c6c5466b16a08e00c1d36a246bf3c0037378d7d9ed9bfb0635eb91ebe092fd3b",
+      "bytes": 1303
+    },
+    {
+      "path": "run/plog/plog-2646_20261201064933465.log",
+      "sha256": "792d2c4d26ca849b3b2302f4eb01f7064e0f36ceb41e1054f2d725cde0e79d05",
+      "bytes": 1303
+    },
+    {
+      "path": "run/plog/plog-2655_20261201064934105.log",
+      "sha256": "bcf502c0d5f18935147ef56a92f7dc84a4a468e1c495cb49ec1bbbb7bd1f1c88",
+      "bytes": 1303
+    },
+    {
+      "path": "run/plog/plog-298_20261201064632464.log",
+      "sha256": "4db6851fd06cd89aff428139fb57cb6e972f224ea5f008103530398e31b6f04b",
+      "bytes": 260746
+    },
+    {
+      "path": "run/plog/plog-318_20261201064641741.log",
+      "sha256": "0de1731978dfb70602c9e1d12d0945c33101c0f937b9eb5b25727462d77fe2e5",
+      "bytes": 274739
+    },
+    {
+      "path": "run/plog/plog-374_20261201064651101.log",
+      "sha256": "81101b660784e84cf9d0c4695c9e06363f07ed96525813419217d5cc84c1e566",
+      "bytes": 263315
+    },
+    {
+      "path": "run/plog/plog-758_20261201064914911.log",
+      "sha256": "4c1c64e39701d6642d6b9c32013b086a2a041d3801140f3b5725c2d3e135ba18",
+      "bytes": 1287
+    },
+    {
+      "path": "run/plog/plog-763_20261201064917029.log",
+      "sha256": "45097dae020d85e0998e25e9a1fbc55c38473a4b30482a16d5a576346407863f",
+      "bytes": 1287
+    },
+    {
+      "path": "run/plog/plog-840_20261201064919846.log",
+      "sha256": "008a566aaa31eaa7140623c10ffa00661250f2e39277621fb56748d45a841f10",
+      "bytes": 1287
+    },
+    {
+      "path": "run/plog/plog-858_20261201064920421.log",
+      "sha256": "33082fa5db24e75152a8e09dbd467b4ef354e4d3f95b17096fa146ca732193fa",
+      "bytes": 1287
+    },
+    {
+      "path": "vllm_ascend/vllm_ascend_20261201_064533_1.log",
+      "sha256": "271b9695c872d4173d60a6fef7c4a02a9fd8228fd51da2a8a6debc4f759efd0b",
+      "bytes": 87240
+    },
+    {
+      "path": "vllm_ascend/vllm_ascend_20261201_064600_139.log",
+      "sha256": "6635034b593f0938ffa9dc501ec6309be4a78b58a7890a4372e98ad96972d908",
+      "bytes": 42187
+    },
+    {
+      "path": "vllm_ascend/vllm_ascend_20261201_064608_148.log",
+      "sha256": "71f2c21d51a5ae16146dc7a0ec74663056e362da24ece589200bc334b49122d5",
+      "bytes": 39090
+    },
+    {
+      "path": "vllm_ascend/vllm_ascend_20261201_064617_168.log",
+      "sha256": "70d1aa4680331c467b974054ea7c935f3a40d6cfee8bccbf797dc4b4a8942e23",
+      "bytes": 39088
+    },
+    {
+      "path": "vllm_ascend/vllm_ascend_20261201_064626_222.log",
+      "sha256": "36779258caf8f9b7a6bd494ac2346857e4850f28173e73e6117e8da83047b1b1",
+      "bytes": 39092
+    },
+    {
+      "path": "vllm_ascend/vllm_ascend_20261201_064635_242.log",
+      "sha256": "de3836a144cc40851254bdf56fe05b6e25a91b9e083bb163dabc096c906c04cf",
+      "bytes": 39090
+    },
+    {
+      "path": "vllm_ascend/vllm_ascend_20261201_064645_298.log",
+      "sha256": "4d9c3061802bddc35f0b2fd3c7d924b29d0472bb1cf48c7ab8bbdf83b3ebf929",
+      "bytes": 39090
+    },
+    {
+      "path": "vllm_ascend/vllm_ascend_20261201_064654_318.log",
+      "sha256": "990d815de065007f7de6a16e1d3940eda80c114102c1820a1060dd18f6e70833",
+      "bytes": 39090
+    },
+    {
+      "path": "vllm_ascend/vllm_ascend_20261201_064703_374.log",
+      "sha256": "83836572803cc1cf85417b4a9159816208338e0635aff078ea51bac281cf36a8",
+      "bytes": 39092
+    },
+    {
+      "path": "vllm_ascend/vllm_ascend_20261201_065052_122.log",
+      "sha256": "6da36721dfa169e05506e937f79941c50ae362d808074ba7f0db7f15e0afa176",
+      "bytes": 19757
+    }
+  ],
+  "source_sha256": "0d4d78ebb701c52364308f294dca59c8f94a0cdbf877011e60b31c91b8aa2b39",
+  "source_locations": [
+    [
+      198,
+      "def _pool_kernel("
+    ],
+    [
+      521,
+      "_pool_kernel[pool_grid]("
+    ],
+    [
+      678,
+      "_pool_kernel[(min(num_cores, batches * groups),)]("
+    ]
+  ],
+  "source_path": "/proc/253522/root/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/compressor/compressor_triton.py",
+  "note": "source on A read-only through /proc; same frozen image and no compressor overlay. A symbol match is not proof of which call site/arguments caused the fault."
+}

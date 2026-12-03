@@ -1,0 +1,62 @@
+--- image/acl_graph.py
++++ run/acl_graph.py
+@@ -2,7 +2,9 @@
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ 
+ import dataclasses
++import time
+ import weakref
++from collections import Counter
+ from collections.abc import Callable
+ from contextlib import ExitStack
+ from dataclasses import dataclass
+@@ -115,6 +117,22 @@
+         self.enable_enpu = enable_enpu
+         self.use_eagle = use_eagle
+         _acl_graph_wrappers.add(self)
++        self.audit = Counter() if torch.distributed.is_initialized() and torch.distributed.get_rank() == 0 else None
++        self.audit_next_log = 0.0
++
++    def _audit_graph(self, outcome, descriptor, mode):
++        role = "draft" if _EXTRA_CTX.is_draft_model else "target"
++        if outcome == "capture":
++            logger.info("RUN_GRAPH_CAPTURE role=%s mode=%s descriptor=%s", role, mode, descriptor)
++            return
++        # Bypass shapes vary with prefill/mixed batches. Keep only replay buckets
++        # and a bounded aggregate by mode for direct execution.
++        bucket = descriptor.num_tokens if outcome == "replay" else None
++        self.audit[(outcome, mode.name, bucket)] += 1
++        now = time.monotonic()
++        if now >= self.audit_next_log:
++            logger.info("RUN_GRAPH_COUNTS role=%s %s", role, dict(self.audit))
++            self.audit_next_log = now + 5
+ 
+     def __getattr__(self, key: str):
+         # allow accessing the attributes of the runnable.
+@@ -142,6 +160,8 @@
+             # matches. This enables properly dispatching to the correct
+             # CUDAGraphWrapper when nesting multiple instances with different
+             # runtime modes.
++            if self.audit is not None:
++                self._audit_graph("direct", batch_descriptor, aclgraph_runtime_mode)
+             return self.runnable(*args, **kwargs)
+ 
+         if batch_descriptor not in self.concrete_aclgraph_entries:
+@@ -234,6 +254,8 @@
+             entry.aclgraph = aclgraph
+ 
+             compilation_counter.num_cudagraph_captured += 1
++            if self.audit is not None:
++                self._audit_graph("capture", batch_descriptor, aclgraph_runtime_mode)
+ 
+             # important: we need to return the output, rather than
+             # the weak ref of the output, so that pytorch can correctly
+@@ -264,6 +286,8 @@
+         if not self.enable_enpu and need_sync:
+             torch.npu.current_stream().synchronize()
+         entry.aclgraph.replay()
++        if self.audit is not None:
++            self._audit_graph("replay", batch_descriptor, aclgraph_runtime_mode)
+         return entry.output
+ 
+ 

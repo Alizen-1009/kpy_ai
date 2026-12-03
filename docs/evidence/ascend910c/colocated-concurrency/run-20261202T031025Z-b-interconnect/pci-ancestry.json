@@ -1,0 +1,808 @@
+{
+  "utc": "2026-12-02T10:07:32.519278+00:00",
+  "benchmark_topology_trial": "trial01",
+  "nodes": {
+    "node0": {
+      "cpus": "0-159",
+      "distances": "10 15 15 15"
+    },
+    "node1": {
+      "cpus": "160-319",
+      "distances": "15 10 15 15"
+    },
+    "node2": {
+      "cpus": "320-479",
+      "distances": "15 15 10 15"
+    },
+    "node3": {
+      "cpus": "480-639",
+      "distances": "15 15 15 10"
+    }
+  },
+  "dies": {
+    "0": {
+      "bdf": "0000:9D:00.0",
+      "chain": [
+        {
+          "path": "/sys/devices/pci0000:9c/0000:9c:00.0/0000:9d:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=devdrv_device_driver",
+              "PCI_SLOT_NAME=0000:9d:00.0",
+              "MODALIAS=pci:v000019E5d0000D803sv000019E5sd00003003bc12sc00i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:9c/0000:9c:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=pcieport",
+              "PCI_SLOT_NAME=0000:9c:00.0",
+              "MODALIAS=pci:v000019E5d0000A121sv00000000sd00000000bc06sc04i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:9c",
+          "kernel": {
+            "numa_node": null,
+            "local_cpulist": null,
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": ""
+          },
+          "firmware_path": "\\_SB_.PC38",
+          "firmware_numa": null
+        }
+      ]
+    },
+    "1": {
+      "bdf": "0000:9F:00.0",
+      "chain": [
+        {
+          "path": "/sys/devices/pci0000:9e/0000:9e:00.0/0000:9f:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=devdrv_device_driver",
+              "PCI_SLOT_NAME=0000:9f:00.0",
+              "MODALIAS=pci:v000019E5d0000D803sv000019E5sd00003003bc12sc00i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:9e/0000:9e:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=pcieport",
+              "PCI_SLOT_NAME=0000:9e:00.0",
+              "MODALIAS=pci:v000019E5d0000A121sv00000000sd00000000bc06sc04i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:9e",
+          "kernel": {
+            "numa_node": null,
+            "local_cpulist": null,
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": ""
+          },
+          "firmware_path": "\\_SB_.PC39",
+          "firmware_numa": null
+        }
+      ]
+    },
+    "2": {
+      "bdf": "0000:99:00.0",
+      "chain": [
+        {
+          "path": "/sys/devices/pci0000:98/0000:98:00.0/0000:99:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=devdrv_device_driver",
+              "PCI_SLOT_NAME=0000:99:00.0",
+              "MODALIAS=pci:v000019E5d0000D803sv000019E5sd00003003bc12sc00i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:98/0000:98:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=pcieport",
+              "PCI_SLOT_NAME=0000:98:00.0",
+              "MODALIAS=pci:v000019E5d0000A121sv00000000sd00000000bc06sc04i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:98",
+          "kernel": {
+            "numa_node": null,
+            "local_cpulist": null,
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": ""
+          },
+          "firmware_path": "\\_SB_.PC40",
+          "firmware_numa": null
+        }
+      ]
+    },
+    "3": {
+      "bdf": "0000:9B:00.0",
+      "chain": [
+        {
+          "path": "/sys/devices/pci0000:9a/0000:9a:00.0/0000:9b:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=devdrv_device_driver",
+              "PCI_SLOT_NAME=0000:9b:00.0",
+              "MODALIAS=pci:v000019E5d0000D803sv000019E5sd00003003bc12sc00i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:9a/0000:9a:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=pcieport",
+              "PCI_SLOT_NAME=0000:9a:00.0",
+              "MODALIAS=pci:v000019E5d0000A121sv00000000sd00000000bc06sc04i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:9a",
+          "kernel": {
+            "numa_node": null,
+            "local_cpulist": null,
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": ""
+          },
+          "firmware_path": "\\_SB_.PC41",
+          "firmware_numa": null
+        }
+      ]
+    },
+    "4": {
+      "bdf": "0000:95:00.0",
+      "chain": [
+        {
+          "path": "/sys/devices/pci0000:94/0000:94:00.0/0000:95:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=devdrv_device_driver",
+              "PCI_SLOT_NAME=0000:95:00.0",
+              "MODALIAS=pci:v000019E5d0000D803sv000019E5sd00003003bc12sc00i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:94/0000:94:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=pcieport",
+              "PCI_SLOT_NAME=0000:94:00.0",
+              "MODALIAS=pci:v000019E5d0000A121sv00000000sd00000000bc06sc04i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:94",
+          "kernel": {
+            "numa_node": null,
+            "local_cpulist": null,
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": ""
+          },
+          "firmware_path": "\\_SB_.PC42",
+          "firmware_numa": null
+        }
+      ]
+    },
+    "5": {
+      "bdf": "0000:97:00.0",
+      "chain": [
+        {
+          "path": "/sys/devices/pci0000:96/0000:96:00.0/0000:97:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=devdrv_device_driver",
+              "PCI_SLOT_NAME=0000:97:00.0",
+              "MODALIAS=pci:v000019E5d0000D803sv000019E5sd00003003bc12sc00i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:96/0000:96:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=pcieport",
+              "PCI_SLOT_NAME=0000:96:00.0",
+              "MODALIAS=pci:v000019E5d0000A121sv00000000sd00000000bc06sc04i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:96",
+          "kernel": {
+            "numa_node": null,
+            "local_cpulist": null,
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": ""
+          },
+          "firmware_path": "\\_SB_.PC43",
+          "firmware_numa": null
+        }
+      ]
+    },
+    "6": {
+      "bdf": "0000:91:00.0",
+      "chain": [
+        {
+          "path": "/sys/devices/pci0000:90/0000:90:00.0/0000:91:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=devdrv_device_driver",
+              "PCI_SLOT_NAME=0000:91:00.0",
+              "MODALIAS=pci:v000019E5d0000D803sv000019E5sd00003003bc12sc00i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:90/0000:90:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=pcieport",
+              "PCI_SLOT_NAME=0000:90:00.0",
+              "MODALIAS=pci:v000019E5d0000A121sv00000000sd00000000bc06sc04i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:90",
+          "kernel": {
+            "numa_node": null,
+            "local_cpulist": null,
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": ""
+          },
+          "firmware_path": "\\_SB_.PC44",
+          "firmware_numa": null
+        }
+      ]
+    },
+    "7": {
+      "bdf": "0000:93:00.0",
+      "chain": [
+        {
+          "path": "/sys/devices/pci0000:92/0000:92:00.0/0000:93:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=devdrv_device_driver",
+              "PCI_SLOT_NAME=0000:93:00.0",
+              "MODALIAS=pci:v000019E5d0000D803sv000019E5sd00003003bc12sc00i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:92/0000:92:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=pcieport",
+              "PCI_SLOT_NAME=0000:92:00.0",
+              "MODALIAS=pci:v000019E5d0000A121sv00000000sd00000000bc06sc04i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:92",
+          "kernel": {
+            "numa_node": null,
+            "local_cpulist": null,
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": ""
+          },
+          "firmware_path": "\\_SB_.PC45",
+          "firmware_numa": null
+        }
+      ]
+    },
+    "8": {
+      "bdf": "0000:8D:00.0",
+      "chain": [
+        {
+          "path": "/sys/devices/pci0000:8c/0000:8c:00.0/0000:8d:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=devdrv_device_driver",
+              "PCI_SLOT_NAME=0000:8d:00.0",
+              "MODALIAS=pci:v000019E5d0000D803sv000019E5sd00003003bc12sc00i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:8c/0000:8c:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=pcieport",
+              "PCI_SLOT_NAME=0000:8c:00.0",
+              "MODALIAS=pci:v000019E5d0000A121sv00000000sd00000000bc06sc04i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:8c",
+          "kernel": {
+            "numa_node": null,
+            "local_cpulist": null,
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": ""
+          },
+          "firmware_path": "\\_SB_.PC46",
+          "firmware_numa": null
+        }
+      ]
+    },
+    "9": {
+      "bdf": "0000:8F:00.0",
+      "chain": [
+        {
+          "path": "/sys/devices/pci0000:8e/0000:8e:00.0/0000:8f:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=devdrv_device_driver",
+              "PCI_SLOT_NAME=0000:8f:00.0",
+              "MODALIAS=pci:v000019E5d0000D803sv000019E5sd00003003bc12sc00i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:8e/0000:8e:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=pcieport",
+              "PCI_SLOT_NAME=0000:8e:00.0",
+              "MODALIAS=pci:v000019E5d0000A121sv00000000sd00000000bc06sc04i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:8e",
+          "kernel": {
+            "numa_node": null,
+            "local_cpulist": null,
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": ""
+          },
+          "firmware_path": "\\_SB_.PC47",
+          "firmware_numa": null
+        }
+      ]
+    },
+    "10": {
+      "bdf": "0000:89:00.0",
+      "chain": [
+        {
+          "path": "/sys/devices/pci0000:88/0000:88:00.0/0000:89:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=devdrv_device_driver",
+              "PCI_SLOT_NAME=0000:89:00.0",
+              "MODALIAS=pci:v000019E5d0000D803sv000019E5sd00003003bc12sc00i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:88/0000:88:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=pcieport",
+              "PCI_SLOT_NAME=0000:88:00.0",
+              "MODALIAS=pci:v000019E5d0000A121sv00000000sd00000000bc06sc04i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:88",
+          "kernel": {
+            "numa_node": null,
+            "local_cpulist": null,
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": ""
+          },
+          "firmware_path": "\\_SB_.PC48",
+          "firmware_numa": null
+        }
+      ]
+    },
+    "11": {
+      "bdf": "0000:8B:00.0",
+      "chain": [
+        {
+          "path": "/sys/devices/pci0000:8a/0000:8a:00.0/0000:8b:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=devdrv_device_driver",
+              "PCI_SLOT_NAME=0000:8b:00.0",
+              "MODALIAS=pci:v000019E5d0000D803sv000019E5sd00003003bc12sc00i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:8a/0000:8a:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=pcieport",
+              "PCI_SLOT_NAME=0000:8a:00.0",
+              "MODALIAS=pci:v000019E5d0000A121sv00000000sd00000000bc06sc04i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:8a",
+          "kernel": {
+            "numa_node": null,
+            "local_cpulist": null,
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": ""
+          },
+          "firmware_path": "\\_SB_.PC49",
+          "firmware_numa": null
+        }
+      ]
+    },
+    "12": {
+      "bdf": "0000:85:00.0",
+      "chain": [
+        {
+          "path": "/sys/devices/pci0000:84/0000:84:00.0/0000:85:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=devdrv_device_driver",
+              "PCI_SLOT_NAME=0000:85:00.0",
+              "MODALIAS=pci:v000019E5d0000D803sv000019E5sd00003003bc12sc00i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:84/0000:84:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=pcieport",
+              "PCI_SLOT_NAME=0000:84:00.0",
+              "MODALIAS=pci:v000019E5d0000A121sv00000000sd00000000bc06sc04i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:84",
+          "kernel": {
+            "numa_node": null,
+            "local_cpulist": null,
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": ""
+          },
+          "firmware_path": "\\_SB_.PC50",
+          "firmware_numa": null
+        }
+      ]
+    },
+    "13": {
+      "bdf": "0000:87:00.0",
+      "chain": [
+        {
+          "path": "/sys/devices/pci0000:86/0000:86:00.0/0000:87:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=devdrv_device_driver",
+              "PCI_SLOT_NAME=0000:87:00.0",
+              "MODALIAS=pci:v000019E5d0000D803sv000019E5sd00003003bc12sc00i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:86/0000:86:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=pcieport",
+              "PCI_SLOT_NAME=0000:86:00.0",
+              "MODALIAS=pci:v000019E5d0000A121sv00000000sd00000000bc06sc04i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:86",
+          "kernel": {
+            "numa_node": null,
+            "local_cpulist": null,
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": ""
+          },
+          "firmware_path": "\\_SB_.PC51",
+          "firmware_numa": null
+        }
+      ]
+    },
+    "14": {
+      "bdf": "0000:81:00.0",
+      "chain": [
+        {
+          "path": "/sys/devices/pci0000:80/0000:80:00.0/0000:81:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=devdrv_device_driver",
+              "PCI_SLOT_NAME=0000:81:00.0",
+              "MODALIAS=pci:v000019E5d0000D803sv000019E5sd00003003bc12sc00i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:80/0000:80:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=pcieport",
+              "PCI_SLOT_NAME=0000:80:00.0",
+              "MODALIAS=pci:v000019E5d0000A121sv00000000sd00000000bc06sc04i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:80",
+          "kernel": {
+            "numa_node": null,
+            "local_cpulist": null,
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": ""
+          },
+          "firmware_path": "\\_SB_.PC52",
+          "firmware_numa": null
+        }
+      ]
+    },
+    "15": {
+      "bdf": "0000:83:00.0",
+      "chain": [
+        {
+          "path": "/sys/devices/pci0000:82/0000:82:00.0/0000:83:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=devdrv_device_driver",
+              "PCI_SLOT_NAME=0000:83:00.0",
+              "MODALIAS=pci:v000019E5d0000D803sv000019E5sd00003003bc12sc00i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:82/0000:82:00.0",
+          "kernel": {
+            "numa_node": "-1",
+            "local_cpulist": "0-639",
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": [
+              "DRIVER=pcieport",
+              "PCI_SLOT_NAME=0000:82:00.0",
+              "MODALIAS=pci:v000019E5d0000A121sv00000000sd00000000bc06sc04i00"
+            ]
+          },
+          "firmware_path": null,
+          "firmware_numa": null
+        },
+        {
+          "path": "/sys/devices/pci0000:82",
+          "kernel": {
+            "numa_node": null,
+            "local_cpulist": null,
+            "cpulistaffinity": null,
+            "node": null,
+            "uevent": ""
+          },
+          "firmware_path": "\\_SB_.PC53",
+          "firmware_numa": null
+        }
+      ]
+    }
+  }
+}

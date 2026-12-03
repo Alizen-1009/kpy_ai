@@ -1,0 +1,32 @@
+94593f29efe54986288205bcab8b93174e25d0a6e24e739c2f80a9a0bc9e4214  vllm_ascend/distributed/kv_transfer/kv_p2p/mooncake_hybrid_connector.py
+56d3ce83098babf585289d3e078d1efff0442547f61fb0955a11f0b42bfc6ba3  vllm_ascend/attention/dsa_v41.py
+23:from mooncake.engine import TransferEngine  # type: ignore
+56:from vllm_ascend.distributed.kv_transfer.utils.mooncake_transfer_engine import global_te
+377:        block_len_per_addr: list[int],
+403:        self.block_len_per_addr = block_len_per_addr
+676:        block_len_arr = self.block_len_per_addr
+692:            block_len_arr = self.block_len_per_addr[start:end]
+735:        ret = self.engine.batch_transfer_sync_read(session_id, src_list, dst_list, length_list)
+825:            block_len = self.block_len_per_addr[k]
+835:        ret = self.engine.batch_transfer_sync_read(session_id, src_list, dst_list, length_list)
+1154:    def request_finished_all_groups(
+1160:        return self.connector_scheduler.request_finished_all_groups(request, block_ids)
+1165:    def register_kv_caches(self, kv_caches: dict[str, torch.Tensor]):
+1167:        self.connector_worker.register_kv_caches(kv_caches)
+1179:    def wait_for_layer_load(self, layer_name: str) -> None:
+1183:    def save_kv_layer(
+1309:        the window prior to the `request_finished_all_groups` hook.
+1458:    def request_finished_all_groups(
+1626:        self.engine = global_te.get_transfer_engine(self.side_channel_host, device_name=None)
+1670:    def register_kv_caches(self, kv_caches: dict[str, torch.Tensor]):
+1679:        self.block_len_per_addr: list[int] = []
+1692:                    self.block_len_per_addr.append(
+1711:                        self.block_len_per_addr.append(
+1719:            self.block_stride_per_addr.extend(self.block_len_per_addr)
+1746:                self.block_len_per_addr.append(share_tensor_stride[0])
+1760:            block_lens=self.block_len_per_addr,
+1790:                self.block_len_per_addr,
+/proc/724621/root/usr/local/python3.12.13/lib/python3.12/site-packages/mooncake
+/proc/724621/root/usr/local/python3.12.13/lib/python3.12/site-packages/mooncake_transfer_engine_npu-0.3.11.post1.dist-info
+/proc/724621/root/usr/local/python3.12.13/lib/python3.12/site-packages/mooncake_transfer_engine_npu-0.3.11.post1.dist-info
+/etc/hccn.conf

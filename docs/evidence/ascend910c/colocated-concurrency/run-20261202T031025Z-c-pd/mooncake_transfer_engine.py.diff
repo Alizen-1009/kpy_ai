@@ -1,0 +1,24 @@
+--- fixed-image/mooncake_transfer_engine.py
++++ readonly-overlay/mooncake_transfer_engine.py
+@@ -1,4 +1,5 @@
+ import threading
++from bench_pd_audit import transport_event
+ 
+ 
+ class GlobalTE:
+@@ -24,6 +25,7 @@
+                     self.transfer_engine = TransferEngine()
+                     device_name = device_name if device_name is not None else ""
+                     ret_value = self.transfer_engine.initialize(hostname, "P2PHANDSHAKE", "ascend", device_name)
++                    transport_event("initialize",ret_value,hostname=hostname,handshake="P2PHANDSHAKE",protocol="ascend",device_name=device_name)
+                     if ret_value != 0:
+                         raise RuntimeError(f"TransferEngine initialization failed with ret_value: {ret_value}")
+         return self.transfer_engine
+@@ -35,6 +37,7 @@
+                 return
+             for ptr, size in zip(ptrs, sizes):
+                 ret_value = self.transfer_engine.register_memory(ptr, size)
++                transport_event("register",ret_value,buffer_bytes=size)
+                 if ret_value != 0:
+                     raise RuntimeError("Mooncake memory registration failed.")
+             self.is_register_buffer = True

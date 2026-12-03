@@ -1,0 +1,51 @@
+2026-12-02T04:14:13.232571+00:00 single-k5 C1 start
+2026-12-02T04:18:23.982743+00:00 single-k5 C1 76.88506259385075 target tok/s
+2026-12-02T04:18:27.008686+00:00 single-k5 C32 start
+2026-12-02T04:25:12.408182+00:00 single-k5 C32 378.2540306545858 target tok/s
+2026-12-02T04:25:15.434371+00:00 single-k5 C64 start
+2026-12-02T04:35:14.341863+00:00 single-k5 C64 379.15645445232053 target tok/s
+2026-12-02T04:45:22.452717+00:00 dual-k5 C1 start
+2026-12-02T04:49:40.821269+00:00 dual-k5 C1 77.03346927457405 target tok/s
+2026-12-02T04:49:46.868804+00:00 dual-k5 C2 start
+2026-12-02T04:53:54.451775+00:00 dual-k5 C2 156.23940706928036 target tok/s
+2026-12-02T04:54:00.504874+00:00 dual-k5 C4 start
+2026-12-02T04:59:36.633138+00:00 dual-k5 C4 55.774771051408 target tok/s
+2026-12-02T04:59:42.685091+00:00 dual-k5 C8 start
+2026-12-02T05:04:52.935105+00:00 dual-k5 C8 105.41178854811086 target tok/s
+2026-12-02T05:04:58.983501+00:00 dual-k5 C16 start
+2026-12-02T05:10:49.420165+00:00 dual-k5 C16 212.2675188690561 target tok/s
+2026-12-02T05:10:55.473750+00:00 dual-k5 C32 start
+2026-12-02T05:17:24.119531+00:00 dual-k5 C32 357.8733567265349 target tok/s
+2026-12-02T05:17:30.175203+00:00 dual-k5 C64 start
+2026-12-02T05:24:08.846062+00:00 dual-k5 C64 658.8688253148899 target tok/s
+2026-12-02T05:24:14.900411+00:00 dual-k5 C128 start
+2026-12-02T05:35:32.630833+00:00 dual-k5 C128 669.7995942205305 target tok/s
+2026-12-02T05:35:38.681990+00:00 dual-k5 C256 start
+2026-12-02T05:57:16.696897+00:00 dual-k5 C256 676.7348391382347 target tok/s
+2026-12-02T06:13:35.888430+00:00 dual-spec0 C1 start
+2026-12-02T06:18:38.736979+00:00 dual-spec0 C1 30.07862693080606 target tok/s
+2026-12-02T06:18:44.785043+00:00 dual-spec0 C2 start
+2026-12-02T06:23:25.477546+00:00 dual-spec0 C2 60.231253746343356 target tok/s
+2026-12-02T06:23:31.524532+00:00 dual-spec0 C4 start
+2026-12-02T06:36:01.909790+00:00 dual-spec0 C4 18.060086152066955 target tok/s
+2026-12-02T06:36:07.958019+00:00 dual-spec0 C8 start
+2026-12-02T06:48:52.899950+00:00 dual-spec0 C8 34.93182672949648 target tok/s
+2026-12-02T06:48:58.949535+00:00 dual-spec0 C16 start
+2026-12-02T07:01:30.040466+00:00 dual-spec0 C16 69.64919111521365 target tok/s
+2026-12-02T07:01:36.090671+00:00 dual-spec0 C32 start
+2026-12-02T07:13:39.004079+00:00 dual-spec0 C32 148.48552661044303 target tok/s
+2026-12-02T07:13:45.051908+00:00 dual-spec0 C64 start
+2026-12-02T07:29:15.948643+00:00 dual-spec0 C64 221.46295830705128 target tok/s
+2026-12-02T07:29:21.998811+00:00 dual-spec0 C128 start
+2026-12-02T07:59:10.674090+00:00 dual-spec0 C128 228.11580202754345 target tok/s
+2026-12-02T07:59:16.723141+00:00 dual-spec0 C256 start
+2026-12-02T08:58:16.428890+00:00 dual-spec0 C256 225.8518519958182 target tok/s
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/resume_after_release.py", line 56, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/resume_after_release.py", line 54, in main
+    subprocess.run([sys.executable,"-Bu","drive_after_a_all.py"],cwd=g.ROOT,stdout=f,stderr=subprocess.STDOUT,check=True)
+  File "/usr/lib64/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-Bu', 'drive_after_a_all.py']' returned non-zero exit status 1.

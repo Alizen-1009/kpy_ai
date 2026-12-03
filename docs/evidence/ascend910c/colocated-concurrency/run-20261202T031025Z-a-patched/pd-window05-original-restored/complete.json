@@ -1,0 +1,130 @@
+{
+  "utc": "2026-12-02T12:15:04.065362+00:00",
+  "cid": "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3",
+  "calibration_output_delta": 512.0,
+  "calibration_prompt_delta": 2048.0,
+  "idle": [
+    {
+      "name": "colocated-a",
+      "port": 18561,
+      "health_http_status": 200,
+      "health_body": "",
+      "models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "colocated-a",
+            "object": "model",
+            "created": 1796213694,
+            "owned_by": "vllm",
+            "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+            "parent": null,
+            "max_model_len": 8192,
+            "permission": [
+              {
+                "id": "modelperm-94165b21b7bfa27e",
+                "object": "model_permission",
+                "created": 1796213694,
+                "allow_create_engine": false,
+                "allow_sampling": true,
+                "allow_logprobs": true,
+                "allow_search_indices": false,
+                "allow_view": true,
+                "allow_fine_tuning": false,
+                "organization": "*",
+                "group": null,
+                "is_blocking": false
+              }
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "generation_tokens_total": 512.0,
+        "prompt_tokens_total": 2048.0
+      },
+      "raw_gauges": {
+        "num_requests_running": "vllm:num_requests_running{engine=\"0\",model_name=\"colocated-a\"} 0.0",
+        "num_requests_waiting": "vllm:num_requests_waiting{engine=\"0\",model_name=\"colocated-a\"} 0.0",
+        "generation_tokens_total": "vllm:generation_tokens_total{engine=\"0\",model_name=\"colocated-a\"} 512.0",
+        "prompt_tokens_total": "vllm:prompt_tokens_total{engine=\"0\",model_name=\"colocated-a\"} 2048.0"
+      },
+      "established_connections": {
+        "utc": "2026-12-02T12:14:54.350525+00:00",
+        "argv": [
+          "ss",
+          "-Hnt",
+          "state",
+          "established",
+          "sport",
+          "=",
+          ":18561"
+        ],
+        "stdout": ""
+      }
+    },
+    {
+      "name": "colocated-a",
+      "port": 18561,
+      "health_http_status": 200,
+      "health_body": "",
+      "models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "colocated-a",
+            "object": "model",
+            "created": 1796213697,
+            "owned_by": "vllm",
+            "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+            "parent": null,
+            "max_model_len": 8192,
+            "permission": [
+              {
+                "id": "modelperm-bf5668cb3ce1655f",
+                "object": "model_permission",
+                "created": 1796213697,
+                "allow_create_engine": false,
+                "allow_sampling": true,
+                "allow_logprobs": true,
+                "allow_search_indices": false,
+                "allow_view": true,
+                "allow_fine_tuning": false,
+                "organization": "*",
+                "group": null,
+                "is_blocking": false
+              }
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "generation_tokens_total": 512.0,
+        "prompt_tokens_total": 2048.0
+      },
+      "raw_gauges": {
+        "num_requests_running": "vllm:num_requests_running{engine=\"0\",model_name=\"colocated-a\"} 0.0",
+        "num_requests_waiting": "vllm:num_requests_waiting{engine=\"0\",model_name=\"colocated-a\"} 0.0",
+        "generation_tokens_total": "vllm:generation_tokens_total{engine=\"0\",model_name=\"colocated-a\"} 512.0",
+        "prompt_tokens_total": "vllm:prompt_tokens_total{engine=\"0\",model_name=\"colocated-a\"} 2048.0"
+      },
+      "established_connections": {
+        "utc": "2026-12-02T12:14:57.361654+00:00",
+        "argv": [
+          "ss",
+          "-Hnt",
+          "state",
+          "established",
+          "sport",
+          "=",
+          ":18561"
+        ],
+        "stdout": ""
+      }
+    }
+  ]
+}

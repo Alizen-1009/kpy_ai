@@ -1,0 +1,10 @@
+can not use command: npu-smi info
+INFO 12-02 02:51:38 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-02 02:51:38 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-02 02:51:38 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-02 02:51:38 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-02 02:51:39 [platform.py:70] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+[W1202 02:51:46.206620841 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+PYTORCH_NPU_ALLOC_CONF='expandable_segments:True', mode=verify, target=kv, parity=odd
+kv_ptr=0x12c1c0000000 (mod2M=0x0), scores_ptr=0x12c1c0e04000 (mod2M=0x4000)
+VERIFY PASS: synced cleanly, max_abs_err=1.5488e-02, batch0_row0_err=5.8780e-03

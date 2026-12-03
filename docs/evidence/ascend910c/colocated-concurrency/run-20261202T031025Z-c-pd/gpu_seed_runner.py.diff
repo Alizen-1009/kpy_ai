@@ -1,0 +1,11 @@
+--- image/vllm/vllm/v1/worker/gpu_model_runner.py
++++ gpu_seed_runner.py
+@@ -1303,7 +1303,7 @@
+                 generator=generator,
+                 block_ids=new_req_data.block_ids,
+                 num_computed_tokens=new_req_data.num_computed_tokens,
+-                output_token_ids=[],
++                output_token_ids=__import__("bench_seeded_handoff").initial_output(new_req_data),
+                 lora_request=new_req_data.lora_request,
+             )
+             self.requests[req_id] = req_state

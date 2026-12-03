@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py", line 356, in <module>
+    run(layout,int(budget),mode,[(1024,levels),(4096,levels)],tag,*extra)
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py", line 313, in run
+    else:accept(folder/'accept',plabel,dlabel,oracle)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/pd_requests.py", line 234, in accept
+    audit_case(folder,p,d,label,g.read(oracle_dir/(label+'-response.json')),g.read(oracle_dir/(label+'-request.json')))
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/pd_requests.py", line 222, in audit_case
+    g.need(matches,'monolithic output differs; see output-comparison.json')
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/site_guard.py", line 26, in need
+    raise RuntimeError(str(msg))
+RuntimeError: monolithic output differs; see output-comparison.json

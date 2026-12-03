@@ -1,0 +1,11 @@
+--- arena-only/mooncake_layerwise_live.py
++++ required-window/mooncake_layerwise_live.py
+@@ -935,7 +935,7 @@
+         if params is not None and params.get("do_remote_prefill"):
+             do_virtual = params.get("do_virtual", False)
+             local_block_ids = (blocks.get_block_ids()) if num_external_tokens > 0 else []
+-            remote_block_ids = v41_layers.live_tables(self.kv_cache_config.kv_cache_groups,local_block_ids,len(request.prompt_token_ids)-1)
++            remote_block_ids = v41_layers.live_tables(self.kv_cache_config.kv_cache_groups,local_block_ids,len(request.prompt_token_ids)-1,request.request_id,"D-scheduler")
+             remote_cached_tokens = request.num_computed_tokens
+             # Get unhashed blocks to pull from remote.
+             logger.debug(

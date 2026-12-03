@@ -1,0 +1,410 @@
+{
+  "utc": "2026-12-02T11:39:09.011332+00:00",
+  "service": {
+    "name": "v41-031025-t4b8192-split-dspec0",
+    "port": 18674,
+    "health_http_status": 200,
+    "health_body": "",
+    "models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "v41-031025-t4b8192-split-dspec0",
+          "object": "model",
+          "created": 1796211538,
+          "owned_by": "vllm",
+          "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+          "parent": null,
+          "max_model_len": 8192,
+          "permission": [
+            {
+              "id": "modelperm-850bf9117f454f7c",
+              "object": "model_permission",
+              "created": 1796211538,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "num_requests_running": 0.0,
+      "num_requests_waiting": 0.0,
+      "generation_tokens_total": 0.0,
+      "prompt_tokens_total": 0.0
+    },
+    "raw_gauges": {
+      "num_requests_running": "vllm:num_requests_running{engine=\"0\",model_name=\"v41-031025-t4b8192-split-dspec0\"} 0.0",
+      "num_requests_waiting": "vllm:num_requests_waiting{engine=\"0\",model_name=\"v41-031025-t4b8192-split-dspec0\"} 0.0",
+      "generation_tokens_total": "vllm:generation_tokens_total{engine=\"0\",model_name=\"v41-031025-t4b8192-split-dspec0\"} 0.0",
+      "prompt_tokens_total": "vllm:prompt_tokens_total{engine=\"0\",model_name=\"v41-031025-t4b8192-split-dspec0\"} 0.0"
+    }
+  },
+  "container": {
+    "Id": "2d02bd30f429f6f09cca752ff5d823df0faa69a3c74a4a7b6b41f2a4f9177375",
+    "Name": "/naughty_elion",
+    "Image": "sha256:1f2c08195c5b119aa9a107861fa2efa5d2b93b161f1ae91cb5358923a78cbcef",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 1475825,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-02T11:31:10.560083891Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "RestartCount": 0,
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/patches/files/engram_jit_kernel.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_jit_kernel.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/patches/files/engram_gate.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_gate.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/scripts/serve_v2.sh",
+        "Destination": "/opt/dsv41/scripts/serve_v2.sh",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/compressor_triton.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/compressor/compressor_triton.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/scheduler_control.py",
+        "Destination": "/vllm-workspace/vllm/vllm/v1/core/sched/scheduler.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/pd_seed_audit.py",
+        "Destination": "/usr/local/python3.12.13/lib/python3.12/site-packages/bench_pd_audit.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/runtime/cache",
+        "Destination": "/numba_cache",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/usr/local/Ascend/driver",
+        "Destination": "/usr/local/Ascend/driver",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/patches/files/model.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/model.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/patches/files/ascend_forward_context.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ascend_forward_context.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/patches/files/dsa_v1.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/attention/dsa_v1.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/patches/files/token_dispatcher_moemask.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/token_dispatcher.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/runtime/workspace",
+        "Destination": "/workspace",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/patches/files/engram_hbm.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_hbm.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/patches/files/engram_plan_kernel.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_plan_kernel.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/patches/files/rope_dsv4.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ops/rope_dsv4.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/acl_graph.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/compilation/acl_graph.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/mooncake_transfer_engine.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/utils/mooncake_transfer_engine.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/seeded_handoff.py",
+        "Destination": "/usr/local/python3.12.13/lib/python3.12/site-packages/bench_seeded_handoff.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+        "Destination": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/mooncake_seeded.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_p2p/mooncake_hybrid_connector.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/gpu_seed_runner.py",
+        "Destination": "/vllm-workspace/vllm/vllm/v1/worker/gpu_model_runner.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/model_runner_seed.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/worker/model_runner_v1.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/engram_seed_hash.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_hash.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/ngram_seed_boundary.py",
+        "Destination": "/usr/local/python3.12.13/lib/python3.12/site-packages/bench_ngram_boundary.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/deploy-t4b8192-split-dspec0/payload/stats.py",
+        "Destination": "/vllm-workspace/vllm/vllm/v1/metrics/stats.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      }
+    ],
+    "labels": {
+      "org.opencontainers.image.version": "22.04",
+      "owner": "yuhao-vllm-repro",
+      "run_id": "v41-031025-t4b8192-split-dspec0"
+    },
+    "devices": [
+      {
+        "PathOnHost": "/dev/davinci10",
+        "PathInContainer": "/dev/davinci10",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci11",
+        "PathInContainer": "/dev/davinci11",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci12",
+        "PathInContainer": "/dev/davinci12",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci13",
+        "PathInContainer": "/dev/davinci13",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci14",
+        "PathInContainer": "/dev/davinci14",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci15",
+        "PathInContainer": "/dev/davinci15",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci8",
+        "PathInContainer": "/dev/davinci8",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci9",
+        "PathInContainer": "/dev/davinci9",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci_manager",
+        "PathInContainer": "/dev/davinci_manager",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/devmm_svm",
+        "PathInContainer": "/dev/devmm_svm",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/hisi_hdc",
+        "PathInContainer": "/dev/hisi_hdc",
+        "CgroupPermissions": "rwm"
+      }
+    ],
+    "security": {
+      "Privileged": false,
+      "SecurityOpt": [
+        "no-new-privileges"
+      ],
+      "IpcMode": "private",
+      "Memory": 824633720832,
+      "PidsLimit": 8192,
+      "OomKillDisable": false
+    }
+  },
+  "rank_overlay": [
+    {
+      "die": 8,
+      "rank": 0,
+      "pid": 1476811,
+      "path": "/proc/1476811/root/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/compressor/compressor_triton.py",
+      "sha256": "a3ba226c6ef0e350884fe33a1f87ec720f86b90862d047cca3ca8b2ae0d3b311"
+    },
+    {
+      "die": 9,
+      "rank": 1,
+      "pid": 1476913,
+      "path": "/proc/1476913/root/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/compressor/compressor_triton.py",
+      "sha256": "a3ba226c6ef0e350884fe33a1f87ec720f86b90862d047cca3ca8b2ae0d3b311"
+    },
+    {
+      "die": 10,
+      "rank": 2,
+      "pid": 1477087,
+      "path": "/proc/1477087/root/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/compressor/compressor_triton.py",
+      "sha256": "a3ba226c6ef0e350884fe33a1f87ec720f86b90862d047cca3ca8b2ae0d3b311"
+    },
+    {
+      "die": 11,
+      "rank": 3,
+      "pid": 1477331,
+      "path": "/proc/1477331/root/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/compressor/compressor_triton.py",
+      "sha256": "a3ba226c6ef0e350884fe33a1f87ec720f86b90862d047cca3ca8b2ae0d3b311"
+    },
+    {
+      "die": 12,
+      "rank": 4,
+      "pid": 1477459,
+      "path": "/proc/1477459/root/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/compressor/compressor_triton.py",
+      "sha256": "a3ba226c6ef0e350884fe33a1f87ec720f86b90862d047cca3ca8b2ae0d3b311"
+    },
+    {
+      "die": 13,
+      "rank": 5,
+      "pid": 1477583,
+      "path": "/proc/1477583/root/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/compressor/compressor_triton.py",
+      "sha256": "a3ba226c6ef0e350884fe33a1f87ec720f86b90862d047cca3ca8b2ae0d3b311"
+    },
+    {
+      "die": 14,
+      "rank": 6,
+      "pid": 1477703,
+      "path": "/proc/1477703/root/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/compressor/compressor_triton.py",
+      "sha256": "a3ba226c6ef0e350884fe33a1f87ec720f86b90862d047cca3ca8b2ae0d3b311"
+    },
+    {
+      "die": 15,
+      "rank": 7,
+      "pid": 1477825,
+      "path": "/proc/1477825/root/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/compressor/compressor_triton.py",
+      "sha256": "a3ba226c6ef0e350884fe33a1f87ec720f86b90862d047cca3ca8b2ae0d3b311"
+    }
+  ]
+}

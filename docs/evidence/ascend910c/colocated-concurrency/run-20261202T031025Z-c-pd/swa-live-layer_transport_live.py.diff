@@ -1,0 +1,56 @@
+--- arena-only/layer_transport_live.py
++++ required-window/layer_transport_live.py
+@@ -112,10 +112,11 @@
+         "groups":groups})
+     audit.verify_target_inventory(groups)
+ 
+-def live_tables(groups, ids, length):
++def live_tables(groups, ids, length, request_id=None, origin=None):
+     """Keep logical page position. Never copy padding or an unowned null page."""
+     require(length>0 and len(groups)==len(ids) and len(groups) in (12,13), "cache table mismatch")
+     selected = []
++    audited = []
+     for gi,row in enumerate(ids[:12]):
+         group = groups[gi]
+         values = list(row)
+@@ -129,15 +130,27 @@
+             values = values[:count]
+             if gi >= 2:
+                 specs = audit.members(group)
+-                window = {s.sliding_window for s in specs}
+-                require(len(window)==1, ("mixed SWA window", gi))
+-                keep = math.ceil(window.pop()/page_size)+1
+-                values = values[-keep:]
++                windows = {spec.sliding_window for spec in specs}
++                require(len(windows)==1, ("mixed SWA window", gi))
++                window = windows.pop()
++                # Native SlidingWindowManager skips this many already-computed tokens
++                # for the next query at absolute position length.
++                skipped_tokens = max(0,length-window+1)
++                first_page = skipped_tokens//page_size
++                require(len(values)==count and first_page<count, ("SWA logical table length",gi,length,len(values),count))
++                retained = values[first_page:count]
++                require(all(v>0 for v in retained),("required SWA page is missing",gi,length,first_page,count,retained))
++                audited.append(dict(group=gi,prefix=length,window=window,block_tokens=page_size,
++                                    first_required_token=skipped_tokens,required_page_indices=list(range(first_page,count)),
++                                    required_blocks=retained,all_allocated_blocks=list(row)))
++                values = retained
+             picked = values
+         require(any(picked) and len([i for i in picked if i])==len(set(picked)-{0}), ("empty or duplicate owned page",gi))
+         selected.append(picked)
+     owned = [i for table in selected for i in table if i]
+     require(len(owned)==len(set(owned)), "cache group block ownership overlaps")
++    if request_id is not None and audit.MARK.exists():
++        audit.record('logical-page-selection',dict(rid=request_id,origin=origin,groups=audited))
+     return selected
+ 
+ def align(worker, req_id, req, dest_groups):
+@@ -147,7 +160,7 @@
+     require(req.chunk_finish and req.local_computed_tokens == req.prompt_len, ("prefill incomplete", req_id))
+     local_sizes=[g.kv_cache_spec.block_size for g in worker.kv_cache_config.kv_cache_groups]
+     require(len(local_sizes)==12 and list(req.remote_block_size[:12])==local_sizes,("target logical block sizes differ",req_id))
+-    src=live_tables(worker.kv_cache_config.kv_cache_groups,req.local_block_ids,req.prompt_len)
++    src=live_tables(worker.kv_cache_config.kv_cache_groups,req.local_block_ids,req.prompt_len,req_id,f"P-rank{worker.tp_rank}")
+     # Destination tables were trimmed by the destination scheduler before the callback.
+     require(len(dest_groups)==12, "missing decoder group")
+     dst=[]

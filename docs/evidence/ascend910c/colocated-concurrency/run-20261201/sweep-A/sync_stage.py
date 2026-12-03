@@ -5,16 +5,28 @@ import argparse, datetime, json, os, pathlib, re, subprocess, sys, time
 from collect_rounds import main as aggregate
 R=pathlib.Path(__file__).resolve().parent; BASE='/root/syf/data_yf/colocated-load-20261201-0xYLK5'; CID='ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3'
 
-def ssh(body,**kw): return subprocess.run(['ssh','-o','ConnectTimeout=10','-o','BatchMode=yes','910c',body],check=True,**kw)
+def ssh(body,**kw):
+    for n in range(8):
+        sink=kw.get('stdout')
+        if hasattr(sink,'seek') and n: sink.seek(0);sink.truncate()
+        try: return subprocess.run(['ssh','-q','-o','ConnectTimeout=15','-o','ServerAliveInterval=15','-o','ServerAliveCountMax=4','-o','BatchMode=yes','910c',body],check=True,**kw)
+        except subprocess.CalledProcessError as ex:
+            if ex.returncode!=255 or n==7: raise
+            time.sleep(min(30,2**n))
 def comp(outfile, cmd):
     tmp=outfile.with_suffix('.partial')
     if outfile.exists(): return
     with tmp.open('wb') as f: ssh('set -o pipefail; '+cmd+' | gzip -c',stdout=f)
     subprocess.run(['gzip','-t',str(tmp)],check=True); tmp.rename(outfile)
-def pull(path,dest):subprocess.run(['rsync','-az','--timeout=120','910c:'+path,str(dest)],check=True)
+def pull(path,dest):
+    for n in range(8):
+        try: return subprocess.run(['rsync','-az','-e','ssh -q -o BatchMode=yes -o ConnectTimeout=15','--timeout=120','910c:'+path,str(dest)],check=True)
+        except subprocess.CalledProcessError:
+            if n==7: raise
+            time.sleep(min(30,2**n))
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('mode',choices=['pilot','measure']);ap.add_argument('--wait',action='store_true');ap.add_argument('--through',type=int);args=ap.parse_args();stage='A-'+args.mode+'-01';remote=BASE+('/formal-driver-01/' if args.mode=='measure' else '/')+stage;dst=R/stage;dst.mkdir(exist_ok=True);deadline=time.monotonic()+24*3600; completed=set(); deadline_wait=45
+    ap=argparse.ArgumentParser();ap.add_argument('mode',choices=['pilot','measure']);ap.add_argument('--wait',action='store_true');ap.add_argument('--through',type=int);args=ap.parse_args();stage='A-'+args.mode+'-01';remote=BASE+('/formal-driver-01/' if args.mode=='measure' else '/')+stage;dst=R/stage;dst.mkdir(exist_ok=True);deadline=time.monotonic()+24*3600; completed=set(); deadline_wait=75
     while True:
         status=ssh('test ! -f '+remote+'/status.txt || python3 -c "from pathlib import Path; print(Path(\''+remote+'/status.txt\').read_text(),end=\'\')"',text=True,stdout=subprocess.PIPE).stdout
         last=False;starts={}

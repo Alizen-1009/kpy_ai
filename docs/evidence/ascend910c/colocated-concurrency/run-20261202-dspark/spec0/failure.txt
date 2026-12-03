@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-dspark-20261202/experiment.py", line 249, in track
+    def track(candidate, cid, arm, run_stages=True):
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-dspark-20261202/experiment.py", line 220, in stage
+    proc.wait(timeout=5)
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-dspark-20261202/deploy.py", line 40, in require
+    raise RuntimeError(message)
+RuntimeError: engine incident RuntimeError('engine failure signature 507035')

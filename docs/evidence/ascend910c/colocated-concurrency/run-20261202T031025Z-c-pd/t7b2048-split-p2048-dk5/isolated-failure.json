@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-02T17:03:21.405399+00:00",
+  "cause": "monolithic-output-divergence",
+  "producer_healthy": true,
+  "raw_log": "t7b2048-split-k5.log",
+  "last_error": "Traceback (most recent call last):\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py\", line 388, in <module>\n    run(layout,int(budget),mode,[(1024,levels),(4096,levels)],tag,*extra)\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py\", line 329, in run\n    else:accept(folder/'accept',plabel,dlabel,oracle)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/pd_requests.py\", line 268, in accept\n    raise MonolithicMismatch(str(mismatches))\npd_requests.MonolithicMismatch: ['/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/t7b2048-split-p2048-dk5/accept/short/output-comparison.json', '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/t7b2048-split-p2048-dk5/accept/1024-0/output-comparison.json', '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/t7b2048-split-p2048-dk5/accept/1024-1/output-comparison.json']\n",
+  "numerical_gate": "gate-rejected.json"
+}

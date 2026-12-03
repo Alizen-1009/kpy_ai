@@ -1,0 +1,22 @@
+2026-12-02T01:10:25.830997+00:00 k5 pilot C1 START
+2026-12-02T01:11:26.731426+00:00 k5 pilot C1 PASS
+2026-12-02T01:11:26.731513+00:00 k5 pilot C2 START
+2026-12-02T01:12:14.592506+00:00 k5 pilot C2 PASS
+2026-12-02T01:12:14.592594+00:00 k5 pilot C4 START
+2026-12-02T01:13:01.177618+00:00 k5 pilot C4 PASS
+2026-12-02T01:13:01.177702+00:00 k5 pilot C8 START
+2026-12-02T01:13:49.195381+00:00 k5 pilot C8 PASS
+2026-12-02T01:13:49.195466+00:00 k5 pilot C16 START
+2026-12-02T01:15:03.383924+00:00 k5 pilot C16 PASS
+2026-12-02T01:15:03.383989+00:00 k5 pilot C32 START
+2026-12-02T01:17:32.723927+00:00 k5 pilot C32 PASS
+2026-12-02T01:17:32.724004+00:00 k5 pilot C64 START
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-dspark-20261202/experiment.py", line 247, in track
+    stage(candidate, cid, arm, name, "pilot", c)
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-dspark-20261202/experiment.py", line 221, in stage
+    d.require(proc.returncode == 0, f"load client failed: {proc.returncode}")
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-dspark-20261202/deploy.py", line 40, in require
+    raise RuntimeError(message)
+RuntimeError: load client failed: 1
+

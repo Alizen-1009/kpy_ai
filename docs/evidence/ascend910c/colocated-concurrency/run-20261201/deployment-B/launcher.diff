@@ -1,0 +1,94 @@
+--- A/scripts/vllm_ascend_repro/container_gate.py
++++ B/scripts/vllm_ascend_repro/container_gate.py
+@@ -10,7 +10,7 @@
+ import subprocess
+ import sys
+ 
+-DEVICES = {f"/dev/davinci{i}" for i in range(8, 16)} | {
++DEVICES = {f"/dev/davinci{i}" for i in range(0, 8)} | {
+     "/dev/davinci_manager", "/dev/devmm_svm", "/dev/hisi_hdc"
+ }
+ 
+@@ -68,7 +68,7 @@
+         not isinstance(d, dict) or not isinstance(d.get("PathOnHost"), str) or d.get("PathOnHost") not in DEVICES
+         or d.get("PathInContainer") != d.get("PathOnHost") for d in devices
+     ) or {d.get("PathOnHost") for d in devices if isinstance(d, dict)} != DEVICES:
+-        errors.append("device set must be exactly dies8-15 plus management devices")
++        errors.append("device set must be exactly dies0-7 plus management devices")
+     mounts = record.get("Mounts")
+     if not isinstance(mounts, list):
+         return errors + ["Mounts missing"]
+--- A/scripts/vllm_ascend_repro/launch.py
++++ B/scripts/vllm_ascend_repro/launch.py
+@@ -24,7 +24,7 @@
+     import reassemble_engram as assembly
+ 
+ MAP = Path(__file__).resolve().parents[2] / 'docs/evidence/ascend910c/vllm-reproduction/launch/runtime-map.json'
+-MAPPING = {str(i): [2*i, 2*i+1] for i in range(4, 8)}
++MAPPING = {str(i): [2*i, 2*i+1] for i in range(0, 4)}
+ 
+ 
+ def require(ok, message):
+@@ -52,39 +52,10 @@
+ 
+ 
+ def check_npu(text):
+-    pending = None
+-    seen, idle = set(), set()
+-    for line in text.splitlines():
+-        if not line.strip().startswith('|'):
+-            continue
+-        cells = [x.strip() for x in line.strip().strip('|').split('|')]
+-        header = re.fullmatch(r'(\d+)\s+Ascend910', cells[0])
+-        if header:
+-            require(pending is None and len(cells) == 3, 'unknown NPU header')
+-            pending = int(header[1])
+-            require(0 <= pending <= 7 and cells[1] == 'OK', 'unknown/unhealthy card')
+-            continue
+-        chip = re.fullmatch(r'([01])\s+(\d+)', cells[0])
+-        if chip:
+-            require(pending is not None and len(cells) == 3, 'orphan chip')
+-            c, die = int(chip[1]), int(chip[2])
+-            require(die == 2*pending+c and (pending,c) not in seen, 'mapping/duplicate chip')
+-            require(re.fullmatch(r'[0-9A-Fa-f]{4}:[0-9A-Fa-f]{2}:[0-9A-Fa-f]{2}\.\d', cells[1]), 'unknown PCI row')
+-            require(cells[2].split()[0].isdigit(), 'unknown utilization')
+-            if pending >= 4:
+-                require(cells[2].split()[0] == '0', 'busy AICore')
+-            seen.add((pending,c))
+-            pending = None
+-            continue
+-        empty = re.fullmatch(r'No running processes found in NPU ([0-7])', cells[0])
+-        if empty:
+-            card = int(empty[1])
+-            require(card not in idle and pending is None, 'duplicate idle')
+-            idle.add(card)
+-            continue
+-        # Header text only; any unknown numeric/process record fails closed.
+-        require(not re.match(r'\d', cells[0]) and not cells[0].startswith('No running') and pending is None, 'unknown/process row')
+-    require(pending is None and all((c,k) in seen for c in range(4,8) for k in (0,1)) and set(range(4,8)) <= idle, 'incomplete target table')
++    import sys
++    sys.path.insert(0, '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-b-20261201/evidence')
++    from guard import before
++    before(text)  # Full machine: B group free, exact known A workers only.
+ 
+ 
+ def env_dict(items):
+@@ -149,8 +120,8 @@
+         p = task/name
+         p.mkdir(mode=0o700)
+         mounts.append((str(p),dst,True))
+-    env = dict(mapping['environment_whitelist'], MODEL=str(model),PORT=str(args.port),SERVED_NAME='colocated-a',HOST='127.0.0.1')
+-    argv = ['docker','create','--name','yuhao-colocated-a-20261201','--label','replica=A','--label','experiment=colocated-concurrency','--label','owner=yuhao-vllm-repro','--label','run_id='+args.run_id,'--network','host','--ipc','private','--security-opt','no-new-privileges','--memory','768g','--cpus','64','--pids-limit','8192','--shm-size','16g']
++    env = dict(mapping['environment_whitelist'], MODEL=str(model),PORT=str(args.port),SERVED_NAME='colocated-b',HOST='127.0.0.1')
++    argv = ['docker','create','--name','yuhao-colocated-b-20261201','--label','replica=B','--label','experiment=colocated-concurrency','--label','owner=yuhao-vllm-repro','--label','run_id='+args.run_id,'--network','host','--ipc','private','--security-opt','no-new-privileges','--memory','768g','--cpus','64','--pids-limit','8192','--shm-size','16g']
+     for d in sorted(gate.DEVICES):
+         argv += ['--device',d+':'+d]
+     for src,dst,rw in mounts:
+@@ -178,6 +149,7 @@
+     errors = gate.validate_inspect(record,cid,args.image_id,args.run_id,[s for s,_,w in mounts if not w],[s for s,_,w in mounts if w])
+     require(not errors, '; '.join(errors))
+     host = record['HostConfig']
++    require(not host.get('OomKillDisable') and record['Config']['Labels']['replica']=='B' and record['Config']['Labels']['experiment']=='colocated-concurrency', 'OOM/ownership drift')
+     require(host.get('NetworkMode') == 'host' and host.get('IpcMode') == 'private', 'namespace drift')
+     require('no-new-privileges' in host.get('SecurityOpt', []), 'security option drift')
+     require(host.get('Memory') == 768*1024**3 and host.get('NanoCpus') == 64*10**9 and host.get('PidsLimit') == 8192 and host.get('ShmSize') == 16*1024**3, 'resource limit drift')

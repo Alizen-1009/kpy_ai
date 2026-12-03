@@ -1,0 +1,12 @@
+vllm-ascend/vllm_ascend/worker/model_runner_v1.py:4750:                    kv_caches[layer_name] = reshape_cache(
+vllm-ascend/vllm_ascend/core/deepseek_v41.py:283:def reshape_cache(raw: torch.Tensor, spec, *, num_blocks, offset, block_stride):
+1003:                        self.kv_cache_manager.get_blocks(request_id),
+1069:                req_to_new_blocks[request_id] = self.kv_cache_manager.get_blocks(
+1356:                    rid: self.kv_cache_manager.get_blocks(rid).get_block_ids()[gid]
+1670:    def update_from_output(
+2094:    def _update_request_with_output(
+2300:    def _free_request(
+2341:    def _free_request_blocks(self, request: Request):
+2599:        block_ids = self.kv_cache_manager.get_block_ids_for_computed_tokens(
+2612:        return self.connector.request_finished_all_groups(request, block_ids)
+2786:            (req_block_ids,) = self.kv_cache_manager.get_block_ids(req_id)

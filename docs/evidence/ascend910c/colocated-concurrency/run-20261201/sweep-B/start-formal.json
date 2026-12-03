@@ -1,0 +1,79 @@
+{
+  "utc": "2026-12-01T06:52:38.520152+00:00",
+  "endpoints": {
+    "A": {
+      "model": [
+        {
+          "id": "colocated-a",
+          "object": "model",
+          "created": 1796107958,
+          "owned_by": "vllm",
+          "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+          "parent": null,
+          "max_model_len": 8192,
+          "permission": [
+            {
+              "id": "modelperm-848ce52238a06f6b",
+              "object": "model_permission",
+              "created": 1796107958,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "generation_tokens_total": 1738226.0,
+        "prompt_tokens_total": 6979590.0,
+        "kv_cache_usage_perc": 0.0,
+        "num_preemptions_total": 0.0
+      }
+    },
+    "B": {
+      "model": [
+        {
+          "id": "colocated-b",
+          "object": "model",
+          "created": 1796107958,
+          "owned_by": "vllm",
+          "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+          "parent": null,
+          "max_model_len": 8192,
+          "permission": [
+            {
+              "id": "modelperm-a0d55ff6585c5320",
+              "object": "model_permission",
+              "created": 1796107958,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "generation_tokens_total": 1792.0,
+        "prompt_tokens_total": 7168.0,
+        "kv_cache_usage_perc": 0.0,
+        "num_preemptions_total": 0.0
+      }
+    }
+  }
+}

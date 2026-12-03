@@ -1,0 +1,160 @@
+2026-12-02T13:09:29.667091659Z (APIServer pid=1) INFO 12-02 13:09:29 [cuda_graph.py:123] - Mode: FULL_DECODE_ONLY
+2026-12-02T13:09:29.667093879Z (APIServer pid=1) INFO 12-02 13:09:29 [cuda_graph.py:123] - Capture sizes: [1]
+2026-12-02T13:09:29.667107230Z (APIServer pid=1) INFO 12-02 13:09:29 [cuda_graph.py:123] 
+2026-12-02T13:09:29.667109120Z (APIServer pid=1) INFO 12-02 13:09:29 [cuda_graph.py:123] **CUDAGraph Stats:**
+2026-12-02T13:09:29.667110930Z (APIServer pid=1) INFO 12-02 13:09:29 [cuda_graph.py:123] 
+2026-12-02T13:09:29.667112510Z (APIServer pid=1) INFO 12-02 13:09:29 [cuda_graph.py:123] | Unpadded Tokens | Padded Tokens | Num Paddings | Runtime Mode | Count |
+2026-12-02T13:09:29.667114190Z (APIServer pid=1) INFO 12-02 13:09:29 [cuda_graph.py:123] |-----------------|---------------|--------------|--------------|-------|
+2026-12-02T13:09:29.667115670Z (APIServer pid=1) INFO 12-02 13:09:29 [cuda_graph.py:123] | 4095            | 4095          | 0            | NONE         | 1     |
+2026-12-02T13:09:29.667117440Z (APIServer pid=1) INFO 12-02 13:09:29 [cuda_graph.py:123] 
+2026-12-02T13:09:35.573985167Z (Worker_TP0_EP0 pid=148) INFO 12-02 13:09:35 [acl_graph.py:134] RUN_GRAPH_COUNTS role=target {('direct', 'NONE', None): 14, ('replay', 'FULL', 1): 810}
+2026-12-02T13:09:35.776898225Z (EngineCore pid=131) INFO 12-02 13:09:35 [mooncake_hybrid_connector.py:1513] Delaying free of 12 blocks for request cmpl-pb-a554366da85d4ac38b1f435a54986ff5-0-9d39ce31
+2026-12-02T13:09:35.778179864Z (APIServer pid=1) INFO:     127.0.0.1:46006 - "POST /v1/completions HTTP/1.1" 200 OK
+2026-12-02T13:09:37.178946285Z (EngineCore pid=131) INFO 12-02 13:09:37 [mooncake_hybrid_connector.py:1513] Delaying free of 29 blocks for request cmpl-pb-b47f3478d99a405bb4cd0c5a4f4728f8-0-82861466
+2026-12-02T13:09:37.181037595Z (APIServer pid=1) INFO:     127.0.0.1:46012 - "POST /v1/completions HTTP/1.1" 200 OK
+2026-12-02T13:09:39.667313352Z (APIServer pid=1) INFO 12-02 13:09:39 [loggers.py:310] Engine 000: Avg prompt throughput: 104.7 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+2026-12-02T13:09:39.667463288Z (APIServer pid=1) INFO 12-02 13:09:39 [cuda_graph.py:123] **CUDAGraph Config Settings:**
+2026-12-02T13:09:39.667467488Z (APIServer pid=1) INFO 12-02 13:09:39 [cuda_graph.py:123] 
+2026-12-02T13:09:39.667469658Z (APIServer pid=1) INFO 12-02 13:09:39 [cuda_graph.py:123] - Mode: FULL_DECODE_ONLY
+2026-12-02T13:09:39.667471388Z (APIServer pid=1) INFO 12-02 13:09:39 [cuda_graph.py:123] - Capture sizes: [1]
+2026-12-02T13:09:39.667473338Z (APIServer pid=1) INFO 12-02 13:09:39 [cuda_graph.py:123] 
+2026-12-02T13:09:39.667474829Z (APIServer pid=1) INFO 12-02 13:09:39 [cuda_graph.py:123] **CUDAGraph Stats:**
+2026-12-02T13:09:39.667476379Z (APIServer pid=1) INFO 12-02 13:09:39 [cuda_graph.py:123] 
+2026-12-02T13:09:39.667478329Z (APIServer pid=1) INFO 12-02 13:09:39 [cuda_graph.py:123] | Unpadded Tokens | Padded Tokens | Num Paddings | Runtime Mode | Count |
+2026-12-02T13:09:39.667480159Z (APIServer pid=1) INFO 12-02 13:09:39 [cuda_graph.py:123] |-----------------|---------------|--------------|--------------|-------|
+2026-12-02T13:09:39.667481679Z (APIServer pid=1) INFO 12-02 13:09:39 [cuda_graph.py:123] | 23              | 23            | 0            | NONE         | 1     |
+2026-12-02T13:09:39.667508110Z (APIServer pid=1) INFO 12-02 13:09:39 [cuda_graph.py:123] | 1024            | 1024          | 0            | NONE         | 1     |
+2026-12-02T13:09:39.667509930Z (APIServer pid=1) INFO 12-02 13:09:39 [cuda_graph.py:123] 
+2026-12-02T13:09:45.867170480Z (Worker_TP0_EP0 pid=148) INFO 12-02 13:09:45 [acl_graph.py:134] RUN_GRAPH_COUNTS role=target {('direct', 'NONE', None): 16, ('replay', 'FULL', 1): 810}
+2026-12-02T13:09:46.195685161Z (EngineCore pid=131) INFO 12-02 13:09:46 [mooncake_hybrid_connector.py:1513] Delaying free of 29 blocks for request cmpl-pb-aec370c557b74b94b759532307f0df07-0-a8a88876
+2026-12-02T13:09:46.197962659Z (APIServer pid=1) INFO:     127.0.0.1:39562 - "POST /v1/completions HTTP/1.1" 200 OK
+2026-12-02T13:09:49.667841557Z (APIServer pid=1) INFO 12-02 13:09:49 [loggers.py:310] Engine 000: Avg prompt throughput: 102.4 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+2026-12-02T13:09:49.667983643Z (APIServer pid=1) INFO 12-02 13:09:49 [cuda_graph.py:123] **CUDAGraph Config Settings:**
+2026-12-02T13:09:49.667987253Z (APIServer pid=1) INFO 12-02 13:09:49 [cuda_graph.py:123] 
+2026-12-02T13:09:49.667988983Z (APIServer pid=1) INFO 12-02 13:09:49 [cuda_graph.py:123] - Mode: FULL_DECODE_ONLY
+2026-12-02T13:09:49.667991243Z (APIServer pid=1) INFO 12-02 13:09:49 [cuda_graph.py:123] - Capture sizes: [1]
+2026-12-02T13:09:49.667992873Z (APIServer pid=1) INFO 12-02 13:09:49 [cuda_graph.py:123] 
+2026-12-02T13:09:49.667994803Z (APIServer pid=1) INFO 12-02 13:09:49 [cuda_graph.py:123] **CUDAGraph Stats:**
+2026-12-02T13:09:49.667996413Z (APIServer pid=1) INFO 12-02 13:09:49 [cuda_graph.py:123] 
+2026-12-02T13:09:49.667998103Z (APIServer pid=1) INFO 12-02 13:09:49 [cuda_graph.py:123] | Unpadded Tokens | Padded Tokens | Num Paddings | Runtime Mode | Count |
+2026-12-02T13:09:49.667999793Z (APIServer pid=1) INFO 12-02 13:09:49 [cuda_graph.py:123] |-----------------|---------------|--------------|--------------|-------|
+2026-12-02T13:09:49.668001483Z (APIServer pid=1) INFO 12-02 13:09:49 [cuda_graph.py:123] | 1024            | 1024          | 0            | NONE         | 1     |
+2026-12-02T13:09:49.668003213Z (APIServer pid=1) INFO 12-02 13:09:49 [cuda_graph.py:123] 
+2026-12-02T13:09:54.802421703Z (Worker_TP0_EP0 pid=148) INFO 12-02 13:09:54 [acl_graph.py:134] RUN_GRAPH_COUNTS role=target {('direct', 'NONE', None): 17, ('replay', 'FULL', 1): 810}
+2026-12-02T13:09:54.977363918Z (EngineCore pid=131) INFO 12-02 13:09:54 [mooncake_hybrid_connector.py:1513] Delaying free of 12 blocks for request cmpl-pb-dd45e53efb3c4467bdcdcce4a878fa03-0-a0b14d5d
+2026-12-02T13:09:54.978760922Z (APIServer pid=1) INFO:     127.0.0.1:35482 - "POST /v1/completions HTTP/1.1" 200 OK
+2026-12-02T13:09:56.091934278Z (EngineCore pid=131) INFO 12-02 13:09:56 [mooncake_hybrid_connector.py:1513] Delaying free of 29 blocks for request cmpl-pb-0d2db181baa241c8b19614a8207b58e4-0-9f9d9339
+2026-12-02T13:09:56.093858112Z (APIServer pid=1) INFO:     127.0.0.1:35486 - "POST /v1/completions HTTP/1.1" 200 OK
+2026-12-02T13:09:59.668149431Z (APIServer pid=1) INFO 12-02 13:09:59 [loggers.py:310] Engine 000: Avg prompt throughput: 104.7 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+2026-12-02T13:09:59.668303386Z (APIServer pid=1) INFO 12-02 13:09:59 [cuda_graph.py:123] **CUDAGraph Config Settings:**
+2026-12-02T13:09:59.668308027Z (APIServer pid=1) INFO 12-02 13:09:59 [cuda_graph.py:123] 
+2026-12-02T13:09:59.668310237Z (APIServer pid=1) INFO 12-02 13:09:59 [cuda_graph.py:123] - Mode: FULL_DECODE_ONLY
+2026-12-02T13:09:59.668312207Z (APIServer pid=1) INFO 12-02 13:09:59 [cuda_graph.py:123] - Capture sizes: [1]
+2026-12-02T13:09:59.668313967Z (APIServer pid=1) INFO 12-02 13:09:59 [cuda_graph.py:123] 
+2026-12-02T13:09:59.668315957Z (APIServer pid=1) INFO 12-02 13:09:59 [cuda_graph.py:123] **CUDAGraph Stats:**
+2026-12-02T13:09:59.668317747Z (APIServer pid=1) INFO 12-02 13:09:59 [cuda_graph.py:123] 
+2026-12-02T13:09:59.668319387Z (APIServer pid=1) INFO 12-02 13:09:59 [cuda_graph.py:123] | Unpadded Tokens | Padded Tokens | Num Paddings | Runtime Mode | Count |
+2026-12-02T13:09:59.668321307Z (APIServer pid=1) INFO 12-02 13:09:59 [cuda_graph.py:123] |-----------------|---------------|--------------|--------------|-------|
+2026-12-02T13:09:59.668323027Z (APIServer pid=1) INFO 12-02 13:09:59 [cuda_graph.py:123] | 23              | 23            | 0            | NONE         | 1     |
+2026-12-02T13:09:59.668324977Z (APIServer pid=1) INFO 12-02 13:09:59 [cuda_graph.py:123] | 1024            | 1024          | 0            | NONE         | 1     |
+2026-12-02T13:09:59.668326817Z (APIServer pid=1) INFO 12-02 13:09:59 [cuda_graph.py:123] 
+2026-12-02T13:10:04.548054088Z (Worker_TP0_EP0 pid=148) INFO 12-02 13:10:04 [acl_graph.py:134] RUN_GRAPH_COUNTS role=target {('direct', 'NONE', None): 19, ('replay', 'FULL', 1): 810}
+2026-12-02T13:10:04.865665508Z (EngineCore pid=131) INFO 12-02 13:10:04 [mooncake_hybrid_connector.py:1513] Delaying free of 29 blocks for request cmpl-pb-c46f18af5fa1499aba88f36b2466a836-0-9ecbbd11
+2026-12-02T13:10:04.867896403Z (APIServer pid=1) INFO:     127.0.0.1:39870 - "POST /v1/completions HTTP/1.1" 200 OK
+2026-12-02T13:10:09.668338679Z (APIServer pid=1) INFO 12-02 13:10:09 [loggers.py:310] Engine 000: Avg prompt throughput: 102.4 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+2026-12-02T13:10:09.668479735Z (APIServer pid=1) INFO 12-02 13:10:09 [cuda_graph.py:123] **CUDAGraph Config Settings:**
+2026-12-02T13:10:09.668483145Z (APIServer pid=1) INFO 12-02 13:10:09 [cuda_graph.py:123] 
+2026-12-02T13:10:09.668484985Z (APIServer pid=1) INFO 12-02 13:10:09 [cuda_graph.py:123] - Mode: FULL_DECODE_ONLY
+2026-12-02T13:10:09.668486625Z (APIServer pid=1) INFO 12-02 13:10:09 [cuda_graph.py:123] - Capture sizes: [1]
+2026-12-02T13:10:09.668488265Z (APIServer pid=1) INFO 12-02 13:10:09 [cuda_graph.py:123] 
+2026-12-02T13:10:09.668489855Z (APIServer pid=1) INFO 12-02 13:10:09 [cuda_graph.py:123] **CUDAGraph Stats:**
+2026-12-02T13:10:09.668499055Z (APIServer pid=1) INFO 12-02 13:10:09 [cuda_graph.py:123] 
+2026-12-02T13:10:09.668501015Z (APIServer pid=1) INFO 12-02 13:10:09 [cuda_graph.py:123] | Unpadded Tokens | Padded Tokens | Num Paddings | Runtime Mode | Count |
+2026-12-02T13:10:09.668502685Z (APIServer pid=1) INFO 12-02 13:10:09 [cuda_graph.py:123] |-----------------|---------------|--------------|--------------|-------|
+2026-12-02T13:10:09.668504185Z (APIServer pid=1) INFO 12-02 13:10:09 [cuda_graph.py:123] | 1024            | 1024          | 0            | NONE         | 1     |
+2026-12-02T13:10:09.668505826Z (APIServer pid=1) INFO 12-02 13:10:09 [cuda_graph.py:123] 
+2026-12-02T13:10:19.667957976Z (APIServer pid=1) INFO 12-02 13:10:19 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+2026-12-02T13:10:21.452021502Z (APIServer pid=1) INFO:     127.0.0.1:41512 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:10:21.452690508Z (APIServer pid=1) INFO:     127.0.0.1:41516 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:10:21.459065492Z (APIServer pid=1) INFO:     127.0.0.1:41532 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:10:24.463304956Z (APIServer pid=1) INFO:     127.0.0.1:56786 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:10:24.463937380Z (APIServer pid=1) INFO:     127.0.0.1:56788 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:10:24.469974822Z (APIServer pid=1) INFO:     127.0.0.1:56804 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:10:24.620944961Z (Worker_TP0_EP0 pid=148) INFO 12-02 13:10:24 [acl_graph.py:134] RUN_GRAPH_COUNTS role=target {('direct', 'NONE', None): 20, ('replay', 'FULL', 1): 810}
+2026-12-02T13:10:24.935203021Z (EngineCore pid=131) INFO 12-02 13:10:24 [mooncake_hybrid_connector.py:1513] Delaying free of 29 blocks for request cmpl-pb-742f94a3a8f54ccdabf52bfaf10708a0-0-a2619d6d
+2026-12-02T13:10:24.937139086Z (APIServer pid=1) INFO:     127.0.0.1:56816 - "POST /v1/completions HTTP/1.1" 200 OK
+2026-12-02T13:10:29.668333612Z (APIServer pid=1) INFO 12-02 13:10:29 [loggers.py:310] Engine 000: Avg prompt throughput: 102.3 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+2026-12-02T13:10:29.668503388Z (APIServer pid=1) INFO 12-02 13:10:29 [cuda_graph.py:123] **CUDAGraph Config Settings:**
+2026-12-02T13:10:29.668507048Z (APIServer pid=1) INFO 12-02 13:10:29 [cuda_graph.py:123] 
+2026-12-02T13:10:29.668508998Z (APIServer pid=1) INFO 12-02 13:10:29 [cuda_graph.py:123] - Mode: FULL_DECODE_ONLY
+2026-12-02T13:10:29.668510808Z (APIServer pid=1) INFO 12-02 13:10:29 [cuda_graph.py:123] - Capture sizes: [1]
+2026-12-02T13:10:29.668512758Z (APIServer pid=1) INFO 12-02 13:10:29 [cuda_graph.py:123] 
+2026-12-02T13:10:29.668514438Z (APIServer pid=1) INFO 12-02 13:10:29 [cuda_graph.py:123] **CUDAGraph Stats:**
+2026-12-02T13:10:29.668516289Z (APIServer pid=1) INFO 12-02 13:10:29 [cuda_graph.py:123] 
+2026-12-02T13:10:29.668523739Z (APIServer pid=1) INFO 12-02 13:10:29 [cuda_graph.py:123] | Unpadded Tokens | Padded Tokens | Num Paddings | Runtime Mode | Count |
+2026-12-02T13:10:29.668525909Z (APIServer pid=1) INFO 12-02 13:10:29 [cuda_graph.py:123] |-----------------|---------------|--------------|--------------|-------|
+2026-12-02T13:10:29.668527919Z (APIServer pid=1) INFO 12-02 13:10:29 [cuda_graph.py:123] | 1023            | 1023          | 0            | NONE         | 1     |
+2026-12-02T13:10:29.668529669Z (APIServer pid=1) INFO 12-02 13:10:29 [cuda_graph.py:123] 
+2026-12-02T13:10:39.668811151Z (APIServer pid=1) INFO 12-02 13:10:39 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+2026-12-02T13:12:23.599348867Z (APIServer pid=1) INFO:     127.0.0.1:57758 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:12:23.600045003Z (APIServer pid=1) INFO:     127.0.0.1:57770 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:12:23.606339555Z (APIServer pid=1) INFO:     127.0.0.1:57784 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:12:26.610714534Z (APIServer pid=1) INFO:     127.0.0.1:57796 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:12:26.611354918Z (APIServer pid=1) INFO:     127.0.0.1:57806 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:12:26.617411231Z (APIServer pid=1) INFO:     127.0.0.1:57820 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:12:35.418983630Z (APIServer pid=1) INFO:     127.0.0.1:58374 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:12:35.419909296Z (APIServer pid=1) INFO:     127.0.0.1:58390 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:12:35.426289011Z (APIServer pid=1) INFO:     127.0.0.1:58402 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:13:24.389365809Z (APIServer pid=1) INFO:     127.0.0.1:46068 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:13:24.390364238Z (APIServer pid=1) INFO:     127.0.0.1:46074 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:13:24.397034634Z (APIServer pid=1) INFO:     127.0.0.1:46082 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:13:27.401530357Z (APIServer pid=1) INFO:     127.0.0.1:46088 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:13:27.402208333Z (APIServer pid=1) INFO:     127.0.0.1:46100 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:13:27.408388230Z (APIServer pid=1) INFO:     127.0.0.1:46112 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:13:31.264745863Z (APIServer pid=1) INFO:     127.0.0.1:46116 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:13:31.265802074Z (APIServer pid=1) INFO:     127.0.0.1:46130 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:13:31.272390817Z (APIServer pid=1) INFO:     127.0.0.1:46142 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:13:34.276475764Z (APIServer pid=1) INFO:     127.0.0.1:42768 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:13:34.277270945Z (APIServer pid=1) INFO:     127.0.0.1:42780 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:13:34.283407331Z (APIServer pid=1) INFO:     127.0.0.1:42788 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:13:40.102764223Z (APIServer pid=1) INFO:     127.0.0.1:42792 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:13:40.103992200Z (APIServer pid=1) INFO:     127.0.0.1:42794 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:13:40.110544842Z (APIServer pid=1) INFO:     127.0.0.1:42808 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:13:43.114963472Z (APIServer pid=1) INFO:     127.0.0.1:33212 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:13:43.115765053Z (APIServer pid=1) INFO:     127.0.0.1:33214 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:13:43.121903558Z (APIServer pid=1) INFO:     127.0.0.1:33224 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:13:48.878005151Z (APIServer pid=1) INFO:     127.0.0.1:33232 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:13:48.878936487Z (APIServer pid=1) INFO:     127.0.0.1:33246 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:13:48.885334403Z (APIServer pid=1) INFO:     127.0.0.1:33256 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:13:51.889221772Z (APIServer pid=1) INFO:     127.0.0.1:33266 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:13:51.889905128Z (APIServer pid=1) INFO:     127.0.0.1:33278 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:13:51.895962681Z (APIServer pid=1) INFO:     127.0.0.1:33286 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:23:19.366807470Z (APIServer pid=1) INFO:     127.0.0.1:37996 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:23:19.368066169Z (APIServer pid=1) INFO:     127.0.0.1:38002 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:23:19.374731075Z (APIServer pid=1) INFO:     127.0.0.1:38014 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:23:59.234121259Z (APIServer pid=1) INFO 12-02 13:23:59 [launcher.py:112] [shutdown] API server: shutdown triggered
+2026-12-02T13:23:59.234416030Z (APIServer pid=1) INFO 12-02 13:23:59 [launcher.py:128] [shutdown] API server: stopping engine client mode=abort timeout=0s
+2026-12-02T13:23:59.236822803Z (APIServer pid=1) INFO 12-02 13:23:59 [core_client.py:686] [shutdown] MPClient: start timeout=0s
+2026-12-02T13:23:59.237051362Z (APIServer pid=1) INFO 12-02 13:23:59 [core_client.py:688] [shutdown] MPClient: stopping engine manager
+2026-12-02T13:23:59.237169306Z (APIServer pid=1) INFO 12-02 13:23:59 [utils.py:612] [shutdown] Process manager: send sigterm to process EngineCore
+2026-12-02T13:23:59.237262540Z (APIServer pid=1) WARNING 12-02 13:23:59 [utils.py:632] [shutdown] Process manager: force killing remaining processes count=1
+2026-12-02T13:23:59.237312892Z (APIServer pid=1) WARNING 12-02 13:23:59 [utils.py:637] [shutdown] Process manager: force killing remaining process EngineCore pid 131
+2026-12-02T13:23:59.237504549Z (EngineCore pid=131) INFO 12-02 13:23:59 [core.py:1332] [shutdown] EngineCore: trigger received signal=SIGTERM
+2026-12-02T13:23:59.237948326Z (EngineCore pid=131) INFO 12-02 13:23:59 [core.py:1468] [shutdown] EngineCore: start mode=abort timeout=0s
+2026-12-02T13:23:59.238042280Z (EngineCore pid=131) INFO 12-02 13:23:59 [core.py:1499] [shutdown] EngineCore: request processing complete; starting resource teardown
+2026-12-02T13:23:59.238129943Z (EngineCore pid=131) INFO 12-02 13:23:59 [core.py:1345] [shutdown] EngineCore: exiting busy loop
+2026-12-02T13:23:59.238644813Z (EngineCore pid=131) INFO 12-02 13:23:59 [multiproc_executor.py:440] [shutdown] Executor: waiting for worker exit count=8
+2026-12-02T13:23:59.239142722Z (Worker_TP0_EP0 pid=148) INFO 12-02 13:23:59 [multiproc_executor.py:804] Parent process exited, terminating worker queues
+2026-12-02T13:23:59.458364752Z (APIServer pid=1) INFO 12-02 13:23:59 [core_client.py:690] [shutdown] MPClient: engine manager stopped
+2026-12-02T13:23:59.458431845Z (APIServer pid=1) INFO 12-02 13:23:59 [core_client.py:691] [shutdown] MPClient: cleaning up background resources
+2026-12-02T13:23:59.458663944Z (APIServer pid=1) INFO 12-02 13:23:59 [core_client.py:693] [shutdown] MPClient: complete
+2026-12-02T13:23:59.459367101Z (APIServer pid=1) INFO 12-02 13:23:59 [launcher.py:137] [shutdown] API server: engine client stopped
+2026-12-02T13:23:59.459548278Z (APIServer pid=1) INFO 12-02 13:23:59 [launcher.py:140] [shutdown] API server: signalling HTTP server shutdown
+2026-12-02T13:23:59.562808394Z (APIServer pid=1) INFO 12-02 13:23:59 [launcher.py:161] [shutdown] API server: shutting down FastAPI HTTP server
+2026-12-02T13:23:59.563024412Z (APIServer pid=1) INFO:     Shutting down
+2026-12-02T13:23:59.663329375Z (APIServer pid=1) INFO:     Waiting for application shutdown.
+2026-12-02T13:23:59.663540973Z (APIServer pid=1) INFO:     Application shutdown complete.
+2026-12-02T13:24:00.312535951Z /usr/local/python3.12.13/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 248 leaked semaphore objects to clean up at shutdown
+2026-12-02T13:24:00.312565132Z   warnings.warn('resource_tracker: There appear to be %d '
+2026-12-02T13:24:00.313878953Z /usr/local/python3.12.13/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 10 leaked shared_memory objects to clean up at shutdown
+2026-12-02T13:24:00.313890993Z   warnings.warn('resource_tracker: There appear to be %d '

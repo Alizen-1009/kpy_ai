@@ -1,0 +1,12 @@
+2026-12-02T02:32:05.012365+00:00 spec0-narrow measure C1 START
+2026-12-02T02:36:41.840894+00:00 spec0-narrow measure C1 PASS
+2026-12-02T02:36:41.841121+00:00 spec0-narrow measure C32 START
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-dspark-20261202/experiment.py", line 264, in track
+    stage(candidate, cid, arm, name, "measure", c)
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-dspark-20261202/experiment.py", line 235, in stage
+    d.require(not monitor_problem and not FATAL.search(engine), f"engine incident {monitor_problem}")
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-dspark-20261202/deploy.py", line 40, in require
+    raise RuntimeError(message)
+RuntimeError: engine incident RuntimeError('engine failure signature 507035')
+

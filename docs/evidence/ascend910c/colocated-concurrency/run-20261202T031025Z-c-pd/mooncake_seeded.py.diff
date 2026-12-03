@@ -1,0 +1,21 @@
+--- mooncake_hybrid_connector.py
++++ mooncake_seeded.py
+@@ -1414,12 +1414,16 @@
+         if params is not None and params.get("do_remote_prefill"):
+             # Remote prefill: get all prompt blocks from remote.
+             token_ids = request.prompt_token_ids or []
+-            actual = self._state_prefill_token_count(len(token_ids))
++            if "bench_seed_output" in params:
++                import bench_seeded_handoff
++                actual=bench_seeded_handoff.seed(request,params)
++            else:
++                actual = self._state_prefill_token_count(len(token_ids))
+             count = actual - num_computed_tokens
+             if count > 0:
+                 return count, True
+ 
+-        if params is not None and params.get("do_remote_decode") and self.need_truncate:
++        if params is not None and params.get("do_remote_decode") and self.need_truncate and not params.get("bench_full_prompt"):
+             self._truncate_request_for_prefill(request)
+ 
+         # No remote prefill for this request.

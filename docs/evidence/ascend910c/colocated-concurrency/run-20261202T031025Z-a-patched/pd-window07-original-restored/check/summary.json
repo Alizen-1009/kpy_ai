@@ -1,0 +1,144 @@
+{
+  "status": "complete",
+  "mode": "check",
+  "calibration": {
+    "drained": {
+      "start_s": 2.014498340024147,
+      "end_s": 19.172427941986825,
+      "attempted": 2,
+      "successful": 2,
+      "failed": 0,
+      "timed_out": 0,
+      "errors": {},
+      "success_fraction": 1.0,
+      "duration_s": 17.157929601962678,
+      "usage_tokens": 512,
+      "usage_tok_s": 29.840430161307623,
+      "successful_req_s": 0.1165641803176079,
+      "success_ttft_s": {
+        "p50": 0.3561797729926184,
+        "p95": 0.5388396870112047
+      },
+      "success_elapsed_s": {
+        "p50": 8.452144921990111,
+        "p95": 8.705688025976997
+      },
+      "all_elapsed_s": {
+        "p50": 8.452144921990111,
+        "p95": 8.705688025976997
+      },
+      "mean_output_interval_proxy_s": {
+        "p50": 0.03174888293724507,
+        "p95": 0.0320268562312384
+      }
+    },
+    "drained_by_endpoint": [
+      {
+        "start_s": 2.014498340024147,
+        "end_s": 19.172427941986825,
+        "attempted": 2,
+        "successful": 2,
+        "failed": 0,
+        "timed_out": 0,
+        "errors": {},
+        "success_fraction": 1.0,
+        "duration_s": 17.157929601962678,
+        "usage_tokens": 512,
+        "usage_tok_s": 29.840430161307623,
+        "successful_req_s": 0.1165641803176079,
+        "success_ttft_s": {
+          "p50": 0.3561797729926184,
+          "p95": 0.5388396870112047
+        },
+        "success_elapsed_s": {
+          "p50": 8.452144921990111,
+          "p95": 8.705688025976997
+        },
+        "all_elapsed_s": {
+          "p50": 8.452144921990111,
+          "p95": 8.705688025976997
+        },
+        "mean_output_interval_proxy_s": {
+          "p50": 0.03174888293724507,
+          "p95": 0.0320268562312384
+        }
+      }
+    ],
+    "before": [
+      {
+        "endpoint": 0,
+        "start_s": 2.0078776940354146,
+        "series": {
+          "num_requests_running": {
+            "engine=\"0\",model_name=\"colocated-a\"": 0.0
+          },
+          "num_requests_waiting": {
+            "engine=\"0\",model_name=\"colocated-a\"": 0.0
+          },
+          "kv_cache_usage_perc": {
+            "engine=\"0\",model_name=\"colocated-a\"": 0.0
+          },
+          "num_preemptions_total": {
+            "engine=\"0\",model_name=\"colocated-a\"": 0.0
+          },
+          "generation_tokens_total": {
+            "engine=\"0\",model_name=\"colocated-a\"": 0.0
+          },
+          "request_success_total": {
+            "engine=\"0\",finished_reason=\"stop\",model_name=\"colocated-a\"": 0.0,
+            "engine=\"0\",finished_reason=\"length\",model_name=\"colocated-a\"": 0.0,
+            "engine=\"0\",finished_reason=\"abort\",model_name=\"colocated-a\"": 0.0,
+            "engine=\"0\",finished_reason=\"error\",model_name=\"colocated-a\"": 0.0,
+            "engine=\"0\",finished_reason=\"repetition\",model_name=\"colocated-a\"": 0.0
+          }
+        },
+        "error": null,
+        "end_s": 2.014129416027572
+      }
+    ],
+    "usage_by_endpoint": [
+      512
+    ],
+    "after": [
+      {
+        "endpoint": 0,
+        "start_s": 21.181210040987935,
+        "series": {
+          "num_requests_running": {
+            "engine=\"0\",model_name=\"colocated-a\"": 0.0
+          },
+          "num_requests_waiting": {
+            "engine=\"0\",model_name=\"colocated-a\"": 0.0
+          },
+          "kv_cache_usage_perc": {
+            "engine=\"0\",model_name=\"colocated-a\"": 0.0
+          },
+          "num_preemptions_total": {
+            "engine=\"0\",model_name=\"colocated-a\"": 0.0
+          },
+          "generation_tokens_total": {
+            "engine=\"0\",model_name=\"colocated-a\"": 512.0
+          },
+          "request_success_total": {
+            "engine=\"0\",finished_reason=\"stop\",model_name=\"colocated-a\"": 0.0,
+            "engine=\"0\",finished_reason=\"length\",model_name=\"colocated-a\"": 2.0,
+            "engine=\"0\",finished_reason=\"abort\",model_name=\"colocated-a\"": 0.0,
+            "engine=\"0\",finished_reason=\"error\",model_name=\"colocated-a\"": 0.0,
+            "engine=\"0\",finished_reason=\"repetition\",model_name=\"colocated-a\"": 0.0
+          }
+        },
+        "error": null,
+        "end_s": 21.187442802009173
+      }
+    ],
+    "generation_deltas": [
+      512.0
+    ],
+    "source_by_endpoint": [
+      "generation_counter"
+    ]
+  },
+  "repeats": [],
+  "requested_repeats": 0,
+  "client_origin_unix_s": 1796233324.4486704
+}

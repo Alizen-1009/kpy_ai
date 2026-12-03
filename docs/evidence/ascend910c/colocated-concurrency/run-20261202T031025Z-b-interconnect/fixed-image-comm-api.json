@@ -1,0 +1,63 @@
+[
+  {
+    "file": "./hccl.h",
+    "sha256": "4bcdbf905fbf330bae14ce0bed9e38bb6d7f4c7b920e7e673124445e52f06046",
+    "selections": [
+      [
+        14,
+        [
+          "#include <hccl/hccl_types.h>",
+          "#include <hccl/hccl_comm.h>"
+        ]
+      ],
+      [
+        15,
+        [
+          "#include <hccl/hccl_comm.h>",
+          "#include <acl/acl.h>"
+        ]
+      ],
+      [
+        16,
+        [
+          "#include <acl/acl.h>",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "file": "./hccl_comm.h",
+    "sha256": "8f6d9baa988a4673266601d83f0a5d112bbed2764ef34ba1efaa67279c099255",
+    "selections": [
+      [
+        175,
+        [
+          "extern HcclResult HcclCommInitAll(uint32_t ndev, int32_t* devices, HcclComm* comms) HCOMM_WEAK_SYMBOL;",
+          ""
+        ]
+      ]
+    ]
+  },
+  {
+    "file": "./hccl_types.h",
+    "sha256": "e7a0f358e258b3dcbbc46303ee0d7bab5a68bc993602feaeded248dea57a3d95",
+    "selections": [
+      [
+        185,
+        [
+          "typedef struct HcclSendRecvItemDef {",
+          "    HcclSendRecvType sendRecvType;",
+          "    void *buf;",
+          "    uint64_t count;",
+          "    HcclDataType dataType;",
+          "    uint32_t remoteRank;",
+          "} HcclSendRecvItem;",
+          "",
+          "typedef enum {",
+          "    HCCL_CMD_INVALID = 0,"
+        ]
+      ]
+    ]
+  }
+]

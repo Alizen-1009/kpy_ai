@@ -1,0 +1,312 @@
+{
+  "mount": [
+    "/dev/mapper/uuid.c1130000-0000-0100-edd9-b01cd12f83ae",
+    "/root/syf/data_yf",
+    "xfs",
+    "3200034b-d91e-41a7-955c-a8382e4dd1b8",
+    "rw,nosuid,nodev,relatime,attr2,inode64,logbufs=8,logbsize=128k,sunit=256,swidth=256,noquota"
+  ],
+  "a": {
+    "Id": "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3",
+    "Name": "/yuhao-colocated-a-20261201",
+    "Image": "sha256:1f2c08195c5b119aa9a107861fa2efa5d2b93b161f1ae91cb5358923a78cbcef",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 253522,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-01T02:15:27.189053488Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "RestartCount": 0,
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/engram_plan_kernel.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_plan_kernel.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/usr/local/Ascend/driver",
+        "Destination": "/usr/local/Ascend/driver",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/engram_jit_kernel.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_jit_kernel.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/rope_dsv4.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ops/rope_dsv4.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/dsa_v1.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/attention/dsa_v1.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/token_dispatcher_moemask.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/token_dispatcher.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/engram_hash.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_hash.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/engram_gate.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_gate.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/scripts/serve_v2.sh",
+        "Destination": "/opt/dsv41/scripts/serve_v2.sh",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-a-20261201/runtime/workspace",
+        "Destination": "/workspace",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/engram_hbm.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_hbm.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/model.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/model.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-a-20261201/runtime/cache",
+        "Destination": "/numba_cache",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+        "Destination": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/ascend_forward_context.py",
+        "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ascend_forward_context.py",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      }
+    ],
+    "labels": {
+      "experiment": "colocated-concurrency",
+      "org.opencontainers.image.version": "22.04",
+      "owner": "yuhao-vllm-repro",
+      "replica": "A",
+      "run_id": "colocated-a-20261201"
+    },
+    "devices": [
+      {
+        "PathOnHost": "/dev/davinci10",
+        "PathInContainer": "/dev/davinci10",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci11",
+        "PathInContainer": "/dev/davinci11",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci12",
+        "PathInContainer": "/dev/davinci12",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci13",
+        "PathInContainer": "/dev/davinci13",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci14",
+        "PathInContainer": "/dev/davinci14",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci15",
+        "PathInContainer": "/dev/davinci15",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci8",
+        "PathInContainer": "/dev/davinci8",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci9",
+        "PathInContainer": "/dev/davinci9",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/davinci_manager",
+        "PathInContainer": "/dev/davinci_manager",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/devmm_svm",
+        "PathInContainer": "/dev/devmm_svm",
+        "CgroupPermissions": "rwm"
+      },
+      {
+        "PathOnHost": "/dev/hisi_hdc",
+        "PathInContainer": "/dev/hisi_hdc",
+        "CgroupPermissions": "rwm"
+      }
+    ],
+    "log_config": {
+      "Type": "json-file",
+      "Config": {
+        "max-file": "3",
+        "max-size": "100m"
+      }
+    }
+  },
+  "a_idle": [
+    {
+      "models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "colocated-a",
+            "object": "model",
+            "created": 1796173344,
+            "owned_by": "vllm",
+            "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+            "parent": null,
+            "max_model_len": 8192,
+            "permission": [
+              {
+                "id": "modelperm-b198def883b3e609",
+                "object": "model_permission",
+                "created": 1796173344,
+                "allow_create_engine": false,
+                "allow_sampling": true,
+                "allow_logprobs": true,
+                "allow_search_indices": false,
+                "allow_view": true,
+                "allow_fine_tuning": false,
+                "organization": "*",
+                "group": null,
+                "is_blocking": false
+              }
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "generation_tokens_total": 1773782.0
+      }
+    },
+    {
+      "models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "colocated-a",
+            "object": "model",
+            "created": 1796173347,
+            "owned_by": "vllm",
+            "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+            "parent": null,
+            "max_model_len": 8192,
+            "permission": [
+              {
+                "id": "modelperm-a6777918c80f1f11",
+                "object": "model_permission",
+                "created": 1796173347,
+                "allow_create_engine": false,
+                "allow_sampling": true,
+                "allow_logprobs": true,
+                "allow_search_indices": false,
+                "allow_view": true,
+                "allow_fine_tuning": false,
+                "organization": "*",
+                "group": null,
+                "is_blocking": false
+              }
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "generation_tokens_total": 1773782.0
+      }
+    }
+  ],
+  "npu": "+------------------------------------------------------------------------------------------------+\n| npu-smi 25.5.1                   Version: 25.5.1                                               |\n+---------------------------+---------------+----------------------------------------------------+\n| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|\n| Chip  Phy-ID              | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |\n+===========================+===============+====================================================+\n| 0     Ascend910           | OK            | 164.0       45                0    / 0             |\n| 0     0                   | 0000:9D:00.0  | 0           0    / 0          3119 / 65536         |\n+------------------------------------------------------------------------------------------------+\n| 0     Ascend910           | OK            | -           45                0    / 0             |\n| 1     1                   | 0000:9F:00.0  | 0           0    / 0          2876 / 65536         |\n+===========================+===============+====================================================+\n| 1     Ascend910           | OK            | 168.3       46                0    / 0             |\n| 0     2                   | 0000:99:00.0  | 0           0    / 0          3118 / 65536         |\n+------------------------------------------------------------------------------------------------+\n| 1     Ascend910           | OK            | -           45                0    / 0             |\n| 1     3                   | 0000:9B:00.0  | 0           0    / 0          2875 / 65536         |\n+===========================+===============+====================================================+\n| 2     Ascend910           | OK            | 165.5       45                0    / 0             |\n| 0     4                   | 0000:95:00.0  | 0           0    / 0          3118 / 65536         |\n+------------------------------------------------------------------------------------------------+\n| 2     Ascend910           | OK            | -           45                0    / 0             |\n| 1     5                   | 0000:97:00.0  | 0           0    / 0          2875 / 65536         |\n+===========================+===============+====================================================+\n| 3     Ascend910           | OK            | 161.8       45                0    / 0             |\n| 0     6                   | 0000:91:00.0  | 0           0    / 0          3120 / 65536         |\n+------------------------------------------------------------------------------------------------+\n| 3     Ascend910           | OK            | -           45                0    / 0             |\n| 1     7                   | 0000:93:00.0  | 0           0    / 0          2876 / 65536         |\n+===========================+===============+====================================================+\n| 4     Ascend910           | OK            | 165.2       44                0    / 0             |\n| 0     8                   | 0000:8D:00.0  | 0           0    / 0          59669/ 65536         |\n+------------------------------------------------------------------------------------------------+\n| 4     Ascend910           | OK            | -           45                0    / 0             |\n| 1     9                   | 0000:8F:00.0  | 0           0    / 0          59414/ 65536         |\n+===========================+===============+====================================================+\n| 5     Ascend910           | OK            | 166.9       46                0    / 0             |\n| 0     10                  | 0000:89:00.0  | 0           0    / 0          59669/ 65536         |\n+------------------------------------------------------------------------------------------------+\n| 5     Ascend910           | OK            | -           45                0    / 0             |\n| 1     11                  | 0000:8B:00.0  | 0           0    / 0          59415/ 65536         |\n+===========================+===============+====================================================+\n| 6     Ascend910           | OK            | 170.9       45                0    / 0             |\n| 0     12                  | 0000:85:00.0  | 0           0    / 0          59658/ 65536         |\n+------------------------------------------------------------------------------------------------+\n| 6     Ascend910           | OK            | -           44                0    / 0             |\n| 1     13                  | 0000:87:00.0  | 0           0    / 0          59424/ 65536         |\n+===========================+===============+====================================================+\n| 7     Ascend910           | OK            | 178.6       44                0    / 0             |\n| 0     14                  | 0000:81:00.0  | 0           0    / 0          59658/ 65536         |\n+------------------------------------------------------------------------------------------------+\n| 7     Ascend910           | OK            | -           44                0    / 0             |\n| 1     15                  | 0000:83:00.0  | 0           0    / 0          59425/ 65536         |\n+===========================+===============+====================================================+\n+---------------------------+---------------+----------------------------------------------------+\n| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |\n+===========================+===============+====================================================+\n| No running processes found in NPU 0                                                            |\n+===========================+===============+====================================================+\n| No running processes found in NPU 1                                                            |\n+===========================+===============+====================================================+\n| No running processes found in NPU 2                                                            |\n+===========================+===============+====================================================+\n| No running processes found in NPU 3                                                            |\n+===========================+===============+====================================================+\n| 4       0                 | 254438        | VLLMWorker_TP            | 56568                   |\n| 4       1                 | 254461        | VLLMWorker_TP            | 56568                   |\n+===========================+===============+====================================================+\n| 5       0                 | 254495        | VLLMWorker_TP            | 56569                   |\n| 5       1                 | 254564        | VLLMWorker_TP            | 56569                   |\n+===========================+===============+====================================================+\n| 6       0                 | 254598        | VLLMWorker_TP            | 56569                   |\n| 6       1                 | 254666        | VLLMWorker_TP            | 56569                   |\n+===========================+===============+====================================================+\n| 7       0                 | 254702        | VLLMWorker_TP            | 56569                   |\n| 7       1                 | 254771        | VLLMWorker_TP            | 56569                   |\n+===========================+===============+====================================================+",
+  "disk": "Filesystem                                             Size  Used Avail Use% Mounted on\n/dev/mapper/uuid.c1130000-0000-0100-edd9-b01cd12f83ae  3.5T  2.6T  996G  73% /root/syf/data_yf\n/dev/mapper/openeuler-root                              69G   60G  5.3G  92% /\n/dev/mapper/openeuler-home                             364G  291G   55G  85% /home",
+  "ram": "total        used        free      shared  buff/cache   available\nMem:           1.0Ti       306Gi       336Gi       352Mi       367Gi       699Gi\nSwap:          4.0Gi        11Mi       4.0Gi",
+  "image": {
+    "id": "sha256:1f2c08195c5b119aa9a107861fa2efa5d2b93b161f1ae91cb5358923a78cbcef",
+    "digests": [
+      "quay.nju.edu.cn/ascend/vllm-ascend@sha256:16a57b897a2f475f85b0e90df1644c9870c2418b368b2adf447c5173eae211c3"
+    ]
+  },
+  "restoration": [
+    "docker",
+    "start",
+    "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3"
+  ],
+  "clock": "2026-12-02T09:02:27+08:00"
+}

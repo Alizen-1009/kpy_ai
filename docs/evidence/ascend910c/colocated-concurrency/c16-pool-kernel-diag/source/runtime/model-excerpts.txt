@@ -1,0 +1,247 @@
+B runtime model.py (overlay SHA256 verified against runtime-map.json)
+   613	class DeepseekV41Attention(DeepseekV4Attention):
+   614	    """V4 projections plus V4.1 source-owned cache and fused DSA execution."""
+   615	
+   616	    swa_cache_cls = AscendDeepseekV41SWACache
+   617	
+   618	    def __init__(
+   619	        self,
+   620	        vllm_config,
+   621	        config,
+   622	        max_position_embeddings=0,
+   623	        cache_config=None,
+   624	        quant_config=None,
+   625	        prefix="",
+   626	        topk_indices_buffer=None,
+   627	    ):
+   628	        config = text_config_of(config)
+   629	        validate_cache_runtime(vllm_config)
+   630	        layer_idx = int(prefix.split(".")[-2])
+   631	        topology = build_layer_plan(config)
+   632	        role = topology.layer(layer_idx)
+   633	        # Reuse V4's quant-aware projections and stable SWA eager backend.  A
+   634	        # zero ratio prevents V4 from creating its incompatible c4/c128 planes.
+   635	        original_ratios = config.compress_ratios
+   636	        config.compress_ratios = tuple(0 for _ in original_ratios)
+   637	        try:
+   638	            super().__init__(
+   639	                vllm_config=vllm_config,
+   640	                config=config,
+   641	                max_position_embeddings=max_position_embeddings,
+   642	                cache_config=cache_config,
+   643	                quant_config=quant_config,
+   644	                prefix=prefix,
+   645	                topk_indices_buffer=topk_indices_buffer,
+   646	            )
+   647	        finally:
+   648	            config.compress_ratios = original_ratios
+   649	        from vllm_ascend.ops.rope_dsv4 import ComplexExpRotaryEmbedding
+   650	
+   651	        # V4.1 applies YaRN only to layers carrying long-context compressed KV.
+   652	        # Pure SWA layers use the unscaled base RoPE even though the allocated
+   653	        # lookup table still spans the configured maximum context length.
+   654	        self.rotary_emb = ComplexExpRotaryEmbedding(
+   655	            vllm_config=vllm_config,
+   656	            layername=f"{prefix}.attn",
+   657	            head_size=self.rope_head_dim,
+   658	            rotary_dim=self.rope_head_dim,
+   659	            max_position_embeddings=max_position_embeddings,
+   660	            is_neox_style=False,
+   661	            scaling_factor=config.rope_parameters["factor"],
+   662	            base=(config.compress_rope_theta if role.has_long_context else config.rope_theta),
+   663	            beta_fast=config.rope_parameters["beta_fast"],
+   664	            beta_slow=config.rope_parameters["beta_slow"],
+   665	            original_seq_len=(max_position_embeddings if role.has_long_context else 0),
+   666	            rope_groups=["default"],
+   667	        )
+   668	        block_size = vllm_config.cache_config.block_size
+   669	        if block_size <= 0 or block_size % 2:
+   670	            raise ValueError("V4.1 logical block_size must be a positive multiple of two")
+   671	        owned = []
+   672	        if role.is_kv_source:
+   673	            owned.extend((f"{prefix}.long_kv_cache", f"{prefix}.indexer.k_cache"))
+   674	            if role.compress_ratio == 2:
+   675	                owned.append(f"{prefix}.compressor.state_cache")
+   676	        duplicates = set(owned) & vllm_config.compilation_config.static_forward_context.keys()
+   677	        if duplicates:
+   678	            raise ValueError(f"Duplicate V4.1 cache prefixes: {sorted(duplicates)}")
+   679	        self.role = role
+   680	        self.topology = topology
+   681	        self.shared_state = None
+   682	        self.prefix = prefix
+   683	        width = _read(config, "head_dim")
+   684	        self.softmax_scale = width**-0.5
+   685	        if role.is_kv_source:
+   686	            self.long_kv_cache = DeepseekV41CacheLayer(
+   687	                vllm_config,
+   688	                f"{prefix}.long_kv_cache",
+   689	                DeepseekV41FullSpec(
+   690	                    block_size=block_size,
+   691	                    num_kv_heads=1,
+   692	                    head_size=width,
+   693	                    dtype=torch.bfloat16,
+   694	                    compress_ratio=role.compress_ratio,
+   695	                ),
+   696	            )
+   697	        self.compressor = (
+   698	            DeepseekV41Compressor(config, role.compress_ratio, vllm_config, f"{prefix}.compressor")
+   699	            if role.is_kv_source
+   700	            else None
+   701	        )
+   702	        self.indexer = (
+   703	            DeepseekV41Indexer(
+   704	                config,
+   705	                role.is_kv_source,
+   706	                vllm_config,
+   707	                f"{prefix}.indexer",
+   708	                role.compress_ratio,
+   709	                quant_config=quant_config,
+   710	            )
+   711	            if role.is_index_source
+   712	            else None
+   713	        )
+   714	        root = prefix.rsplit(".layers.", 1)[0]
+   715	        source = f"{root}.layers.{role.kv_source_layer}.self_attn"
+   716	        self.long_kv_source_prefix = f"{source}.long_kv_cache" if role.has_long_context else None
+   717	        self.index_k_source_prefix = f"{source}.indexer.k_cache" if role.has_long_context else None
+   718	        self.index_source_layer = role.index_source_layer
+   719	        self.v41_impl = DeepseekV41EagerAttentionImpl(
+   720	            prefix=prefix,
+   721	            role=role,
+   722	            topology=topology,
+   723	            long_kv_source_prefix=self.long_kv_source_prefix,
+   724	            index_k_source_prefix=self.index_k_source_prefix,
+   725	        )
+   726	        self.v41_layer_name = f"{prefix}.v41_attn"
+   727	        context = vllm_config.compilation_config.static_forward_context
+   728	        if self.v41_layer_name in context:
+   729	            raise ValueError(f"Duplicate V4.1 attention layer: {self.v41_layer_name}")
+   730	        context[self.v41_layer_name] = self
+   731	
+   732	    def forward(self, positions, hidden_states, llama_4_scaling=None):
+   733	        output = torch.empty_like(hidden_states)
+   734	        torch.ops.vllm.dsa_v41_forward(hidden_states, output, self.v41_layer_name)
+   735	        return output
+   846	            self.hc_attn_fn,
+   847	            self.hc_attn_scale,
+   848	            self.hc_attn_base,
+   849	            pre_mix,
+   850	        )
+   851	        x = self.input_layernorm(x)
+   852	        return self.self_attn.write_global_source_only(x)
+   853	
+   854	    def forward(
+   855	        self,
+   856	        positions,
+   857	        hidden_states,
+   858	        pre_mix,
+   859	        llama_4_scaling=None,
+   860	        input_ids=None,
+   861	    ):
+   862	        if self.layer_idx >= 20 and _CED_PREFILL_ROLE:
+   863	            raise RuntimeError("CED producer executed a decoder layer instead of source-only projection")
+   864	        residual = hidden_states
+   865	        x, attn_post, attn_comb, attn_pre = self.hc_pre(
+   866	            hidden_states,
+   867	            self.hc_attn_fn,
+   868	            self.hc_attn_scale,
+   869	            self.hc_attn_base,
+   870	            pre_mix,
+   871	        )
+   872	        x = self.input_layernorm(x)
+   873	        x = self.self_attn(positions, x, llama_4_scaling)
+   874	        hidden_states = self.hc_post(x, residual, attn_post, attn_comb)
+   875	
+   876	        residual = hidden_states
+   877	        x, ffn_post, ffn_comb, ffn_pre = self.hc_pre(
+   878	            hidden_states,
+   879	            self.hc_ffn_fn,
+   880	            self.hc_ffn_scale,
+   881	            self.hc_ffn_base,
+   882	            attn_pre,
+   883	        )
+   884	        x, x_fp32 = self.rms_norm_cast(x)
+   885	        x = self.mlp(x, input_ids=input_ids, hidden_states_fp32=x_fp32)
+   886	        hidden_states = self.hc_post(x, residual, ffn_post, ffn_comb)
+   887	        return hidden_states, ffn_pre
+   888	
+   889	
+   890	class DeepseekV41Model(DeepseekV4Model):
+   891	    """Single V4.1 backbone entry, matching ``deepseek_v4/model.py``."""
+   892	
+   893	    decoder_layer_cls = DeepseekV41DecoderLayer
+  1380	        _bp.mark_step()
+  1381	        _t0 = _bp_time.perf_counter()
+  1382	        lookups, mask = self.prepare_engram(input_ids, positions)
+  1383	        _t1 = _bp_time.perf_counter()
+  1384	        num_tokens = positions.shape[0]
+  1385	        # The compiled V4.1 backbone uses the scheduler's static token
+  1386	        # capacity for decode graphs (typically max_num_batched_tokens), even
+  1387	        # when the current request has one token.  Keep lookup tensors at that
+  1388	        # capacity so every captured graph sees the same Engram shape.
+  1389	        output_tokens = max(self._engram_max_tokens, padded_tokens or 0)
+  1390	        if output_tokens < num_tokens:
+  1391	            raise ValueError("Engram padded token count is smaller than the input")
+  1421	        if padded_lookups:
+  1422	            _first = next(iter(padded_lookups.values()))
+  1423	            _shape = tuple(_first.shape)
+  1424	        else:
+  1425	            _shape = ()
+  1426	        _bp.tick(
+  1427	            f"n={num_tokens} padded={int(padded_tokens or 0)} max={self._engram_max_tokens} "
+  1428	            f"lookup={_shape} fake={_bp.fake_hits} mirror={_bp.mirror_ok}/{_bp.mirror_bad}"
+  1429	            + (
+  1430	                f" | {self._engram_dev_graph.stats()}"
+  1431	                if getattr(self, "_engram_dev_graph", None) is not None
+  1432	                else ""
+  1433	            )
+  1434	        )
+  1523	                    sampled = torch.cat((slots[:8], slots[-8:]), dim=0).cpu().tolist()
+  1524	                    rows = list(dict.fromkeys(
+  1525	                        (int(block), int(offset))
+  1526	                        for block, offset in sampled
+  1527	                        if block >= 0 and offset >= 0
+  1528	                    ))
+  1529	                    if rows:
+  1530	                        index_k, index_scale = layer.self_attn.indexer.k_cache.kv_cache[0]
+  1531	                        planes = (layer.self_attn.long_kv_cache.kv_cache[0], index_k, index_scale)
+  1532	                        before = tuple(tuple(plane[block, offset].detach().clone() for block, offset in rows) for plane in planes)
+  1533	                        positions = metadata.positions[:written]
+  1534	                        pos_edges = (int(positions[0].item()), int(positions[-1].item()))
+  1535	                        ced_source_snapshot = (rows, planes, before, pos_edges)
+  1536	                        self._ced_source_compare_remaining -= 1
+  1537	                        self._ced_source_compare_count += 1
+  1538	            hidden_states, pre_mix = layer(positions, hidden_states, pre_mix, None, input_ids=moe_input_ids)
+  1539	            _maybe_snapshot_ced_layer(
+  1540	                layer, positions, input_ids, hidden_states, pre_mix, "post"
+  1541	            )
+  1542	            if ced_source_snapshot is not None:
+  1543	                rows, planes, before, pos_edges = ced_source_snapshot
+  1544	                for plane_idx, (plane, saved) in enumerate(zip(planes, before)):
+  1584	            logits[..., marker] = 0.0
+  1585	        return logits
+  1586	
+  1587	    def prepare_engram_inputs(self, input_ids, positions, padded_tokens=None):
+  1588	        return self.model.prepare_engram_inputs(input_ids, positions, padded_tokens)
+  1589	
+  1590	    def forward(
+  1591	        self,
+  1592	        input_ids,
+  1593	        positions,
+  1594	        intermediate_tensors=None,
+  1595	        inputs_embeds=None,
+  1596	        engram_lookups=None,
+  1597	        engram_mask=None,
+  1598	    ):
+  1599	        return self.model(
+  1600	            input_ids,
+  1601	            positions,
+  1602	            intermediate_tensors,
+  1603	            inputs_embeds,
+  1604	            engram_lookups=engram_lookups,
+  1605	            engram_mask=engram_mask,
+  1606	        )
+  1607	
+  1608	    @classmethod
+  1609	    def _is_milestone_weight(cls, name):
+  1610	        return not name.startswith(cls._DEFERRED_WEIGHT_PREFIXES) and not any(

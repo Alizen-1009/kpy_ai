@@ -1,0 +1,12 @@
+--- scheduler.py
++++ scheduler_control.py
+@@ -877,6 +877,9 @@
+                     # `request.num_prompt_tokens` to consider the resumed
+                     # requests, which have output tokens.
+                     num_new_tokens = request.num_tokens - num_computed_tokens
++                    if ('local-split-control-' in request.request_id and num_computed_tokens==0
++                            and not request.kv_transfer_params and request.num_prompt_tokens>1):
++                        num_new_tokens=min(num_new_tokens,request.num_prompt_tokens-1)
+ 
+                     # Pad new decode requests to uniform spec decoding size to
+                     # preserve full cudagraph for this step.

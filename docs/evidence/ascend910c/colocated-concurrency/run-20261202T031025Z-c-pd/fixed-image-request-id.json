@@ -1,0 +1,66 @@
+[
+  {
+    "file": "./chat_completion/protocol.py",
+    "sha256": "69ca76724ccb4a2e990814767c344226d47ead7d608213a4939584cd048637dd",
+    "selections": [
+      {
+        "lineno": 389,
+        "lines": [
+          "    )",
+          "    request_id: str = Field(",
+          "        default_factory=random_uuid,",
+          "        description=(",
+          "            \"The request_id related to this request. If the caller does \""
+        ]
+      }
+    ]
+  },
+  {
+    "file": "./chat_completion/serving.py",
+    "sha256": "f3fb82d6eeb956e0e5e9b8e17e135769b3378421ad0fb7958daaf774adc57079",
+    "selections": [
+      {
+        "lineno": 259,
+        "lines": [
+          "        request_id = (",
+          "            f\"chatcmpl-{self._base_request_id(raw_request, request.request_id)}\"",
+          "        )",
+          "",
+          "        request_metadata = RequestResponseMetadata(request_id=request_id)"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "./completion/protocol.py",
+    "sha256": "b9d3defe3d4193b1d252d3a9532718865ef277cb46a14281aba553f7929e50a3",
+    "selections": [
+      {
+        "lineno": 142,
+        "lines": [
+          "    )",
+          "    request_id: str = Field(",
+          "        default_factory=random_uuid,",
+          "        description=(",
+          "            \"The request_id related to this request. If the caller does \""
+        ]
+      }
+    ]
+  },
+  {
+    "file": "./completion/serving.py",
+    "sha256": "2590281b465d8a9e31252bd92407661f3af9adeddf7bd52c80395cc9fbb9e19c",
+    "selections": [
+      {
+        "lineno": 147,
+        "lines": [
+          "",
+          "        request_id = f\"cmpl-{self._base_request_id(raw_request, request.request_id)}\"",
+          "        created_time = int(time.time())",
+          "",
+          "        request_metadata = RequestResponseMetadata(request_id=request_id)"
+        ]
+      }
+    ]
+  }
+]

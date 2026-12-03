@@ -1,0 +1,86 @@
+{
+  "utc": "2026-12-02T11:09:53.036180+00:00",
+  "user_prompt_tokens": 1024,
+  "user_target_tokens": 256,
+  "p_model_prompt": 1024,
+  "p_emitted": 671,
+  "oracle_first": 671,
+  "d_input_position": 1024,
+  "d_target_tokens": 255,
+  "model_work": {
+    "p": {
+      "tokens": 1024,
+      "model_batches": 1
+    },
+    "d": {
+      "tokens": 1,
+      "model_batches": 1
+    }
+  },
+  "producer_boundary": {
+    "rid": "cmpl-pb-b0df1cbae5234d1881874c3f9f1499f0-0-9ee175e7",
+    "prompt": 1024,
+    "computed": 1024,
+    "in_flight": 0,
+    "processed": 1024
+  },
+  "stats": {
+    "p": {
+      "prefill": [
+        {
+          "rid": "cmpl-pb-b0df1cbae5234d1881874c3f9f1499f0-0-9ee175e7",
+          "prompt": 1024,
+          "local_compute": 1024,
+          "external": 0,
+          "local_cache": 0
+        }
+      ],
+      "finished": [
+        {
+          "rid": "cmpl-pb-b0df1cbae5234d1881874c3f9f1499f0-0",
+          "arrival_wall_s": 1796209784.0714357,
+          "queued_s": 269942.162030814,
+          "scheduled_s": 269942.162052075,
+          "first_token_s": 269942.574908883,
+          "last_token_s": 269942.574908883,
+          "queue_s": 2.126098843291402e-05,
+          "prefill_s": 0.412856808048673,
+          "decode_s": 0.0,
+          "n_prompt": 1025,
+          "n_output": 1,
+          "cached": 0,
+          "tpot_s": 0
+        }
+      ]
+    },
+    "d": {
+      "prefill": [
+        {
+          "rid": "cmpl-pb-b0df1cbae5234d1881874c3f9f1499f0-0-81a41835",
+          "prompt": 1025,
+          "local_compute": 1,
+          "external": 1024,
+          "local_cache": 0
+        }
+      ],
+      "finished": [
+        {
+          "rid": "cmpl-pb-b0df1cbae5234d1881874c3f9f1499f0-0",
+          "arrival_wall_s": 1796209784.710167,
+          "queued_s": 269942.800717459,
+          "scheduled_s": 269942.846327385,
+          "first_token_s": 269943.044782447,
+          "last_token_s": 269951.08228331,
+          "queue_s": 0.04560992598999292,
+          "prefill_s": 0.19845506199635565,
+          "decode_s": 8.037500863021705,
+          "n_prompt": 1025,
+          "n_output": 255,
+          "cached": 1024,
+          "tpot_s": 0.03164370418512483
+        }
+      ]
+    }
+  },
+  "merged_output_matches": false
+}

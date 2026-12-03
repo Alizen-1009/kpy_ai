@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/matrix_independent.py", line 21, in matrix
+    run(C,'run_pd.py',[layout,str(budget),mode,tag,strategy],log)
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/drive_after_a.py", line 18, in run
+    subprocess.run([sys.executable,'-Bu',str(folder/file),*args],cwd=folder,
+  File "/usr/lib64/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-Bu', '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py', 'interleave', '8192', 'spec0', 'ly6b8192', 'layerwise']' returned non-zero exit status 1.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/continue_after_cache.py", line 73, in main
+    rejected=matrix(generation)
+             ^^^^^^^^^^^^^^^^^^
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/matrix_independent.py", line 23, in matrix
+    run(C,'inspect_owned_failure.py',[case,plabel,log],f'{case}-after-error.log')
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/drive_after_a.py", line 18, in run
+    subprocess.run([sys.executable,'-Bu',str(folder/file),*args],cwd=folder,
+  File "/usr/lib64/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-Bu', '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/inspect_owned_failure.py', 'ly6b8192-interleave-p8192-dspec0', 'ly6b8192-interleave-p8192', 'ly6b8192-interleave-spec0.log']' returned non-zero exit status 1.
+

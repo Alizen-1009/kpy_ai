@@ -1,0 +1,42 @@
+--- pd_audit.py
++++ pd_seed_audit.py
+@@ -11,6 +11,7 @@
+ BASE.mkdir(exist_ok=True)
+ MARK=BASE/'verify-on'
+ _prompt_submissions={}
++_seed_submissions={}
+ 
+ def record(name,value):
+     row=(json.dumps(value,default=str,separators=(',',':'))+'\n').encode()
+@@ -21,6 +22,11 @@
+ def submitted_prompt(batch,request,count):
+     start=request.num_computed_tokens
+     end=min(start+count,request.num_prompt_tokens)
++    conf=request.kv_transfer_params or {}
++    if 'bench_seed_output' in conf and count>0 and start==request.num_prompt_tokens:
++        _seed_submissions.setdefault(id(batch),[]).append(dict(rid=request.request_id,position=start,scheduled=count,
++                prompt_tokens=request.num_prompt_tokens,seed=conf['bench_seed_output'],submitted_ns=time.monotonic_ns(),
++                output_tokens_at_submit=request.num_output_tokens,preemptions=request.num_preemptions))
+     if count>0 and start<end:
+         _prompt_submissions.setdefault(id(batch),[]).append(
+             dict(rid=request.request_id,start=start,end=end,prompt_tokens=request.num_prompt_tokens,
+@@ -33,6 +39,10 @@
+                            'blocks':list(connector.invalid_block_ids),'rids':list(batch.num_scheduled_tokens)})
+         raise RuntimeError('received invalid external KV blocks')
+     finished=time.monotonic_ns()
++    for row in _seed_submissions.pop(id(batch),()):
++        rid=row['rid']
++        if rid not in runner.req_id_to_index or batch.num_scheduled_tokens.get(rid)!=row['scheduled']:raise RuntimeError('seeded decode absent from runner result')
++        record('forwarded-work',dict(row,confirmed_ns=finished,runner_row=runner.req_id_to_index[rid]))
+     for row in _prompt_submissions.pop(id(batch),()):
+         rid=row['rid']
+         if rid not in runner.req_id_to_index or batch.num_scheduled_tokens.get(rid)!=row['scheduled_tokens']:
+@@ -212,7 +222,7 @@
+     torch.npu.synchronize()
+ 
+ def destination_tables(scheduler,request,blocks,num_external):
+-    length=request.num_prompt_tokens-1
++    length=request.num_prompt_tokens-(0 if "bench_seed_output" in (request.kv_transfer_params or {}) else 1)
+     if num_external!=length or length<=0:
+         raise ValueError(('unexpected external prefix coverage',num_external,length))
+     allocated=blocks.get_block_ids()

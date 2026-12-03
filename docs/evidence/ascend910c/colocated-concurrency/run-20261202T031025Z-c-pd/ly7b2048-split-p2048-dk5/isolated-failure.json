@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-02T16:01:09.960115+00:00",
+  "cause": "monolithic-output-divergence",
+  "producer_healthy": true,
+  "raw_log": "ly7b2048-split-k5.log",
+  "last_error": "Traceback (most recent call last):\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py\", line 388, in <module>\n    run(layout,int(budget),mode,[(1024,levels),(4096,levels)],tag,*extra)\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py\", line 328, in run\n    accepted(folder/'accept',p,d,oracle,['short','1024-0','1024-1'])\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/layer_accept.py\", line 120, in accepted\n    raise MonolithicMismatch(str(mismatches))\npd_requests.MonolithicMismatch: ['/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/ly7b2048-split-p2048-dk5/accept/short/output-comparison.json', '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/ly7b2048-split-p2048-dk5/accept/1024-0/output-comparison.json', '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/ly7b2048-split-p2048-dk5/accept/1024-1/output-comparison.json']\n",
+  "numerical_gate": "gate-rejected.json"
+}

@@ -1,0 +1,160 @@
+2026-12-02T14:58:26.950601907Z (APIServer pid=1) INFO:     127.0.0.1:34538 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T14:58:26.990774022Z (APIServer pid=1) INFO:     127.0.0.1:34550 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T14:58:27.373716436Z (APIServer pid=1) INFO 12-02 14:58:27 [loggers.py:310] Engine 000: Avg prompt throughput: 209.4 tokens/s, Avg generation throughput: 53.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 74.4%
+2026-12-02T14:58:27.374129822Z (APIServer pid=1) INFO 12-02 14:58:27 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.62, Accepted throughput: 38.80 tokens/s, Drafted throughput: 73.99 tokens/s, Accepted: 388 tokens, Drafted: 740 tokens, Per-position acceptance rate: 0.858, 0.622, 0.527, 0.358, 0.257, Avg Draft acceptance rate: 52.4%
+2026-12-02T14:58:27.374636031Z (APIServer pid=1) INFO 12-02 14:58:27 [cuda_graph.py:123] **CUDAGraph Config Settings:**
+2026-12-02T14:58:27.374642732Z (APIServer pid=1) INFO 12-02 14:58:27 [cuda_graph.py:123] 
+2026-12-02T14:58:27.374644842Z (APIServer pid=1) INFO 12-02 14:58:27 [cuda_graph.py:123] - Mode: FULL_DECODE_ONLY
+2026-12-02T14:58:27.374687883Z (APIServer pid=1) INFO 12-02 14:58:27 [cuda_graph.py:123] - Capture sizes: [6]
+2026-12-02T14:58:27.374690323Z (APIServer pid=1) INFO 12-02 14:58:27 [cuda_graph.py:123] 
+2026-12-02T14:58:27.374691953Z (APIServer pid=1) INFO 12-02 14:58:27 [cuda_graph.py:123] **CUDAGraph Stats:**
+2026-12-02T14:58:27.374693444Z (APIServer pid=1) INFO 12-02 14:58:27 [cuda_graph.py:123] 
+2026-12-02T14:58:27.374695034Z (APIServer pid=1) INFO 12-02 14:58:27 [cuda_graph.py:123] | Unpadded Tokens | Padded Tokens | Num Paddings | Runtime Mode | Count |
+2026-12-02T14:58:27.374696754Z (APIServer pid=1) INFO 12-02 14:58:27 [cuda_graph.py:123] |-----------------|---------------|--------------|--------------|-------|
+2026-12-02T14:58:27.374698314Z (APIServer pid=1) INFO 12-02 14:58:27 [cuda_graph.py:123] | 6               | 6             | 0            | FULL         | 151   |
+2026-12-02T14:58:27.374699944Z (APIServer pid=1) INFO 12-02 14:58:27 [cuda_graph.py:123] | 1024            | 1024          | 0            | NONE         | 2     |
+2026-12-02T14:58:27.374701504Z (APIServer pid=1) INFO 12-02 14:58:27 [cuda_graph.py:123] | 23              | 23            | 0            | NONE         | 2     |
+2026-12-02T14:58:27.374703064Z (APIServer pid=1) INFO 12-02 14:58:27 [cuda_graph.py:123] 
+2026-12-02T14:58:27.506963033Z (APIServer pid=1) INFO:     127.0.0.1:34558 - "POST /v1/completions HTTP/1.1" 200 OK
+2026-12-02T14:58:27.509114535Z (Worker_TP4_EP4 pid=290) [bneck] mode=stock steps=420 dec=20 d2h=6.253 hash=0.438 hp=50.049 meta=0.002 pad=0.122 route=1.908 total=9.185 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:27.509146157Z (Worker_TP1_EP1 pid=184) [bneck] mode=stock steps=420 dec=20 d2h=6.271 hash=0.441 hp=50.049 meta=0.002 pad=0.123 route=1.901 total=9.201 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:27.509149517Z (Worker_TP2_EP2 pid=218) [bneck] mode=stock steps=420 dec=20 d2h=7.062 hash=0.426 hp=50.045 meta=0.002 pad=0.119 route=1.935 total=9.999 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:27.509152807Z (Worker_TP5_EP5 pid=326) [bneck] mode=stock steps=420 dec=20 d2h=6.075 hash=0.448 hp=50.067 meta=0.002 pad=0.123 route=1.916 total=9.019 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:27.509155537Z (Worker_TP3_EP3 pid=254) [bneck] mode=stock steps=420 dec=20 d2h=6.979 hash=0.437 hp=50.057 meta=0.002 pad=0.120 route=1.986 total=9.915 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:27.509157637Z (Worker_TP7_EP7 pid=398) [bneck] mode=stock steps=420 dec=20 d2h=6.683 hash=0.445 hp=50.076 meta=0.002 pad=0.119 route=1.899 total=9.624 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:27.509159757Z (Worker_TP0_EP0 pid=175) [bneck] mode=stock steps=420 dec=20 d2h=6.436 hash=0.443 hp=49.905 meta=0.002 pad=0.118 route=2.155 total=9.393 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:27.509161757Z (Worker_TP6_EP6 pid=362) [bneck] mode=stock steps=420 dec=20 d2h=2.976 hash=0.442 hp=50.065 meta=0.002 pad=0.154 route=1.920 total=5.905 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:27.513932851Z (APIServer pid=1) INFO:     127.0.0.1:34568 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T14:58:27.553398379Z (APIServer pid=1) INFO:     127.0.0.1:34572 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T14:58:28.654464032Z (Worker_TP7_EP7 pid=398) [bneck] mode=stock steps=440 dec=19 d2h=7.720 hash=0.406 hp=41.246 meta=0.002 pad=0.120 route=1.912 total=10.560 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:28.654503404Z (Worker_TP5_EP5 pid=326) [bneck] mode=stock steps=440 dec=19 d2h=7.041 hash=0.411 hp=41.199 meta=0.002 pad=0.125 route=1.918 total=9.899 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:28.654506344Z (Worker_TP1_EP1 pid=184) [bneck] mode=stock steps=440 dec=19 d2h=7.094 hash=0.401 hp=41.215 meta=0.002 pad=0.121 route=1.914 total=9.947 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:28.654508604Z (Worker_TP4_EP4 pid=290) [bneck] mode=stock steps=440 dec=19 d2h=7.146 hash=0.403 hp=41.239 meta=0.002 pad=0.122 route=1.918 total=10.003 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:28.654511014Z (Worker_TP3_EP3 pid=254) [bneck] mode=stock steps=440 dec=19 d2h=6.223 hash=0.413 hp=41.219 meta=0.002 pad=0.126 route=1.927 total=9.078 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:28.654513084Z (Worker_TP2_EP2 pid=218) [bneck] mode=stock steps=440 dec=19 d2h=7.829 hash=0.393 hp=41.243 meta=0.002 pad=0.119 route=1.911 total=10.669 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:28.654515074Z (Worker_TP0_EP0 pid=175) [bneck] mode=stock steps=440 dec=19 d2h=8.349 hash=0.400 hp=41.275 meta=0.002 pad=0.116 route=2.121 total=11.298 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:28.654517264Z (Worker_TP6_EP6 pid=362) [bneck] mode=stock steps=440 dec=19 d2h=3.695 hash=0.403 hp=41.088 meta=0.002 pad=0.155 route=1.940 total=6.634 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:29.447018876Z (Worker_TP2_EP2 pid=218) [bneck] mode=stock steps=460 dec=20 d2h=8.277 hash=0.387 hp=39.627 meta=0.002 pad=0.116 route=1.835 total=10.998 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:29.447046037Z (Worker_TP7_EP7 pid=398) [bneck] mode=stock steps=460 dec=20 d2h=7.616 hash=0.404 hp=39.652 meta=0.002 pad=0.120 route=1.811 total=10.346 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:29.447049127Z (Worker_TP4_EP4 pid=290) [bneck] mode=stock steps=460 dec=20 d2h=6.961 hash=0.403 hp=39.741 meta=0.002 pad=0.121 route=1.826 total=9.688 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:29.447051267Z (Worker_TP5_EP5 pid=326) [bneck] mode=stock steps=460 dec=20 d2h=6.998 hash=0.407 hp=39.654 meta=0.002 pad=0.124 route=1.829 total=9.728 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:29.447053517Z (Worker_TP1_EP1 pid=184) [bneck] mode=stock steps=460 dec=20 d2h=6.940 hash=0.402 hp=39.646 meta=0.002 pad=0.122 route=1.823 total=9.664 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:29.447055277Z (Worker_TP0_EP0 pid=175) [bneck] mode=stock steps=460 dec=20 d2h=8.492 hash=0.397 hp=39.642 meta=0.002 pad=0.114 route=1.997 total=11.230 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:29.447058067Z (Worker_TP3_EP3 pid=254) [bneck] mode=stock steps=460 dec=20 d2h=6.270 hash=0.413 hp=39.648 meta=0.002 pad=0.124 route=1.844 total=9.011 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:29.447087908Z (Worker_TP6_EP6 pid=362) [bneck] mode=stock steps=460 dec=20 d2h=4.140 hash=0.392 hp=39.622 meta=0.002 pad=0.152 route=1.889 total=6.909 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:30.240087219Z (Worker_TP4_EP4 pid=290) [bneck] mode=stock steps=480 dec=20 d2h=7.078 hash=0.406 hp=39.507 meta=0.002 pad=0.121 route=1.877 total=9.866 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:30.240139881Z (Worker_TP1_EP1 pid=184) [bneck] mode=stock steps=480 dec=20 d2h=7.085 hash=0.401 hp=39.605 meta=0.002 pad=0.122 route=1.879 total=9.875 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:30.240143871Z (Worker_TP2_EP2 pid=218) [bneck] mode=stock steps=480 dec=20 d2h=8.059 hash=0.390 hp=39.628 meta=0.002 pad=0.119 route=1.883 total=10.835 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:30.240146301Z (Worker_TP7_EP7 pid=398) [bneck] mode=stock steps=480 dec=20 d2h=7.796 hash=0.417 hp=39.586 meta=0.002 pad=0.116 route=1.826 total=10.553 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:30.240148721Z (Worker_TP3_EP3 pid=254) [bneck] mode=stock steps=480 dec=20 d2h=6.405 hash=0.412 hp=39.609 meta=0.002 pad=0.125 route=1.876 total=9.184 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:30.240152041Z (Worker_TP0_EP0 pid=175) [bneck] mode=stock steps=480 dec=20 d2h=8.391 hash=0.398 hp=39.603 meta=0.002 pad=0.114 route=2.046 total=11.180 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:30.240154151Z (Worker_TP5_EP5 pid=326) [bneck] mode=stock steps=480 dec=20 d2h=7.003 hash=0.411 hp=39.599 meta=0.002 pad=0.124 route=1.879 total=9.793 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:30.240156172Z (Worker_TP6_EP6 pid=362) [bneck] mode=stock steps=480 dec=20 d2h=4.384 hash=0.392 hp=39.597 meta=0.002 pad=0.152 route=1.932 total=7.204 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:30.398824956Z (Worker_TP0_EP0 pid=175) INFO 12-02 14:58:30 [acl_graph.py:134] RUN_GRAPH_COUNTS role=target {('direct', 'NONE', None): 13, ('replay', 'FULL', 6): 470}
+2026-12-02T14:58:30.635945649Z (APIServer pid=1) INFO:     127.0.0.1:34586 - "POST /v1/completions HTTP/1.1" 200 OK
+2026-12-02T14:58:30.643250750Z (APIServer pid=1) INFO:     127.0.0.1:34588 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T14:58:30.684732636Z (APIServer pid=1) INFO:     127.0.0.1:34594 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T14:58:30.919573882Z (Worker_TP0_EP0 pid=175) INFO 12-02 14:58:30 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T14:58:30.919883324Z (Worker_TP7_EP7 pid=398) INFO 12-02 14:58:30 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T14:58:30.920062361Z (Worker_TP2_EP2 pid=218) INFO 12-02 14:58:30 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T14:58:30.920585171Z (Worker_TP5_EP5 pid=326) INFO 12-02 14:58:30 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T14:58:30.920864882Z (Worker_TP4_EP4 pid=290) INFO 12-02 14:58:30 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T14:58:30.921928763Z (Worker_TP3_EP3 pid=254) INFO 12-02 14:58:30 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T14:58:30.923243583Z (Worker_TP1_EP1 pid=184) INFO 12-02 14:58:30 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T14:58:30.923569146Z (Worker_TP6_EP6 pid=362) INFO 12-02 14:58:30 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T14:58:31.366249408Z (APIServer pid=1) INFO:     127.0.0.1:34606 - "POST /v1/completions HTTP/1.1" 200 OK
+2026-12-02T14:58:31.373260707Z (APIServer pid=1) INFO:     127.0.0.1:34610 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T14:58:31.415330956Z (APIServer pid=1) INFO:     127.0.0.1:34616 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T14:58:32.005727101Z (Worker_TP0_EP0 pid=175) INFO 12-02 14:58:32 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T14:58:32.006554763Z (Worker_TP4_EP4 pid=290) INFO 12-02 14:58:32 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T14:58:32.006636396Z (Worker_TP7_EP7 pid=398) INFO 12-02 14:58:32 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T14:58:32.006756601Z (Worker_TP3_EP3 pid=254) INFO 12-02 14:58:32 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T14:58:32.006797413Z (Worker_TP2_EP2 pid=218) INFO 12-02 14:58:32 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T14:58:32.008685785Z (Worker_TP5_EP5 pid=326) INFO 12-02 14:58:32 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T14:58:32.009796458Z (Worker_TP6_EP6 pid=362) INFO 12-02 14:58:32 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T14:58:32.009813759Z (Worker_TP1_EP1 pid=184) INFO 12-02 14:58:32 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T14:58:32.022349041Z (Worker_TP4_EP4 pid=290) [bneck] mode=stock steps=500 dec=19 d2h=6.615 hash=0.445 hp=63.333 meta=0.002 pad=0.123 route=2.026 total=9.595 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:32.022368742Z (Worker_TP2_EP2 pid=218) [bneck] mode=stock steps=500 dec=19 d2h=7.709 hash=0.431 hp=63.356 meta=0.002 pad=0.119 route=2.036 total=10.687 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:32.022371642Z (Worker_TP3_EP3 pid=254) [bneck] mode=stock steps=500 dec=19 d2h=5.383 hash=0.449 hp=63.302 meta=0.002 pad=0.125 route=2.048 total=8.372 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:32.022374282Z (Worker_TP7_EP7 pid=398) [bneck] mode=stock steps=500 dec=19 d2h=7.718 hash=0.448 hp=63.354 meta=0.002 pad=0.118 route=2.001 total=10.688 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:32.022376402Z (Worker_TP6_EP6 pid=362) [bneck] mode=stock steps=500 dec=19 d2h=2.818 hash=0.433 hp=63.271 meta=0.002 pad=0.152 route=2.010 total=5.762 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:32.022378662Z (Worker_TP0_EP0 pid=175) [bneck] mode=stock steps=500 dec=19 d2h=8.272 hash=0.503 hp=63.391 meta=0.002 pad=0.116 route=2.121 total=11.255 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:32.022401143Z (Worker_TP5_EP5 pid=326) [bneck] mode=stock steps=500 dec=19 d2h=6.386 hash=0.458 hp=63.322 meta=0.002 pad=0.123 route=2.019 total=9.372 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:32.022403723Z (Worker_TP1_EP1 pid=184) [bneck] mode=stock steps=500 dec=19 d2h=3.664 hash=0.456 hp=63.399 meta=0.002 pad=0.140 route=2.001 total=6.629 n=1 padded=1 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:32.997372605Z (Worker_TP2_EP2 pid=218) [bneck] mode=stock steps=520 dec=20 d2h=8.784 hash=0.401 hp=48.591 meta=0.002 pad=0.121 route=2.019 total=11.753 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:32.997414686Z (Worker_TP7_EP7 pid=398) [bneck] mode=stock steps=520 dec=20 d2h=8.656 hash=0.414 hp=48.636 meta=0.002 pad=0.121 route=1.974 total=11.611 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:32.997418206Z (Worker_TP6_EP6 pid=362) [bneck] mode=stock steps=520 dec=20 d2h=5.027 hash=0.409 hp=48.395 meta=0.002 pad=0.144 route=2.006 total=7.989 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:32.997420537Z (Worker_TP4_EP4 pid=290) [bneck] mode=stock steps=520 dec=20 d2h=7.772 hash=0.410 hp=48.655 meta=0.002 pad=0.125 route=2.001 total=10.738 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:32.997422627Z (Worker_TP5_EP5 pid=326) [bneck] mode=stock steps=520 dec=20 d2h=6.689 hash=0.463 hp=48.475 meta=0.002 pad=0.123 route=1.945 total=9.657 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:32.997424947Z (Worker_TP3_EP3 pid=254) [bneck] mode=stock steps=520 dec=20 d2h=8.214 hash=0.438 hp=48.610 meta=0.002 pad=0.124 route=1.981 total=11.175 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:32.997427517Z (Worker_TP0_EP0 pid=175) [bneck] mode=stock steps=520 dec=20 d2h=9.530 hash=0.413 hp=48.639 meta=0.002 pad=0.117 route=2.199 total=12.513 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:32.997429677Z (Worker_TP1_EP1 pid=184) [bneck] mode=stock steps=520 dec=20 d2h=3.538 hash=0.413 hp=48.518 meta=0.002 pad=0.141 route=1.950 total=6.427 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:33.797066583Z (Worker_TP2_EP2 pid=218) [bneck] mode=stock steps=540 dec=20 d2h=7.908 hash=0.393 hp=39.995 meta=0.002 pad=0.117 route=1.966 total=10.774 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:33.797074663Z (Worker_TP6_EP6 pid=362) [bneck] mode=stock steps=540 dec=20 d2h=7.322 hash=0.412 hp=40.013 meta=0.002 pad=0.122 route=1.947 total=10.180 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:33.797077503Z (Worker_TP5_EP5 pid=326) [bneck] mode=stock steps=540 dec=20 d2h=7.705 hash=0.407 hp=40.011 meta=0.002 pad=0.119 route=1.935 total=10.565 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:33.797079543Z (Worker_TP4_EP4 pid=290) [bneck] mode=stock steps=540 dec=20 d2h=6.724 hash=0.405 hp=40.008 meta=0.002 pad=0.123 route=1.953 total=9.595 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:33.797081583Z (Worker_TP3_EP3 pid=254) [bneck] mode=stock steps=540 dec=20 d2h=7.629 hash=0.401 hp=40.004 meta=0.002 pad=0.120 route=1.974 total=10.498 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:33.797097284Z (Worker_TP0_EP0 pid=175) [bneck] mode=stock steps=540 dec=20 d2h=7.787 hash=0.405 hp=40.011 meta=0.002 pad=0.115 route=2.123 total=10.669 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:33.797157116Z (Worker_TP7_EP7 pid=398) [bneck] mode=stock steps=540 dec=20 d2h=5.032 hash=0.422 hp=40.194 meta=0.002 pad=0.135 route=1.928 total=7.898 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:33.797183047Z (Worker_TP1_EP1 pid=184) [bneck] mode=stock steps=540 dec=20 d2h=4.838 hash=0.413 hp=39.996 meta=0.002 pad=0.139 route=1.957 total=7.713 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:34.592913173Z (Worker_TP0_EP0 pid=175) [bneck] mode=stock steps=560 dec=20 d2h=7.806 hash=0.399 hp=39.785 meta=0.002 pad=0.116 route=2.053 total=10.627 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:34.592955944Z (Worker_TP2_EP2 pid=218) [bneck] mode=stock steps=560 dec=20 d2h=7.900 hash=0.390 hp=39.788 meta=0.002 pad=0.118 route=1.886 total=10.684 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:34.592959405Z (Worker_TP6_EP6 pid=362) [bneck] mode=stock steps=560 dec=20 d2h=7.352 hash=0.406 hp=39.785 meta=0.002 pad=0.122 route=1.899 total=10.150 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:34.592962425Z (Worker_TP5_EP5 pid=326) [bneck] mode=stock steps=560 dec=20 d2h=7.741 hash=0.405 hp=39.783 meta=0.002 pad=0.120 route=1.876 total=10.536 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:34.592964905Z (Worker_TP4_EP4 pid=290) [bneck] mode=stock steps=560 dec=20 d2h=6.857 hash=0.400 hp=39.771 meta=0.002 pad=0.124 route=1.881 total=9.653 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:34.592966825Z (Worker_TP1_EP1 pid=184) [bneck] mode=stock steps=560 dec=20 d2h=4.846 hash=0.396 hp=39.782 meta=0.002 pad=0.141 route=1.963 total=7.707 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:34.592968775Z (Worker_TP3_EP3 pid=254) [bneck] mode=stock steps=560 dec=20 d2h=7.467 hash=0.405 hp=39.779 meta=0.002 pad=0.122 route=1.888 total=10.268 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:34.592971905Z (Worker_TP7_EP7 pid=398) [bneck] mode=stock steps=560 dec=20 d2h=3.594 hash=0.405 hp=39.772 meta=0.002 pad=0.153 route=1.902 total=6.402 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T14:58:35.268361520Z (APIServer pid=1) INFO:     127.0.0.1:34622 - "POST /v1/completions HTTP/1.1" 200 OK
+2026-12-02T14:58:35.276231913Z (APIServer pid=1) INFO:     127.0.0.1:39048 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T14:58:37.375693069Z (APIServer pid=1) INFO 12-02 14:58:37 [loggers.py:310] Engine 000: Avg prompt throughput: 207.1 tokens/s, Avg generation throughput: 53.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 59.5%
+2026-12-02T14:58:37.376113906Z (APIServer pid=1) INFO 12-02 14:58:37 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.50, Accepted throughput: 38.49 tokens/s, Drafted throughput: 76.99 tokens/s, Accepted: 385 tokens, Drafted: 770 tokens, Per-position acceptance rate: 0.851, 0.636, 0.461, 0.325, 0.227, Avg Draft acceptance rate: 50.0%
+2026-12-02T14:58:37.376619865Z (APIServer pid=1) INFO 12-02 14:58:37 [cuda_graph.py:123] **CUDAGraph Config Settings:**
+2026-12-02T14:58:37.376639216Z (APIServer pid=1) INFO 12-02 14:58:37 [cuda_graph.py:123] 
+2026-12-02T14:58:37.376641416Z (APIServer pid=1) INFO 12-02 14:58:37 [cuda_graph.py:123] - Mode: FULL_DECODE_ONLY
+2026-12-02T14:58:37.376643166Z (APIServer pid=1) INFO 12-02 14:58:37 [cuda_graph.py:123] - Capture sizes: [6]
+2026-12-02T14:58:37.376645086Z (APIServer pid=1) INFO 12-02 14:58:37 [cuda_graph.py:123] 
+2026-12-02T14:58:37.376646576Z (APIServer pid=1) INFO 12-02 14:58:37 [cuda_graph.py:123] **CUDAGraph Stats:**
+2026-12-02T14:58:37.376648086Z (APIServer pid=1) INFO 12-02 14:58:37 [cuda_graph.py:123] 
+2026-12-02T14:58:37.376649576Z (APIServer pid=1) INFO 12-02 14:58:37 [cuda_graph.py:123] | Unpadded Tokens | Padded Tokens | Num Paddings | Runtime Mode | Count |
+2026-12-02T14:58:37.376651446Z (APIServer pid=1) INFO 12-02 14:58:37 [cuda_graph.py:123] |-----------------|---------------|--------------|--------------|-------|
+2026-12-02T14:58:37.376652936Z (APIServer pid=1) INFO 12-02 14:58:37 [cuda_graph.py:123] | 6               | 6             | 0            | FULL         | 157   |
+2026-12-02T14:58:37.376654526Z (APIServer pid=1) INFO 12-02 14:58:37 [cuda_graph.py:123] | 1               | 1             | 0            | NONE         | 2     |
+2026-12-02T14:58:37.376656087Z (APIServer pid=1) INFO 12-02 14:58:37 [cuda_graph.py:123] | 1024            | 1024          | 0            | NONE         | 1     |
+2026-12-02T14:58:37.376657957Z (APIServer pid=1) INFO 12-02 14:58:37 [cuda_graph.py:123] | 22              | 22            | 0            | NONE         | 1     |
+2026-12-02T14:58:37.376659557Z (APIServer pid=1) INFO 12-02 14:58:37 [cuda_graph.py:123] | 1023            | 1023          | 0            | NONE         | 1     |
+2026-12-02T14:58:37.376661137Z (APIServer pid=1) INFO 12-02 14:58:37 [cuda_graph.py:123] 
+2026-12-02T14:58:44.584306789Z (APIServer pid=1) INFO 12-02 14:58:44 [launcher.py:112] [shutdown] API server: shutdown triggered
+2026-12-02T14:58:44.584436314Z (APIServer pid=1) INFO 12-02 14:58:44 [launcher.py:128] [shutdown] API server: stopping engine client mode=abort timeout=0s
+2026-12-02T14:58:44.585893830Z (APIServer pid=1) INFO 12-02 14:58:44 [core_client.py:686] [shutdown] MPClient: start timeout=0s
+2026-12-02T14:58:44.586466982Z (APIServer pid=1) INFO 12-02 14:58:44 [core_client.py:688] [shutdown] MPClient: stopping engine manager
+2026-12-02T14:58:44.586660370Z (APIServer pid=1) INFO 12-02 14:58:44 [utils.py:612] [shutdown] Process manager: send sigterm to process EngineCore
+2026-12-02T14:58:44.586781674Z (APIServer pid=1) WARNING 12-02 14:58:44 [utils.py:632] [shutdown] Process manager: force killing remaining processes count=1
+2026-12-02T14:58:44.586834266Z (APIServer pid=1) WARNING 12-02 14:58:44 [utils.py:637] [shutdown] Process manager: force killing remaining process EngineCore pid 158
+2026-12-02T14:58:44.587121137Z (EngineCore pid=158) INFO 12-02 14:58:44 [core.py:1332] [shutdown] EngineCore: trigger received signal=SIGTERM
+2026-12-02T14:58:44.587385938Z (EngineCore pid=158) INFO 12-02 14:58:44 [core.py:1468] [shutdown] EngineCore: start mode=abort timeout=0s
+2026-12-02T14:58:44.587455630Z (EngineCore pid=158) INFO 12-02 14:58:44 [core.py:1499] [shutdown] EngineCore: request processing complete; starting resource teardown
+2026-12-02T14:58:44.587572865Z (EngineCore pid=158) INFO 12-02 14:58:44 [core.py:1345] [shutdown] EngineCore: exiting busy loop
+2026-12-02T14:58:44.587790933Z (EngineCore pid=158) INFO 12-02 14:58:44 [multiproc_executor.py:440] [shutdown] Executor: waiting for worker exit count=8
+2026-12-02T14:58:44.588133176Z (Worker_TP0_EP0 pid=175) INFO 12-02 14:58:44 [multiproc_executor.py:804] Parent process exited, terminating worker queues
+2026-12-02T14:58:44.620812014Z (APIServer pid=1) INFO 12-02 14:58:44 [core_client.py:690] [shutdown] MPClient: engine manager stopped
+2026-12-02T14:58:44.620948579Z (APIServer pid=1) INFO 12-02 14:58:44 [core_client.py:691] [shutdown] MPClient: cleaning up background resources
+2026-12-02T14:58:44.621204649Z (APIServer pid=1) INFO 12-02 14:58:44 [core_client.py:693] [shutdown] MPClient: complete
+2026-12-02T14:58:44.628907495Z (APIServer pid=1) ERROR 12-02 14:58:44 [async_llm.py:724] AsyncLLM output_handler failed.
+2026-12-02T14:58:44.628930136Z (APIServer pid=1) ERROR 12-02 14:58:44 [async_llm.py:724] Traceback (most recent call last):
+2026-12-02T14:58:44.628933316Z (APIServer pid=1) ERROR 12-02 14:58:44 [async_llm.py:724]   File "/vllm-workspace/vllm/vllm/v1/engine/async_llm.py", line 680, in output_handler
+2026-12-02T14:58:44.628935746Z (APIServer pid=1) ERROR 12-02 14:58:44 [async_llm.py:724]     outputs = await engine_core.get_output_async()
+2026-12-02T14:58:44.628937996Z (APIServer pid=1) ERROR 12-02 14:58:44 [async_llm.py:724]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-02T14:58:44.628940086Z (APIServer pid=1) ERROR 12-02 14:58:44 [async_llm.py:724]   File "/vllm-workspace/vllm/vllm/v1/engine/core_client.py", line 1101, in get_output_async
+2026-12-02T14:58:44.628942066Z (APIServer pid=1) ERROR 12-02 14:58:44 [async_llm.py:724]     raise self._format_exception(outputs) from None
+2026-12-02T14:58:44.628943946Z (APIServer pid=1) ERROR 12-02 14:58:44 [async_llm.py:724] vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.
+2026-12-02T14:58:44.629321011Z (APIServer pid=1) INFO 12-02 14:58:44 [launcher.py:137] [shutdown] API server: engine client stopped
+2026-12-02T14:58:44.629408814Z (APIServer pid=1) INFO 12-02 14:58:44 [launcher.py:140] [shutdown] API server: signalling HTTP server shutdown
+2026-12-02T14:58:44.832844041Z (APIServer pid=1) INFO 12-02 14:58:44 [launcher.py:161] [shutdown] API server: shutting down FastAPI HTTP server
+2026-12-02T14:58:44.833155183Z (APIServer pid=1) INFO:     Shutting down
+2026-12-02T14:58:44.934542514Z (APIServer pid=1) INFO:     Waiting for application shutdown.
+2026-12-02T14:58:44.934916179Z (APIServer pid=1) INFO:     Application shutdown complete.
+2026-12-02T14:58:45.769180647Z /usr/local/python3.12.13/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 248 leaked semaphore objects to clean up at shutdown
+2026-12-02T14:58:45.769231969Z   warnings.warn('resource_tracker: There appear to be %d '
+2026-12-02T14:58:45.770223157Z /usr/local/python3.12.13/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 10 leaked shared_memory objects to clean up at shutdown
+2026-12-02T14:58:45.770233107Z   warnings.warn('resource_tracker: There appear to be %d '

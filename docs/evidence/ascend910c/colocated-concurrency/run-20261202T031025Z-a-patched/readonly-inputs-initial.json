@@ -1,0 +1,3777 @@
+{
+ "files": {
+  "c16-pool-kernel-diag/ANALYSIS.md": [
+   16170,
+   1796180343526616261,
+   "01a0563d62c980caea82642619f58d7587195e9562efdef9671064803c81bff4"
+  ],
+  "c16-pool-kernel-diag/compressor_triton.fix.patch": [
+   5039,
+   1796175985771197005,
+   "4e1e288ac69f6ddab57c4d95c14b7b5bd437c83b5c8e3e3612738df41b581e77"
+  ],
+  "c16-pool-kernel-diag/inspect_evidence.py": [
+   5026,
+   1796173664718962957,
+   "06b47ce3c5bf2319d774a39a93726af8d9544f7da1aaa843a012a5a8fcddc632"
+  ],
+  "c16-pool-kernel-diag/observations/.temp-source-path": [
+   25,
+   1796173125493589785,
+   "6bceb6e33567fd42c71152bd971d10fa5d0adab68d4be8d83cd985daa520fe25"
+  ],
+  "c16-pool-kernel-diag/observations/incident-facts.json": [
+   9344,
+   1796173664774422574,
+   "30980d7a466456157e48ed660d3130f274d2fc42a9abe5cb3f25a5ba13015ad4"
+  ],
+  "c16-pool-kernel-diag/observations/original-evidence-before.sha256": [
+   20887,
+   1796173083284028629,
+   "b72b474c6b6bcd0324bc8e78ed230876366ebfa72f6a682d9d62b77a35e4ff05"
+  ],
+  "c16-pool-kernel-diag/phase1/run-before.sha256": [
+   20887,
+   1796174186363851107,
+   "b72b474c6b6bcd0324bc8e78ed230876366ebfa72f6a682d9d62b77a35e4ff05"
+  ],
+  "c16-pool-kernel-diag/phase2/fixed_even_control.out": [
+   953,
+   1796179981526786504,
+   "eb425adfc1efc8cf1c51552a03bdbd9c12b6f9d33bc5a32372105a54893d34b8"
+  ],
+  "c16-pool-kernel-diag/phase2/fixed_kv_odd.out": [
+   948,
+   1796179983415245624,
+   "b87ade11741d6a68e72d88e58cb208462421958357f97428c33ea34edd4808f6"
+  ],
+  "c16-pool-kernel-diag/phase2/fixed_ratio4_odd.out": [
+   780,
+   1796179985332527893,
+   "f9e9fcfa676cc455535457bd37168dcf807545f6863fd764bf449dd5a5488054"
+  ],
+  "c16-pool-kernel-diag/phase2/fixed_scores_odd.out": [
+   952,
+   1796179987645504874,
+   "7a9d3e00f747eff6c1d01890afd5d42aa483fdedeef86cac3ad2b01c95c24baa"
+  ],
+  "c16-pool-kernel-diag/phase2/orig_even_control.out": [
+   966,
+   1796179989500147877,
+   "06e292c023def008eb84e987ad9ae42c58d52b19856176c1b0671807bd657f5b"
+  ],
+  "c16-pool-kernel-diag/phase2/orig_kv_odd.out": [
+   4074,
+   1796179991712968052,
+   "3b0b79727aed5ac6f75ebc90c6e3c51a18b979306a4e641a99bccfdf90e104e8"
+  ],
+  "c16-pool-kernel-diag/phase2/orig_scores_odd.out": [
+   4077,
+   1796179993566495886,
+   "1098da8629f75aad5817e1c085aade28cb874e4919d23643f6fc246dfbaeb91b"
+  ],
+  "c16-pool-kernel-diag/phase2/patched_ratio2_pool_kernel.ttadapter": [
+   21936,
+   1796180001638719062,
+   "6237b11d3914c50673ad46008aa7466b6cebfaa980cd3bca6a4c500ab974754d"
+  ],
+  "c16-pool-kernel-diag/phase2/postcheck-910c.txt": [
+   2260,
+   1796180008020382476,
+   "2ebcca4dcdfe05ec4f6c3840f0ea41caf76678dbb0af1ad8ef7ca803488dd7cd"
+  ],
+  "c16-pool-kernel-diag/repro_pool_underread.py": [
+   8690,
+   1796179690292537345,
+   "f9006fa6bc6508e0f07cd0664d668ba4fda117e2414bf0e579b382591243ed3b"
+  ],
+  "c16-pool-kernel-diag/source/cache/_pool_kernel.json": [
+   3210,
+   1796173622498017481,
+   "730e628440c2d58c75c1a290e19263303babcfa4b09ff66dd67d249c0bc7203a"
+  ],
+  "c16-pool-kernel-diag/source/cache/_pool_kernel.ttadapter": [
+   28636,
+   1796173622497605105,
+   "7c698d96e716496bf6aa4626950efe8b4f94a9abcf5f1205747403c928d3b391"
+  ],
+  "c16-pool-kernel-diag/source/cache/_pool_kernel.ttir": [
+   30133,
+   1796173622496983646,
+   "5d79fe6599b8bcbbeccec795e6e093be4c2880338a939e309d6e9178b6b40a18"
+  ],
+  "c16-pool-kernel-diag/source/cache/binary-sha256.txt": [
+   1644,
+   1796173622639144737,
+   "591dc6f463576838815e7b6d576ae949f58677ab2e169d87aac7e5befe4df7d9"
+  ],
+  "c16-pool-kernel-diag/source/image/compressor_triton.py": [
+   29909,
+   1796173125495661414,
+   "0d4d78ebb701c52364308f294dca59c8f94a0cdbf877011e60b31c91b8aa2b39"
+  ],
+  "c16-pool-kernel-diag/source/image/device_metadata.py": [
+   6161,
+   1796173622505268997,
+   "71c3fdc997abff4eba9df8084d76744ddd14d112d669cc1076bfbc8e39040bb8"
+  ],
+  "c16-pool-kernel-diag/source/image/dsa_v41.py": [
+   47125,
+   1796173622503094784,
+   "56d3ce83098babf585289d3e078d1efff0442547f61fb0955a11f0b42bfc6ba3"
+  ],
+  "c16-pool-kernel-diag/source/image/runner-and-cache.txt": [
+   37476,
+   1796173622531615760,
+   "471f874ae5557c228ebf19ad97afd0d08a6ce11bd82b4e07d1aec46bd20af49f"
+  ],
+  "c16-pool-kernel-diag/source/image/v41_compressor.py": [
+   5659,
+   1796173622500598778,
+   "a77b8508cdc71f4512180690f5b6de9cd94543c7cc0b87437f65166ddb32e152"
+  ],
+  "c16-pool-kernel-diag/source/runtime/config.json": [
+   3008,
+   1796173130988309120,
+   "f796648afd448324b203d8990d5bcf3132322822a08340ae00be65ec8213f91b"
+  ],
+  "c16-pool-kernel-diag/source/runtime/model-excerpts.txt": [
+   12178,
+   1796173622534210558,
+   "444245f5169e052c158dc948bc817b52c342ddbb535c58cdcd26900936985eae"
+  ],
+  "c16-pool-kernel-diag/test_pool_projected.py": [
+   4658,
+   1796175056439930335,
+   "313b9c7b50fdd30d5aad862fb850b4fd951e628d6235e35ddb8a03935d74a499"
+  ],
+  "run-20261201/client/local-client-tests.txt": [
+   1718,
+   1796091818974111242,
+   "78e3342189c4f7d45761e22ca9a77889e442eb3228f00062b1b1b50637507bb0"
+  ],
+  "run-20261201/client/remote-client-check.txt": [
+   523,
+   1796091826471929555,
+   "828daa40f137afe536af9eeb423b028b4e239651460bbf269f459b00aaedb9ef"
+  ],
+  "run-20261201/client/remote-path.txt": [
+   49,
+   1796091815851139884,
+   "3d287a8b487c22f2d45df30f7578b5de3d0a7c4894d689388da7f8eb6277b497"
+  ],
+  "run-20261201/deployment-A/RESULT.md": [
+   6833,
+   1796092350303545401,
+   "a8c7a1718fd78c34239e8828f5d95db4e507bc58d0092b8482623f359776e57a"
+  ],
+  "run-20261201/deployment-A/assets.json": [
+   1876,
+   1796091348922308875,
+   "38bb48ec56a517d3f269cbc7f776ef85bc2ac34f0ddfbe4edd8d2cee44d6b01b"
+  ],
+  "run-20261201/deployment-A/capacity.json": [
+   3779,
+   1796092236176191696,
+   "57073db5b37b30322b59fef519fb0abf2a171a27662fc6a1c651b6106d6b7a53"
+  ],
+  "run-20261201/deployment-A/check_engram.py": [
+   1064,
+   1796091146712233383,
+   "936852e7350d6567eca423790c3cd72f6649e3f1909b533b8d7b3e1f344168ed"
+  ],
+  "run-20261201/deployment-A/checks.json": [
+   999,
+   1796092209000000000,
+   "1d5639480d0e54887a977333d04e8f2216c559eda8c24b5f1aadb3ad8ab7ce18"
+  ],
+  "run-20261201/deployment-A/container.cid": [
+   65,
+   1796091344560291195,
+   "43ef184590337ecd98844f83d8225654c6fa269ceb1c83eecff9510e42eb9cf8"
+  ],
+  "run-20261201/deployment-A/container.log": [
+   126362,
+   1796092209000000000,
+   "ab777291da6a68543f915a6f2404bb3662c126bdebc8484aefd9fb6f7fb95506"
+  ],
+  "run-20261201/deployment-A/fresh-engram.jsonl": [
+   496,
+   1796091342506027568,
+   "51c9a90a3ef9dcff2db604c37d40f677cdad3418d80690ee984ac1d4517fef4d"
+  ],
+  "run-20261201/deployment-A/host-ready.json": [
+   65705,
+   1796092234000000000,
+   "96f575d110cdfcaca1eabc1c990bb93f6f9a4d6177e2865e521ee1e223a2745d"
+  ],
+  "run-20261201/deployment-A/inspect-selected.json": [
+   6430,
+   1796092209000000000,
+   "3339369fb93c7a12bad16dde775970ea531feee915859d00db67f5228d3f08d7"
+  ],
+  "run-20261201/deployment-A/inventory.py": [
+   2651,
+   1796091536205163096,
+   "55aa9d4dcc1e3fd3e5ab31a796bf367f280eebe2cb61fcfe97bf8ed446973459"
+  ],
+  "run-20261201/deployment-A/launch.log": [
+   100,
+   1796091351186576091,
+   "8c7fac276a13f49eea3509d5a2bb792298b0bb55a06f4780e69d72a06de118ff"
+  ],
+  "run-20261201/deployment-A/launch_a.py": [
+   7063,
+   1796091221012970853,
+   "83fe6a5b06f35d201f6bac2c96cbac62f1bfbbdd7971fa4d550975de1f731c4f"
+  ],
+  "run-20261201/deployment-A/launcher-argv.json": [
+   1238,
+   1796091356122081048,
+   "db0d353d0cb013e3d621e6742aa4e17bd17c5d5af887420d6169095d6bdfd789"
+  ],
+  "run-20261201/deployment-A/launcher-pins.json": [
+   1218,
+   1796091346723660583,
+   "7dace7ce7081eb9e9234260527f44bf045ddf709774b809ddd1be4d2ccc0f4a1"
+  ],
+  "run-20261201/deployment-A/listener.txt": [
+   81,
+   1796092176000000000,
+   "1807209cfc09f45421f93610b5338f71922c5ff3284b547f709accd2a70a156b"
+  ],
+  "run-20261201/deployment-A/memory-samples.jsonl": [
+   32632,
+   1796092207000000000,
+   "2e83744ba85a89ed85ea85b400d955cadc9eb4c544c905494f5828c3b5303abe"
+  ],
+  "run-20261201/deployment-A/metrics-after.txt": [
+   409,
+   1796092207000000000,
+   "36e0892c716fba4c33539c109dbb0fc8e0cc6428ee96ffc3853a58d87e4c90b0"
+  ],
+  "run-20261201/deployment-A/metrics-before.txt": [
+   404,
+   1796092176000000000,
+   "c4c30b05af5a8ac17dc49190f7327504888ad92e7a75c774f5ef2d46f503edc9"
+  ],
+  "run-20261201/deployment-A/models.json": [
+   751,
+   1796092176000000000,
+   "9c022076bbe74850251bd09bfc4878e380702698c5e7f1ef47e91ceec66e51d0"
+  ],
+  "run-20261201/deployment-A/owned-listeners.txt": [
+   6137,
+   1796092233000000000,
+   "66e95abc0c18beacdc0c9231406dbd2600a399d3111f1e9ad5df44ab9f8568e6"
+  ],
+  "run-20261201/deployment-A/preflight.txt": [
+   8277,
+   1796091360251366053,
+   "2de1663f633434bd5527aaca218e134ddd3c7e2bc6c995557f20b828c7ae1869"
+  ],
+  "run-20261201/deployment-A/ready-npu.txt": [
+   7656,
+   1796092209000000000,
+   "1db54943b03dfbdd66e7106514db7d355d8ffefb22d96205e560f5cf173dfa60"
+  ],
+  "run-20261201/deployment-A/ready_smoke.py": [
+   6271,
+   1796091475838059440,
+   "3fde00a5cada64e0da84f719b0aec5aef7dec9c523ce406cf2017994ec9caf24"
+  ],
+  "run-20261201/deployment-A/runtime-map.json": [
+   16638,
+   1796091353717694926,
+   "f5adb3d06e3e26ae4949fed472c12b3289b101923afc9e0fa05c55957120ec7b"
+  ],
+  "run-20261201/deployment-A/smoke-short.json": [
+   1070,
+   1796092187000000000,
+   "8068c56945107964a3430515c792837210ead13028e0df3c0b69f2220ea2b194"
+  ],
+  "run-20261201/deployment-A/smoke-usage.json": [
+   14051,
+   1796092201000000000,
+   "7035a6eebb990033abb2feeea4df878a0cc3f0ef270420f1e8bb79c56d30a167"
+  ],
+  "run-20261201/deployment-A/startup-lines.txt": [
+   3331,
+   1796092236179420452,
+   "3a0ec4c79b7f2e28841f837ae9f56133d6e430bf8e7adfaa0f1a231e68c6dc79"
+  ],
+  "run-20261201/deployment-A/summarize.py": [
+   2804,
+   1796091750207499918,
+   "deee8cfc84c0fd6c65ab7b7acc081a5e8f7acdee46a8e8d26288f2b7684a2dee"
+  ],
+  "run-20261201/deployment-A/versions.txt": [
+   731,
+   1796092234000000000,
+   "a7b97a24de11f3c0bccb302bf7b7ecbe91a627bcd2539063aefe1004b1f9fe0f"
+  ],
+  "run-20261201/deployment-B/A-engine.log.gz": [
+   278633,
+   1796110096000000000,
+   "88eaaaf9b7ca19222a83d82332b9e57ea440c69a311262ce27d07e3464d4aaca"
+  ],
+  "run-20261201/deployment-B/B-cann-logs.tar.gz": [
+   277827,
+   1796110402000000000,
+   "84224414df7a21421730e710359b7450eaabd5752f38c537d3a7b2210373b1c9"
+  ],
+  "run-20261201/deployment-B/B-engine.log.gz": [
+   253646,
+   1796110097000000000,
+   "e19b656c5ea93e705b901ad1d13c329bdc692811cd739b33fa70f057324e3fc8"
+  ],
+  "run-20261201/deployment-B/RESULT.md": [
+   2517,
+   1796110591087913971,
+   "fdda97ff5d105def2daccdcbac1d8441610928d4943d163bc2798d25f22dd557"
+  ],
+  "run-20261201/deployment-B/SHA256SUMS": [
+   3045,
+   1796110591115065093,
+   "85185502fc08ff3a566868fbeb1860c359ba1efda9d4644f82d4984e090d3a36"
+  ],
+  "run-20261201/deployment-B/after-smoke.json": [
+   2082,
+   1796107882000000000,
+   "8f0274e27c0b37e756e0b81dcc497d41781d88b5da8af994d173177af7d37122"
+  ],
+  "run-20261201/deployment-B/asset-identity.json": [
+   32225,
+   1796107492000000000,
+   "3f2f0503a6a4318e4ae374a1dddeddbdb5d4271c3b1fe9f0fb5feafb42c43c21"
+  ],
+  "run-20261201/deployment-B/capacity-policy.json": [
+   412,
+   1796107490000000000,
+   "806fb70886c079fbcc1f13c022a1654c17d96ed9648a724e4b84a488a2d505e4"
+  ],
+  "run-20261201/deployment-B/container.cid": [
+   65,
+   1796107496000000000,
+   "0505d6ff202a41a2d46c09199673638a3f162223b287dad3a005a525cacb6b70"
+  ],
+  "run-20261201/deployment-B/exit.json": [
+   6778,
+   1796110097000000000,
+   "4dfc9ed111000db601dcd6e089d6387fb80e1b82af01c5e04537f13ddc04ae91"
+  ],
+  "run-20261201/deployment-B/experiment.log": [
+   100,
+   1796107496000000000,
+   "3784f716ac921ea7282cefdecfd36f1028baf9affab9d764d5ede9c411f34f1c"
+  ],
+  "run-20261201/deployment-B/experiment.py": [
+   6752,
+   1796107403916669560,
+   "f86b9d5e3a1418f1da72c3d13781fe76c64f130e90a21d781a0719668c651ce8"
+  ],
+  "run-20261201/deployment-B/fault-docker-events.txt": [
+   334,
+   1796110402000000000,
+   "0e3be431875b1d33a483553729a2bfe26ff537cc54e0a835fd8b124569a8234e"
+  ],
+  "run-20261201/deployment-B/fault-kernel-journal.txt": [
+   1147,
+   1796110402000000000,
+   "b2a7ca6d250a66166aff4a7ec404133d68ce31bf54b11a366532836e87021f0d"
+  ],
+  "run-20261201/deployment-B/fault-kernel-lines.txt": [
+   2736,
+   1796110402000000000,
+   "0eaa1164c5b6dcff355ff6e0375523016d7398af2eb410eadb1e9f4c509737a3"
+  ],
+  "run-20261201/deployment-B/final-npu.txt": [
+   7623,
+   1796110096000000000,
+   "2b3a6d217fbafb501c98bd94f07a40fa69ef29758da2cfab845b095ab62abe9e"
+  ],
+  "run-20261201/deployment-B/guard.py": [
+   7172,
+   1796107289712026645,
+   "f03747aa8256bb8487cdb10106e6e0b3a2132499f628e84e68732fff52552a4b"
+  ],
+  "run-20261201/deployment-B/inside.txt": [
+   582,
+   1796107856000000000,
+   "66751f809126aeb59328fa91682000d304e7fb707ba9d84ceedd0a921142a9c6"
+  ],
+  "run-20261201/deployment-B/inspect-selected.json": [
+   7105,
+   1796107856000000000,
+   "df734c0a0af750cde564bb0604bc22e4157d42dba7097548dc09bb90f4a55f72"
+  ],
+  "run-20261201/deployment-B/launch_b.py": [
+   5793,
+   1796107352061689621,
+   "791ea5d9a3bcf26b82a8778f01b53bf0c88ffcf0d68879ba99a933a2795d4cd7"
+  ],
+  "run-20261201/deployment-B/launcher-argv.json": [
+   1238,
+   1796107492000000000,
+   "3edcfdbbca680221e70d7d839a438d59c7105e4c9c6edb9775f482588f91cb13"
+  ],
+  "run-20261201/deployment-B/launcher-pins.json": [
+   2134,
+   1796107492000000000,
+   "d3bd7a36685d96185779364f6e7defab94107c0580cae6c09ffbf74543a5d571"
+  ],
+  "run-20261201/deployment-B/launcher.diff": [
+   5428,
+   1796107492000000000,
+   "bef7751c993092eb2e2145be00af619f17d3448d42c5ff66007c43b9c2dbf7a4"
+  ],
+  "run-20261201/deployment-B/namespaces.json": [
+   277,
+   1796107856000000000,
+   "ce4da63913d4921d4979c62b6233c0c4fb57a3687c0bd42d543e9b38a2e3f1f2"
+  ],
+  "run-20261201/deployment-B/owned-listeners.txt": [
+   6137,
+   1796107856000000000,
+   "829a2d12c32936148b1cd6874e1bb5667051b907af1a11117823514ef23b6523"
+  ],
+  "run-20261201/deployment-B/postmortem.json": [
+   15328,
+   1796110402000000000,
+   "d887b8991b606b50bffc0000cc678a96b96bc8b7882b11ae3181a246ed617c4a"
+  ],
+  "run-20261201/deployment-B/postmortem.py": [
+   2766,
+   1796110370494132462,
+   "25f8b7836b6b46dfaa25f715bc9b26ab10d546a6f91b5d19d833526d8d85f76b"
+  ],
+  "run-20261201/deployment-B/preflight-npu.txt": [
+   7623,
+   1796107490000000000,
+   "fab0114f4d1418c00ae3fb7fdfefbfccdc5c62785a5577f3ce999f6f32e57de7"
+  ],
+  "run-20261201/deployment-B/preflight.jsonl": [
+   18445,
+   1796107496000000000,
+   "a402dfe27d5a8e444626828ab803682af81e2552da672da4a6ff17f59a50d454"
+  ],
+  "run-20261201/deployment-B/ready-devices.json": [
+   4752,
+   1796107855000000000,
+   "a9b9ce4b2bc40b1a2c632832a5d60715b95b120d6fd3bad9485521d5a59d89b3"
+  ],
+  "run-20261201/deployment-B/ready-npu.txt": [
+   8019,
+   1796107855000000000,
+   "95c26c9d81547a4327b7663dd826a1bd27f4b92cf18954977e2b973f0efe3b8b"
+  ],
+  "run-20261201/deployment-B/ready.json": [
+   2077,
+   1796107854000000000,
+   "1ac07e32265201845fa4a9662db9e3669b0215ecbdcd39f09300f46ace111b87"
+  ],
+  "run-20261201/deployment-B/runtime-map.json": [
+   16635,
+   1796107492000000000,
+   "b126fdd8f776f9eacda15207a4f831c528b757337a31e6900fb6e70b35f59ba7"
+  ],
+  "run-20261201/deployment-B/smoke-usage.json": [
+   14139,
+   1796107876000000000,
+   "615b3c0feb8f93db2921b9a6892f2564ddbfb1140d3037afe99c5e0145e70439"
+  ],
+  "run-20261201/deployment-B/startup-lines.txt": [
+   13499,
+   1796107856000000000,
+   "dc3298d4ad42befa60bbe1e2c4f933802f952a61e4dec331ee70532c795fdfc2"
+  ],
+  "run-20261201/deployment-B/supervise.py": [
+   4870,
+   1796107444875956048,
+   "fb4bcf0b728e7ed7c9b1bc0df753cc7ccbe6291a1fd9698e4c134b145c995497"
+  ],
+  "run-20261201/deployment-B/supervisor.log": [
+   0,
+   1796107488000000000,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "run-20261201/deployment-B/watch.jsonl.gz": [
+   42013,
+   1796110061000000000,
+   "31b711e10726a9a22648cd78a7f0f87dddb1dc03b52933af2d888e816e0b5362"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C1/config.json": [
+   703,
+   1796093707000000000,
+   "f8587aeac5a9919044e6534b8a229c7f84454841efa8c87ce2c603c264996d1c"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C1/metrics.jsonl.gz": [
+   5608,
+   1796093970000000000,
+   "0b32c0636cb05a9f9d41d28e2dd58f3960fefcdf3df990dcc5f8638d4e2d5f35"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C1/requests.jsonl": [
+   11983,
+   1796093968000000000,
+   "6148d7bc43f78773f8c2d984761ea140c2cb19827f41bb22be037d390ef4bcea"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C1/summary.json": [
+   29516,
+   1796093970000000000,
+   "7c9adf5a5b86316fea6efb2e17f8e710f71b2c60f6534000273611ed7cc23cd2"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C1-engine.log.gz": [
+   75941,
+   1796094010897048938,
+   "160dfecdefca21213575080efe521fffc2238f81fb18ffb1f3be03498c5d0641"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C1.log": [
+   39,
+   1796093970000000000,
+   "8f1d014c099cbbbf930e2611d8e41271a62287e56f7454435c52df37bff98434"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C128/config.json": [
+   707,
+   1796098681000000000,
+   "db68e5f90c95affb0c2bc25d5da906f608c2fffea877282e1b250ead92713ede"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C128/metrics.jsonl.gz": [
+   41461,
+   1796101389000000000,
+   "e638e50b5dc2d5cfb7c3f2323d0dad8ad798508ae58841b0e13b6c0e0d6d0488"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C128/requests.jsonl": [
+   641546,
+   1796101387000000000,
+   "996056371fd317359ee7d4798e2f8035a2c8c653116b8033090346d34d7000fb"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C128/summary.json": [
+   29663,
+   1796101389000000000,
+   "7cbc304a56fcca95c074e50cdfd4a1dffc66e27465aa717584f2b71c5fc29e3a"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C128-engine.log.gz": [
+   176414,
+   1796101484827922227,
+   "c8915d7265cdc659cb0288b053f52eb111dfd4c7682744afe5fe893842d7ac5c"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C128.log": [
+   41,
+   1796101389000000000,
+   "132ce9e799b9b34e02186977825ca103973d7551c21c013b1f9e4750763c82ad"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C16/config.json": [
+   705,
+   1796095933000000000,
+   "67999fa0a8dd581ef146c6eba78acce61e8329c6a2ad438be54b22a5d0da5987"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C16/metrics.jsonl.gz": [
+   11060,
+   1796096600000000000,
+   "c103482044c10c794ef73b123be7d7be2d313269ee7517cd0c2cd075bbb912b6"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C16/requests.jsonl": [
+   80262,
+   1796096598000000000,
+   "61ec04a60769e2a2dee807f92a2e28d739fa3af451385e985181e191d484beb2"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C16/summary.json": [
+   29544,
+   1796096600000000000,
+   "6cd00c32b9ecbfce336c25627b88ba2bb49e0fdb2a3a7a3bba90237bd6dab9c2"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C16-engine.log.gz": [
+   46234,
+   1796096646850784942,
+   "dcfbd2c100958d5219e322cdf07a7b5de8575557187238244c5e5c4017911d6d"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C16.log": [
+   40,
+   1796096600000000000,
+   "2d7c117c115c8f1ca7e5e77654cc6e2d01a731735a69916065bd02034ab25443"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C2/config.json": [
+   703,
+   1796093970000000000,
+   "2c048a5f5f1c2527cc4765d0fa8ec92bab62ec4959414477d03f01385cec86c9"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C2/metrics.jsonl.gz": [
+   9144,
+   1796094527000000000,
+   "7739b8ba39a756b730afdb9e671ef4e639945b666190939863bec82a2ac0a8d6"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C2/requests.jsonl": [
+   10734,
+   1796094525000000000,
+   "ea086e000fef3ccce376882d29b5feb258ab46ef3c0bc41d4315536b21d7bea3"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C2/summary.json": [
+   29531,
+   1796094527000000000,
+   "bd9bc128bc64a97ac588957e540da9cfd0b51ffb80ac4279b947859b931e4a12"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C2-engine.log.gz": [
+   45272,
+   1796094576048704080,
+   "42f2277b8806c2571874ac69d4ab725626baae1761b5cfb59cc4592b7b0c0999"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C2.log": [
+   39,
+   1796094527000000000,
+   "29ba508a5329ac3a3f0919a35431cc4ef70dd59520d17107ccab758677095dcc"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C256/config.json": [
+   707,
+   1796101389000000000,
+   "f8eec64782ac888abafe4db61a39b71f481c38ef70fc5161922f5e0ec16e5864"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C256/metrics.jsonl.gz": [
+   79680,
+   1796106791000000000,
+   "cda489a2d8862c046065543362762ed481a61db2e66691ed9f6691c8800b3344"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C256/requests.jsonl": [
+   1282787,
+   1796106789000000000,
+   "f0bf803705de0687849b8674013b4ba7ce78cbf822789f3e31d0e498a3bd859a"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C256/summary.json": [
+   29681,
+   1796106791000000000,
+   "941d07b78bf358a7830f337c84c2c70987abce4c5bf66795d4cadb97739fab86"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C256-engine.log.gz": [
+   346950,
+   1796106845845975751,
+   "bedddfd1eee496a1afefae25b3392390572312eaf4c9f5d1a78825cdfa0dbf45"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C256.log": [
+   41,
+   1796106791000000000,
+   "16e61e482c970ab10c94ef7d55d7828b65f08ec638ca7bfece08410ffb04a564"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C32/config.json": [
+   705,
+   1796096601000000000,
+   "8d6496bdd2f56f2a050e6a61c0d50c0329036175b9765b4c34833401203065b2"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C32/metrics.jsonl.gz": [
+   12332,
+   1796097309000000000,
+   "a0a758d62fbc64f4aa040c0ec4755e7ebe3a23509f41c5e3b4ea72b85e0e2d87"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C32/requests.jsonl": [
+   159887,
+   1796097307000000000,
+   "cd0e0f84f942adfc44d98294d431fcee6680c62b22a9bae260f68690affccff9"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C32/summary.json": [
+   29569,
+   1796097309000000000,
+   "e30dc2118b7609566b2538b72a4d5bc0134b8d3167bd3e5a824c950b7ebaaf1c"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C32-engine.log.gz": [
+   48926,
+   1796097341928101526,
+   "f582d62a0274d6a8bcf54517e98c3f04521622694d13d2debdf95a4a10d3d3fa"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C32.log": [
+   40,
+   1796097309000000000,
+   "df03d9be62565d392487de23b06f6a85b525c0b42c02f0ce6149f7540e130c9f"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C4/config.json": [
+   703,
+   1796094527000000000,
+   "198f006d3d6dc2dcff18783786371a0fe17cdb9ed821e5555b1908959039e2a1"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C4/metrics.jsonl.gz": [
+   11708,
+   1796095267000000000,
+   "706e6be971dcf6ba090e5de2042351f1087155b3db27c33a0d9fbe80c6ec2f0e"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C4/requests.jsonl": [
+   20636,
+   1796095265000000000,
+   "4f91c9502f092e3101bbb3f1d616a2128bc45f6d0af1b92288b4f0c9275a153e"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C4/summary.json": [
+   29529,
+   1796095267000000000,
+   "1669bc3216315c78a22fbfb73a25d4980b03fb203148c604ec5276e55ad75fbf"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C4-engine.log.gz": [
+   47873,
+   1796095332634113583,
+   "0468013cd8993f596eb5f0fbd484f2d8083ffa8a5cdcf049ed6f4d5283dd300e"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C4.log": [
+   39,
+   1796095267000000000,
+   "1b6c8c0dd9ac39b28b77a81395db4a52899d8b058ccbd629aed7ed2bc4144df9"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C64/config.json": [
+   705,
+   1796097309000000000,
+   "bf5302dac09abe289b2e30d9bba95934849d5837eb117b2c80870cd0406ba3e2"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C64/metrics.jsonl.gz": [
+   22449,
+   1796098680000000000,
+   "1350e879ec7ab3b60a452877d85b6bdae4f60d2a166c41fd8497a6471e36c6e0"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C64/requests.jsonl": [
+   319922,
+   1796098678000000000,
+   "17883d72bd9f8d765b20a791e297be5ccb1bbcdf00bca4e7404e6cc65f16d3b9"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C64/summary.json": [
+   29651,
+   1796098680000000000,
+   "5b070e9f6d3922ce1b22a25c36712f1acf7f706ec285dfb96b53b030d5e7f89a"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C64-engine.log.gz": [
+   91630,
+   1796098746011028053,
+   "8f1f23d44ccd9838978aae72885023ca6a96ee3f89a4a58f2a6215d02e3e087a"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C64.log": [
+   40,
+   1796098680000000000,
+   "7d8d78f0d98b3d859818eb2699979d5266aa9d6bd3a6f64010bb3194367d53a8"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C8/config.json": [
+   703,
+   1796095267000000000,
+   "30b634c4c0d4ac5274776a2923b8a5adc18dfcd645bd411c4b451ce8b38f2745"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C8/metrics.jsonl.gz": [
+   10790,
+   1796095933000000000,
+   "246f80b93677fe7d2cb3d345e7bf8da1430ee4f0049647913abf81af24cf29ac"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C8/requests.jsonl": [
+   40457,
+   1796095931000000000,
+   "52e546ffbab573d9e96b10599879e8f58c60bb7f210ccff8547fba838ec8f4ce"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C8/summary.json": [
+   29540,
+   1796095933000000000,
+   "d79f70e9885667ba81758b0f1b036a42ee4f1bddaf15b08d964ff5ceff153ae6"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C8-engine.log.gz": [
+   47219,
+   1796095969700992151,
+   "9e07d7f00f2ac3a8d6fafb014d402d0bccaaf3d40eedddb8374dfc64c0b5ee75"
+  ],
+  "run-20261201/sweep-A/A-measure-01/C8.log": [
+   39,
+   1796095933000000000,
+   "f5f69d920eb762efe94997f3e0d506bed50adf35fa10e085351d47121cd4e440"
+  ],
+  "run-20261201/sweep-A/A-measure-01/host-samples.log.gz": [
+   127151,
+   1796106864529213548,
+   "e8ee9edf68122b0cff020feb41b62470ad968296e27fb174085f4ccfe0f4e125"
+  ],
+  "run-20261201/sweep-A/A-measure-01/models-0.json": [
+   495,
+   1796093706000000000,
+   "97fba24541ef83e8d444aa586e01ba8222b9e45174d92ff96d06e0a4000f981b"
+  ],
+  "run-20261201/sweep-A/A-measure-01/status.txt": [
+   653,
+   1796106845936220894,
+   "cdcf783fb5a289b4b5f4b79da58ab575f88423fa5a474f1e29d64d95acd54c82"
+  ],
+  "run-20261201/sweep-A/A-pilot-01/C128/config.json": [
+   694,
+   1796092705000000000,
+   "0c8418899ffa24674bcbe09296e1ba582a53fb02234e466b885f1fdb4a98a938"
+  ],
+  "run-20261201/sweep-A/A-pilot-01/C128/metrics.jsonl.gz": [
+   14756,
+   1796093590000000000,
+   "e709f8885cf93547a1d52d90a2aba261ba47a44eced0233d0d642244a64e7996"
+  ],
+  "run-20261201/sweep-A/A-pilot-01/C128/requests.jsonl": [
+   212322,
+   1796093586000000000,
+   "3320f4766dc1efee1cc48f50ca11a226123a01bdc101bbfc729996f6a3c9f0eb"
+  ],
+  "run-20261201/sweep-A/A-pilot-01/C128/summary.json": [
+   12937,
+   1796093590000000000,
+   "77df8c5ea7989eb6c758feee12e0546d3aea67453e3a6a54db30c361edcc10bc"
+  ],
+  "run-20261201/sweep-A/A-pilot-01/C128-engine.log.gz": [
+   60479,
+   1796093653122177629,
+   "186578ddca8e8cac3c972c712016852aaf4aa2c352efbb8c02e0dfed7f8731bd"
+  ],
+  "run-20261201/sweep-A/A-pilot-01/C128.log": [
+   41,
+   1796093590000000000,
+   "175a745df5511ecd7e63621207274d9c864b63b6e990bd056a51b0a3c7ee17c7"
+  ],
+  "run-20261201/sweep-A/A-pilot-01/C32/config.json": [
+   692,
+   1796092419000000000,
+   "2c7caf4f7752d2ae1b8d50b2419d00f90f616de944a18bbe07dcce185b8cd695"
+  ],
+  "run-20261201/sweep-A/A-pilot-01/C32/metrics.jsonl.gz": [
+   5355,
+   1796092705000000000,
+   "5aea3cde4913cb0f19bbe6ac9ac4c57c0d1f2121a61c49db97ae07431f7f739e"
+  ],
+  "run-20261201/sweep-A/A-pilot-01/C32/requests.jsonl": [
+   53875,
+   1796092703000000000,
+   "f9ca337f84e5bffd01a514211adc9698b864e3df2134b4cdaed62704d1650d1a"
+  ],
+  "run-20261201/sweep-A/A-pilot-01/C32/summary.json": [
+   13138,
+   1796092705000000000,
+   "98fffbe5ea496c355d00f2469ae9c6cd6756e93a6ab5e3e8e20013068b4af7e5"
+  ],
+  "run-20261201/sweep-A/A-pilot-01/C32-engine.log.gz": [
+   20732,
+   1796092789561798236,
+   "7f9c4ebbfe5917db8bb9384f53dfe543fc816f3da5053f80253a7f68872b23d5"
+  ],
+  "run-20261201/sweep-A/A-pilot-01/C32.log": [
+   38,
+   1796092705000000000,
+   "873bcee2bf33e6482526bd3596d46ffa294b77507c885ee75c6e7a6498759f16"
+  ],
+  "run-20261201/sweep-A/A-pilot-01/host-samples.log.gz": [
+   12782,
+   1796093666942963116,
+   "824498282e6938d9a9288a6b972b0bbb02e4083f87990aee3a4d89f4626a14ce"
+  ],
+  "run-20261201/sweep-A/A-pilot-01/models-0.json": [
+   495,
+   1796092419000000000,
+   "33965a4de29559b3a7aabd63e608b47c9c84a8170cc03f27187823656a9009b6"
+  ],
+  "run-20261201/sweep-A/A-pilot-01/observed-after.json": [
+   2644,
+   1796093671915285875,
+   "06adb0c5ab9f97913afc388f555e3f574524514291a3c82518338540b46594d1"
+  ],
+  "run-20261201/sweep-A/A-pilot-01/status.txt": [
+   144,
+   1796093653151807288,
+   "657bb178a386253febdf373d14fa3239ce7a0589db09d78eba69cee2b0fcf1cc"
+  ],
+  "run-20261201/sweep-A/PILOT.md": [
+   3826,
+   1796101514947614791,
+   "db9d2c9064d72f22cc51938556128b8e6e8102352f593c7bd1ddc406a4c4e6d5"
+  ],
+  "run-20261201/sweep-A/RESULT.md": [
+   5129,
+   1796107025994884682,
+   "66bad2a081eef0aa59e299f6c363b4c8e7efdda1af9ac29c7f98384d872b2207"
+  ],
+  "run-20261201/sweep-A/SHA256SUMS": [
+   8219,
+   1796107041429031576,
+   "d5fcf30c5fb0a9036becc161ce024910a6b376c4b90340d60e198b407d55d737"
+  ],
+  "run-20261201/sweep-A/TABLE.md": [
+   1844,
+   1796107041299072873,
+   "a51e506ef94a5f915b3b827058faa271558b8de897b4b3915b72d38bea6733e1"
+  ],
+  "run-20261201/sweep-A/capture_state.py": [
+   2208,
+   1796092685415730291,
+   "e0eb2a75a7b4aca78a3c1d62bd67d8d3b7614b91780b7d9236fe109664071a12"
+  ],
+  "run-20261201/sweep-A/collect_rounds.py": [
+   5617,
+   1796092773982447811,
+   "20767cbbef543f1a35c1bd883d0eeb6b63da948a92b0c5acabff4b21c8b67173"
+  ],
+  "run-20261201/sweep-A/driver-config.json": [
+   835,
+   1796093706000000000,
+   "f805a81c7dbd80b6831e94a22e0399b95d8ca538de1e69ad5e22e130a3054fa0"
+  ],
+  "run-20261201/sweep-A/end.json": [
+   2648,
+   1796106791000000000,
+   "1884ae8c13db3d8733fe63a1c2092030eb272e93203c218acdfb2147771ba73c"
+  ],
+  "run-20261201/sweep-A/exit.json": [
+   21,
+   1796106791000000000,
+   "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+  ],
+  "run-20261201/sweep-A/graph-dispatch-source.txt": [
+   5946,
+   1796092640532382867,
+   "7df5b41b376e16d06241bec943279062d275da8f712461063d236b04ac0d7359"
+  ],
+  "run-20261201/sweep-A/ready.json": [
+   2644,
+   1796093706000000000,
+   "d69702eecd4e763751eb822c9088fb36197d862b09d19b5a51f92cc8a833eedc"
+  ],
+  "run-20261201/sweep-A/resource_summary.py": [
+   1696,
+   1796094130726827110,
+   "c50cb626259bbb71dc1cdbb5cc2f6b59847a623af9c7bddcf345973aa0ce974c"
+  ],
+  "run-20261201/sweep-A/resources.csv": [
+   1292,
+   1796107041365463139,
+   "1858ef3436ce9ba27786b7272e62834e16c9e5208c26f6a674a2e108085dd90c"
+  ],
+  "run-20261201/sweep-A/rounds.csv": [
+   11293,
+   1796107041298845165,
+   "cd1d297602b805836a58b4c1cbb415d3f13be421665d591053fac50c1c4643f4"
+  ],
+  "run-20261201/sweep-A/run_colocated_stage.sh": [
+   1944,
+   1796093706000000000,
+   "d3073bd31dae9c1fb64692662471ffe81dacfe975b0149f1ed622d9ba0a7ca3f"
+  ],
+  "run-20261201/sweep-A/run_measure.py": [
+   2651,
+   1796092712252370833,
+   "45f3099d8a5bae7c732f8115eeca403c4df10c98ebad2706c5efab69c25fc22d"
+  ],
+  "run-20261201/sweep-A/sync_stage.py": [
+   4124,
+   1796095750871215546,
+   "ead1887b5b34a2a409a622614fc090049e9bb9709ce31205eefb7b6839791f2c"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C1/config.json": [
+   768,
+   1796107958000000000,
+   "bc47bca4137bb830a97f3568d8c288fb24d771ae4fdba3d3b9b85857382e052c"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C1/metrics.jsonl.gz": [
+   9083,
+   1796108239000000000,
+   "51aab0fad9c140ee8f5aac174f86634dae0ca0f7d4f9f0a49c587b9655f37235"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C1/requests.jsonl.gz": [
+   2143,
+   1796108237000000000,
+   "fcc115a406089a7dd080358a89b9e15a14d733ad8168d714271e7175e9cd39be"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C1/summary.json": [
+   45775,
+   1796108239000000000,
+   "91e6a8bfaef1edac6393ac0f2277a0d47ff816cf9c2529d1ee1fe71e8f1bac19"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C1.log": [
+   39,
+   1796108239000000000,
+   "0506ae2e06f5d076f1e8980ec7818c6fcda5b1190393622c343d87f30d8e79a1"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C16/config.json": [
+   770,
+   1796110019000000000,
+   "c17fc98a0da46cfea0c28d04a2e581d31e7ce1c4038b70440537d49cc5dbaa85"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C16/metrics.jsonl.gz": [
+   889,
+   1796110059000000000,
+   "21f0c0147b46537a9f9cab64f20692f55b74a4f9244ad72087b708ab53068397"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C16/requests.jsonl.gz": [
+   1002,
+   1796110061000000000,
+   "2332efee4ef58c788c9b2c00837939a1440f9f5c539a5e7a13c9e9121aaf41e3"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C16/summary.json": [
+   7755,
+   1796110057000000000,
+   "49249737bd471320aff15b3d476e6599087bd89f29a40522b40d2df710f9292c"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C16.log": [
+   0,
+   1796110019000000000,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C2/config.json": [
+   768,
+   1796108239000000000,
+   "548a963544fd8df64c73bc6328ba6baec3e945da8101f236f85d3ba703144b89"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C2/metrics.jsonl.gz": [
+   9638,
+   1796108520000000000,
+   "5b38b905f474c454fda04facddf4620896cb563542381550877aaac11ea85aa2"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C2/requests.jsonl.gz": [
+   3767,
+   1796108518000000000,
+   "8425a9901f3be508f4f99c22c0831c779c9e241507babd9d01daad349ccb6919"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C2/summary.json": [
+   47030,
+   1796108520000000000,
+   "39b85e7e1e51f694d3a4b8b06033a97970ad9b350a34792cee93f41ccdd5c775"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C2.log": [
+   39,
+   1796108520000000000,
+   "4b50ab710fce2584975af34a88246ea7547a4358427729be3c6f0ac4ee4846ac"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C4/config.json": [
+   768,
+   1796108520000000000,
+   "d4acaedd2b47f9911918e9ec7744ede0dc66c8acfc75e0a9561181a7525bb107"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C4/metrics.jsonl.gz": [
+   20490,
+   1796109253000000000,
+   "f426711705a63ff9e6fae9abc10408ef334047556d2256deee7fecae01c3b2e7"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C4/requests.jsonl.gz": [
+   3543,
+   1796109251000000000,
+   "7e2dd8d3324f4ee16df8df80d2c7973cc48f6942784fbc36c731e28e28838c5d"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C4/summary.json": [
+   46986,
+   1796109253000000000,
+   "125a99757187770d3f4d250d5956b3703bcb52927d08a4c16115dc92ec685343"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C4.log": [
+   39,
+   1796109253000000000,
+   "1696e7af30b6c600c157177201d117bf010b4ee86278880714298ab691f6333d"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C8/config.json": [
+   768,
+   1796109253000000000,
+   "2a7dda0f3d6cb81f91b7cd2b70b1c3061b86defa6c403d74378303ef07d03135"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C8/metrics.jsonl.gz": [
+   20844,
+   1796110019000000000,
+   "dcd967791aaee3fc2d342650936cfba3854b949d8283372fc72d7bce76e58b9f"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C8/requests.jsonl.gz": [
+   6385,
+   1796110017000000000,
+   "f9024236b71de2c34ab30445eec0a97a68a5b57f72c649bf69ffa26bece91e11"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C8/summary.json": [
+   46986,
+   1796110019000000000,
+   "9d66e978b523d242f281ccc8ff127a2835546397b8ee80fe6c6806724236c662"
+  ],
+  "run-20261201/sweep-B/B-measure-01/C8.log": [
+   39,
+   1796110019000000000,
+   "f63fd983cf5bffc3c2156305c6ced60d74ad8417b503057780d5d856f616df9d"
+  ],
+  "run-20261201/sweep-B/B-measure-01/host-samples.log.gz": [
+   24421,
+   1796110061000000000,
+   "e161bf0c21fc81f5131eec5faef12cd004a8757c257a784d2641e3da059d5c95"
+  ],
+  "run-20261201/sweep-B/B-measure-01/models-0.json": [
+   495,
+   1796107958000000000,
+   "ba283b8f9754a79d5349cda1d44c7cc6974c7e7709c1fa7bd514db3e18ff07b9"
+  ],
+  "run-20261201/sweep-B/B-measure-01/models-1.json": [
+   495,
+   1796107958000000000,
+   "95e0fcb583bf12331bf01e8152af04f5638c7399546eb3ea39f952dc037f3624"
+  ],
+  "run-20261201/sweep-B/B-measure-01/status.txt": [
+   324,
+   1796110019000000000,
+   "44368a306394075d428ca039ad0498871d51777597cb717d3ff1ab1594901aa9"
+  ],
+  "run-20261201/sweep-B/B-split-check/config.json": [
+   764,
+   1796107882000000000,
+   "d3264717bc8847f406e4de7b3f11985b5b2ca2e6c6cb614e745d85f38d209283"
+  ],
+  "run-20261201/sweep-B/B-split-check/metrics.jsonl.gz": [
+   2190,
+   1796107958000000000,
+   "224e9f972fdf0bc13686cb138b95474448ee545c86b1fb83eed04ec9a345757c"
+  ],
+  "run-20261201/sweep-B/B-split-check/requests.jsonl.gz": [
+   991,
+   1796107956000000000,
+   "2574f23efe1a59512c110e0e8e9d81113420b3043b643726379de130126bc83e"
+  ],
+  "run-20261201/sweep-B/B-split-check/summary.json": [
+   21103,
+   1796107958000000000,
+   "623d5e2ffd6cee3b92c0a6687060e80a4bd53b3c2f7103247811b33b101e18fb"
+  ],
+  "run-20261201/sweep-B/B-split-check.log": [
+   37,
+   1796107958000000000,
+   "485f53eaac1aa3e9c7bdda5c3b77eb1247fc9193746d0474c5d7ff51c16d4a9e"
+  ],
+  "run-20261201/sweep-B/C16-INCIDENT.md": [
+   4478,
+   1796110506359855295,
+   "fae74c574279dbfeab63b0d9a4f658a9cd55c8c5605eb9b43af8586012eb4f2d"
+  ],
+  "run-20261201/sweep-B/RESULT.md": [
+   2815,
+   1796110591111379683,
+   "9d2c8929a0379ca6eb5c93a66c3cbc81eb99b9439258b44bb169ddcdd1de3b14"
+  ],
+  "run-20261201/sweep-B/SHA256SUMS": [
+   4260,
+   1796110591113408013,
+   "722e1242bb9de609eb9b4f34175ddd4e7d1c1481a73ee558cfde0a882daa3878"
+  ],
+  "run-20261201/sweep-B/check-argv.json": [
+   391,
+   1796107882000000000,
+   "c5ed9750e16ea8d3c0d5429cf7ac6e7b6cccec8be1b8137ad7879b4faf8511d4"
+  ],
+  "run-20261201/sweep-B/driver-config.json": [
+   706,
+   1796107490000000000,
+   "6641ec92aa6247cd8ea3c2ce0de3f33b3c05e2d6573c4863b1f1646d1a89f7d2"
+  ],
+  "run-20261201/sweep-B/levels.csv": [
+   711,
+   1796110591111050267,
+   "280c8fc7abde977b183cd124f9295a21e46bcfd8c56ca5bc145c75980efd4450"
+  ],
+  "run-20261201/sweep-B/recover.py": [
+   4206,
+   1796107547707748802,
+   "20a9472f853a22498864f50cab9700b3b8c622b3177adc599eb67596c070d2f9"
+  ],
+  "run-20261201/sweep-B/remote-sha256.json": [
+   7274,
+   1796110436939648449,
+   "011e4321a702424f9eb62feecf224c86c616751d1256c4ba6527c71c63360bf1"
+  ],
+  "run-20261201/sweep-B/report.py": [
+   14668,
+   1796110576361171360,
+   "5c228eff76d3b7398faaaddd43c40806ca416804cfa847dce18d9e8b7f752c45"
+  ],
+  "run-20261201/sweep-B/resources.csv": [
+   2114,
+   1796110591111161808,
+   "ea1338b30d09761f70863b6361013b6ec942c49ec25d00e739a9bc6c5148b100"
+  ],
+  "run-20261201/sweep-B/rounds.csv": [
+   5028,
+   1796110591110925308,
+   "e3cfdd44a36dd8b8f2d8985e1d275322b454adfda016993fcfb677d596f0cdcc"
+  ],
+  "run-20261201/sweep-B/run_colocated_stage.sh": [
+   1944,
+   1796107490000000000,
+   "d3073bd31dae9c1fb64692662471ffe81dacfe975b0149f1ed622d9ba0a7ca3f"
+  ],
+  "run-20261201/sweep-B/stage.log": [
+   0,
+   1796107958000000000,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "run-20261201/sweep-B/start-formal.json": [
+   2297,
+   1796107958000000000,
+   "b34de46677e1514984856282dd07c1671d37a4607c175cd70e9bed2615128543"
+  ],
+  "run-20261202-dspark/EXPANDED-SPEC0-INCIDENT.md": [
+   1605,
+   1796175385255211264,
+   "80d74b813f8ef7cd14cb2010bfcf1c2ff587d071bdc3257b2f860ddf3c5bbbac"
+  ],
+  "run-20261202-dspark/GRAPH-ON-INCIDENT.md": [
+   3716,
+   1796174545024148627,
+   "6ad13e6647d78154730a5fed5f1495a5ff05dbefade78f799e2b4c9fd9effdc4"
+  ],
+  "run-20261202-dspark/PROTOCOL.md": [
+   4308,
+   1796179338087888766,
+   "63b135c78ac3e6f4c47a964debc57baf8d551a1761a4f76cd5fd7cbcc5d8250c"
+  ],
+  "run-20261202-dspark/RESULT.md": [
+   7634,
+   1796179563296646672,
+   "fc6516208f65cb69ae440408b0f758cbdaca8629a7354bab7af12296d2435d1b"
+  ],
+  "run-20261202-dspark/SHA256SUMS": [
+   53872,
+   1796179563474165691,
+   "3899f7b82315dfb27d6dcd2fc1d56823ff4c70cbfa7826d5a5024e4cbda8a95a"
+  ],
+  "run-20261202-dspark/a-final.json": [
+   18157,
+   1796179537594383962,
+   "a76f6a42f77d12163e8e32dc05bb5fc29784e71c78f8a314df4bfe855f696291"
+  ],
+  "run-20261202-dspark/a-restore-check/config.json": [
+   699,
+   1796179537642416902,
+   "f204eb57f3b43bdbdf9a89a59b46094d22a06a898a0f7bd6a9b666927ebc5ba7"
+  ],
+  "run-20261202-dspark/a-restore-check/metrics.jsonl": [
+   4286,
+   1796179537642792611,
+   "07facf9eaef5048af4267f098fc4166dc05e5c094ac5882e5a6adf959c9a7f14"
+  ],
+  "run-20261202-dspark/a-restore-check/requests.jsonl": [
+   835,
+   1796179537643501280,
+   "7a9773822e19600cff6b24be589ebbdab9048b16d78472aff171b931bc55cd65"
+  ],
+  "run-20261202-dspark/a-restore-check/summary.json": [
+   4457,
+   1796179537644184198,
+   "4f8ffe27d1db567ce52b2c72ed70a8660540d8a4bf3a9964a0e74f64f67ca47c"
+  ],
+  "run-20261202-dspark/a-restored.json": [
+   17905,
+   1796179537641035066,
+   "76c6b2adfa1ed37a9ad06bb720535627094a6fab2e9814e299d49fd26fbf47ab"
+  ],
+  "run-20261202-dspark/a-stopped.json": [
+   6829,
+   1796173690529415791,
+   "5267e3bcd0768e8f38976c465c92a3980f41cc384112660a817ebc819a65e773"
+  ],
+  "run-20261202-dspark/acl-graph-observation.patch": [
+   2606,
+   1796173180156489284,
+   "7aca8d772824fd0c6692316c2d7d1f19a3792fae24de8d50e5b900f439af0f26"
+  ],
+  "run-20261202-dspark/acl_graph.original.py": [
+   16962,
+   1796173132233920621,
+   "c8ab2fe6aaae034b03e9e34b9c07fd445046564acd5d45e2c24b5ea5232c5a74"
+  ],
+  "run-20261202-dspark/acl_graph.py": [
+   18258,
+   1796173180147839099,
+   "d3631fac78c533d6e990643b547aa6624e87c87d0872ed5275445e4623395457"
+  ],
+  "run-20261202-dspark/cache-update-source.txt": [
+   392,
+   1796179373421044204,
+   "2fc3f5c97800260fb020dae1d8332afc3e12a1a6da91b80ba074c9288e59d9ed"
+  ],
+  "run-20261202-dspark/client-counters.patch": [
+   1593,
+   1796173453844301481,
+   "8432e2d30ecdeb5c13cc63608488fb20fd1b1176dd1e103f255f176524fb7612"
+  ],
+  "run-20261202-dspark/colocated_load.py": [
+   29727,
+   1796173453839946014,
+   "9ca4382aeac059dd09d6e07bfe6ec85e315aaaff80a1bf5e460306e475f393ab"
+  ],
+  "run-20261202-dspark/deploy-expanded.py": [
+   14246,
+   1796179151339446760,
+   "df53051e8ba04f5b6bab416b998d3b54035b0182c7830386d725b26c99f52aa2"
+  ],
+  "run-20261202-dspark/deploy-graph-attempt.py": [
+   13901,
+   1796174516248266248,
+   "fee2fdbe6e2408d4b20a0ddc394a0e38c87f464c9ab3798baaabe2286f6e73fc"
+  ],
+  "run-20261202-dspark/deploy-narrow-initial.py": [
+   14755,
+   1796179151340359637,
+   "e85c62689374f3b0a03c08aeca3de46eba55d9f7de3a156e144cfe3ca8867dba"
+  ],
+  "run-20261202-dspark/deploy.py": [
+   14959,
+   1796175658629352261,
+   "eb9a6ef8b59ad81d1b134f9cd65bd5fee242cdcb516a170975312a1a0267d19a"
+  ],
+  "run-20261202-dspark/driver-config.json": [
+   835,
+   1796173180056841157,
+   "f805a81c7dbd80b6831e94a22e0399b95d8ca538de1e69ad5e22e130a3054fa0"
+  ],
+  "run-20261202-dspark/dsa-diagnostic.patch": [
+   1337,
+   1796173180059237537,
+   "237302b8bfd48f6ab2c880ffb0baf6c5dc33ff979e4efc0f44debf7b55f494f5"
+  ],
+  "run-20261202-dspark/experiment-expanded.py": [
+   14035,
+   1796179151341150514,
+   "02aa177901557e40f8dce3135ba0c97448bb3fe44d443a5aebb0b8cd3d34a566"
+  ],
+  "run-20261202-dspark/experiment-graph-attempt.py": [
+   13475,
+   1796174516249533793,
+   "6d6f7a3ba9c45c9c592270d36d175f0004948391deb4ae2a7cc0667e27465340"
+  ],
+  "run-20261202-dspark/experiment.py": [
+   14717,
+   1796175326988217874,
+   "e610c562ebf52160153f6124c187eb50b7d7d4cf22c9ab37ca613afee1223557"
+  ],
+  "run-20261202-dspark/incident_probe.py": [
+   1318,
+   1796174416316110680,
+   "00b0173c7cbef0c6ed22d09e12c276fae818115d8dcb6604cdf2a5237f7b8b31"
+  ],
+  "run-20261202-dspark/k5/asset-metadata-hashes.json": [
+   771,
+   1796174474797550939,
+   "ee119ff48663ba733e8f76871aab72b60f3e471670b4b449d272aab8c6cb1d1f"
+  ],
+  "run-20261202-dspark/k5/before-start-01.txt": [
+   7445,
+   1796174474798637149,
+   "3d67dd8da1b816433e00216bfc5a0d6771a3258a6b2d0ed6163d3b454dbd1783"
+  ],
+  "run-20261202-dspark/k5/before-start.txt": [
+   7445,
+   1796174474799503484,
+   "3a6838d68fbf8d0bcdfd74233caaf12962064a6d1aff6b1bc7a0ae9300a308e5"
+  ],
+  "run-20261202-dspark/k5/capture-lines.txt": [
+   2866,
+   1796174474800217402,
+   "6f89b3c236f3395a9c8176350e9b251e4f357db9a74cdb97032ba56f6cca8522"
+  ],
+  "run-20261202-dspark/k5/deployment/docs/evidence/ascend910c/vllm-reproduction/launch/runtime-map.json": [
+   20138,
+   1796174475981212809,
+   "e7747f10f0d7b30e3fd9a8129d301c04b6698ece724eda19529275e1c682beed"
+  ],
+  "run-20261202-dspark/k5/deployment/docs/evidence/ascend910c/vllm-reproduction/p0-asset-inventory/public/metadata/engram_int8/PARTS.sha256": [
+   2421,
+   1796174475983409397,
+   "baba958502a4a6dc96f2e2e391eab4bff9baed1ec9ccc796fa4fc1e2b54ced78"
+  ],
+  "run-20261202-dspark/k5/deployment/docs/evidence/ascend910c/vllm-reproduction/p0-asset-inventory/public/model-files.json": [
+   30378,
+   1796174475982404103,
+   "62e252b4a6d8eb23a89b0f2af65960d564711230bb1aba8b788e8936d5ed927c"
+  ],
+  "run-20261202-dspark/k5/deployment/scripts/vllm_ascend_repro/container_gate.py": [
+   6752,
+   1796174475984463899,
+   "233e00a11121c123f664124d1e175d6433188d2d2e453db7be4429e9d79757d3"
+  ],
+  "run-20261202-dspark/k5/deployment/scripts/vllm_ascend_repro/download_assets.py": [
+   12282,
+   1796174475985437401,
+   "32a59ee9f1a77d6680fd8d02c5c3df27de472c51984661692859729cc40e9d68"
+  ],
+  "run-20261202-dspark/k5/deployment/scripts/vllm_ascend_repro/launch.py": [
+   11366,
+   1796174475986467945,
+   "55f6dfaa467be07a29cbebb28d7453e7a61c272dd3a830af7096d63206199a78"
+  ],
+  "run-20261202-dspark/k5/deployment/scripts/vllm_ascend_repro/reassemble_engram.py": [
+   5379,
+   1796174476183921986,
+   "2424871224413ce712a60758d5fb75d9afb2dc829189cf476775a0a4bf53201f"
+  ],
+  "run-20261202-dspark/k5/driver.log": [
+   1256,
+   1796174474800914737,
+   "84b512d21b8fbc111a3daf9fb2ecbc3d441591e53028a2943c9e98a7a49d54ff"
+  ],
+  "run-20261202-dspark/k5/driver.pid": [
+   7,
+   1796174474801575864,
+   "1048c9ac876014fbe2228e8e95db263ad05b752ab2f8983903298cb62a41701a"
+  ],
+  "run-20261202-dspark/k5/engine.log.gz": [
+   90389,
+   1796174475298408495,
+   "1a5b4a5b934b87e7bfafea4ce28a3393d4775abdd517f440956e8a0830d81f7b"
+  ],
+  "run-20261202-dspark/k5/failure.txt": [
+   593,
+   1796174475299497247,
+   "07631d3a5db8e37a227646e6738459bc9f5f5409a77c980d0bc010552feca04b"
+  ],
+  "run-20261202-dspark/k5/incident-probe.log": [
+   245,
+   1796174475300129540,
+   "1da7678cb571e8de018947cac2ab34e0ce1e0f9ddacc65689c7c4b9656f2b560"
+  ],
+  "run-20261202-dspark/k5/kernel-journal-filtered.txt": [
+   0,
+   1796174505084609836,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "run-20261202-dspark/k5/launch-01-refusal.log": [
+   244,
+   1796174475300750291,
+   "1c98667da421db7e7090a2b4f7ecd9f82b7b5282479ffc203d8c259d3e340472"
+  ],
+  "run-20261202-dspark/k5/launch.log": [
+   100,
+   1796174475301399834,
+   "77c0fb0e77870f767de581cad36b724b966e9f21161ead67784bfcd2ec9bdba0"
+  ],
+  "run-20261202-dspark/k5/launcher-argv.json": [
+   1203,
+   1796174475302034877,
+   "fcf0a9ea49e5b2f7d6e240da7c520beb7b8ee15020ac57a6352841476587c8a8"
+  ],
+  "run-20261202-dspark/k5/live-source-sha256.txt": [
+   533,
+   1796174475302738795,
+   "517769c6b9d2ae5c9f2e5f2d654c2beaa17384a52e84602acfa6e630801dd38b"
+  ],
+  "run-20261202-dspark/k5/metrics-ready.txt": [
+   55885,
+   1796174475313065984,
+   "c8f86c2b9e351f8e0af982dc545b32b986f7f0b537866dbdfc132a3b2791c719"
+  ],
+  "run-20261202-dspark/k5/payload/acl_graph.py": [
+   18258,
+   1796174476185352906,
+   "d3631fac78c533d6e990643b547aa6624e87c87d0872ed5275445e4623395457"
+  ],
+  "run-20261202-dspark/k5/payload/patches/files/ascend_forward_context.py": [
+   17147,
+   1796174476186396783,
+   "eb8442f593c11d666743c18b0936e64a302e53b2d0972c691706b179efb3bdee"
+  ],
+  "run-20261202-dspark/k5/payload/patches/files/draft/dsa_v1.py": [
+   106842,
+   1796174476842073957,
+   "b7ace0e1b6f7fec381feedaafe14b1665fa63e61ebb61a1a88688a81c01d5a61"
+  ],
+  "run-20261202-dspark/k5/payload/patches/files/draft/dspark_proposer.py": [
+   52360,
+   1796174476843712169,
+   "9bcd0bd03545a7e1428135fd53cb7006d58b092126d56368c6e1a5a700303e11"
+  ],
+  "run-20261202-dspark/k5/payload/patches/files/draft/llm_base_proposer.py": [
+   185493,
+   1796174476940212831,
+   "ec7a7cd716b694fc4f1ab7e4721ee52120af9eb624fa52f96758c96a871fbda5"
+  ],
+  "run-20261202-dspark/k5/payload/patches/files/engram_gate.py": [
+   9931,
+   1796174476187211702,
+   "955e40b94e933aabddb37035ec295e701bdfe3c12fef586a6b7ba775a05e90a2"
+  ],
+  "run-20261202-dspark/k5/payload/patches/files/engram_hash.py": [
+   32728,
+   1796174476188214662,
+   "acf1aa4a9a75eef5ebe6dbf69bbeb8dd9195797c739ecc46751e3a79776ff4a8"
+  ],
+  "run-20261202-dspark/k5/payload/patches/files/engram_hbm.py": [
+   62121,
+   1796174476663086705,
+   "f8a762a93b932bbf655cc8edea20c637655d0579775f2aeceb5bdd6653401269"
+  ],
+  "run-20261202-dspark/k5/payload/patches/files/engram_jit_kernel.py": [
+   14709,
+   1796174476664499541,
+   "1394bbe7e9752a0bcf3cc177f3ff3baf10c9c1d6847569855f5d5ed5237f38cf"
+  ],
+  "run-20261202-dspark/k5/payload/patches/files/engram_plan_kernel.py": [
+   4954,
+   1796174476665564835,
+   "87fd738eeb8c69d363d01105de1bb7067acc714e8d8e98739f146b6c547e8117"
+  ],
+  "run-20261202-dspark/k5/payload/patches/files/model.py": [
+   78664,
+   1796174476725541045,
+   "dfbc3c0d3b0f9ce3349509de5dfb3799a47f834eec26a951769bf4a54e6c022b"
+  ],
+  "run-20261202-dspark/k5/payload/patches/files/rope_dsv4.py": [
+   16442,
+   1796174476726981131,
+   "25151bcf62e49e1c1db780718eb7c29322c51767bf15693b46fe7b34ed3ba981"
+  ],
+  "run-20261202-dspark/k5/payload/patches/files/token_dispatcher_moemask.py": [
+   35605,
+   1796174476728259717,
+   "37f96f834b98e257b5b82eaab607c451199b191c9c01078f61213c4e592fc9b8"
+  ],
+  "run-20261202-dspark/k5/payload/scripts/serve_v2.sh": [
+   13097,
+   1796174476941836001,
+   "814ef3abd53d7413653e2e2ac7c0b0bef83becff461996f93414de0a17106114"
+  ],
+  "run-20261202-dspark/k5/pilot/C1/config.json": [
+   865,
+   1796174477152614320,
+   "4b39eb2a76c9ef68320891432b268d558617a8272eae967bfcc1e8090f3b0132"
+  ],
+  "run-20261202-dspark/k5/pilot/C1/metrics.jsonl.gz": [
+   2478,
+   1796174477153166822,
+   "5a9977a878a104b545349c111dfdae8ce7ed171e7ce95edf2498ad06da8f3663"
+  ],
+  "run-20261202-dspark/k5/pilot/C1/paired-observations.json": [
+   1324,
+   1796174477153718948,
+   "804fcfae53b62eb8b390522eecc5d28b7f8a761729ed62d74066a9f1eb932564"
+  ],
+  "run-20261202-dspark/k5/pilot/C1/requests.jsonl": [
+   4556,
+   1796174477154324991,
+   "5f70ff9c1eac8b1e1c3f7cf97a91bd483eb01538cde73072625592d5840ca306"
+  ],
+  "run-20261202-dspark/k5/pilot/C1/summary.json": [
+   17307,
+   1796174477155045992,
+   "bf4374c44923e99d09c2aaf1cccb43f8c8665c7cbb37fb1ee2903095141f4450"
+  ],
+  "run-20261202-dspark/k5/pilot/C1-argv.json": [
+   576,
+   1796174476942864878,
+   "b290741923c3a2df7a4e55cb67a8280864e0d3ab49f777d689df6a2d0d64c6cd"
+  ],
+  "run-20261202-dspark/k5/pilot/C1-client.log": [
+   114,
+   1796174476943681922,
+   "c182693140211d2bd7c6eac2ecbc82f51f90c6bc903a04caf4a5fde46f2c1d72"
+  ],
+  "run-20261202-dspark/k5/pilot/C1-engine.log.gz": [
+   11986,
+   1796174476944598465,
+   "af97706c72c8a9427cc802a4f6aa2673ca6abd18e8e7beb48c88d721290045b0"
+  ],
+  "run-20261202-dspark/k5/pilot/C1-exit.json": [
+   140,
+   1796174476945652509,
+   "bfb49651f91f2aa9b46a8da614ae5310ce0496ea3991c346450ba208d2342fa6"
+  ],
+  "run-20261202-dspark/k5/pilot/C1-host.jsonl": [
+   39465,
+   1796174476946954845,
+   "11cfa2560da89e5826c25b496503ef0157a8d9acd6ed6ed6331e7a06bb8e3ba3"
+  ],
+  "run-20261202-dspark/k5/pilot/C1-ready.json": [
+   2065,
+   1796174476947886181,
+   "e9950b922aee1aa6312317cd6e1d679d1830b54644c5c97f3534239d9aa08a8f"
+  ],
+  "run-20261202-dspark/k5/pilot/C16/config.json": [
+   867,
+   1796174477155876494,
+   "1ffa03bae1cf98b9e9b08981db9134f60c06880f062b128ce000aa888c420e42"
+  ],
+  "run-20261202-dspark/k5/pilot/C16/metrics.jsonl.gz": [
+   3939,
+   1796174477156256703,
+   "4ff2cf1f44dce88e1d9eddb716b9b27841d8335486497a60f85d13c6cbbd4323"
+  ],
+  "run-20261202-dspark/k5/pilot/C16/paired-observations.json": [
+   1365,
+   1796174477156502954,
+   "89e6d8ef7da392ae6629e4b427a3dd1de04c3d3bdf21e59344ff9a61bcc7435c"
+  ],
+  "run-20261202-dspark/k5/pilot/C16/requests.jsonl": [
+   27353,
+   1796174477269748276,
+   "4807518bb818c5a0a3407aeffc6941c5eb4046d05d91a0d6358dc40c164e22b0"
+  ],
+  "run-20261202-dspark/k5/pilot/C16/summary.json": [
+   17374,
+   1796174477271131654,
+   "6861b890c1d6360439d0215cb71be060f730f172b9ab9e44668067e1ab5fe785"
+  ],
+  "run-20261202-dspark/k5/pilot/C16-argv.json": [
+   578,
+   1796174476948664349,
+   "c75835b748f1e238355bf51e9a2028c17b15c61b91e797143c1cf89a425d8ab1"
+  ],
+  "run-20261202-dspark/k5/pilot/C16-client.log": [
+   115,
+   1796174476949338684,
+   "798a3b92cf3eb2d9bdce96f8390aeda3da7551107dc40100e6835b86d08b8e17"
+  ],
+  "run-20261202-dspark/k5/pilot/C16-engine.log.gz": [
+   7402,
+   1796174476950221352,
+   "ac03aa2e0b8d02ad59efc3f11c7a9d14004d13099613c64befa9a0ef5feb3601"
+  ],
+  "run-20261202-dspark/k5/pilot/C16-exit.json": [
+   140,
+   1796174476951044729,
+   "291466e6ffe25cf73398fa8837ec162e27c398f238c55bb518c69310c9bf6b52"
+  ],
+  "run-20261202-dspark/k5/pilot/C16-host.jsonl": [
+   47358,
+   1796174476952109773,
+   "7d6b3944bea5aa427e676dda567f2ef24ce271b8305d859e13be036044439b9b"
+  ],
+  "run-20261202-dspark/k5/pilot/C16-ready.json": [
+   2073,
+   1796174476952914899,
+   "f9be574a61ee2d28a11a59a8b535e0a6fac9d3efacf9af3e5873cad72021d55a"
+  ],
+  "run-20261202-dspark/k5/pilot/C2/config.json": [
+   865,
+   1796174477271932364,
+   "6dcd439f2198448b891a1c68d75b34ce14d6d299cf4a5c1ac4a357ce8b65f51f"
+  ],
+  "run-20261202-dspark/k5/pilot/C2/metrics.jsonl.gz": [
+   2590,
+   1796174477272575573,
+   "99dd965bdf798ca32cbe0e13bb9435d1e3b768c3c1bf0032468e530c31853477"
+  ],
+  "run-20261202-dspark/k5/pilot/C2/paired-observations.json": [
+   1401,
+   1796174477272910782,
+   "3b3eb1aa3cd82afe6798bf43fb89cee94f20106a79aea340bdd042ecc9de99f6"
+  ],
+  "run-20261202-dspark/k5/pilot/C2/requests.jsonl": [
+   5387,
+   1796174477273291866,
+   "aae2d4e8b540426c54bd8a10327d18bdcefe32f5d7ef4ba015c31e8d39a9ada3"
+  ],
+  "run-20261202-dspark/k5/pilot/C2/summary.json": [
+   17353,
+   1796174477273816743,
+   "62d9ed3d52202c158506871b265e8d91426701bf26b3b2db9c090d11bb52d940"
+  ],
+  "run-20261202-dspark/k5/pilot/C2-argv.json": [
+   576,
+   1796174476953509859,
+   "1efc611118c7008b9604aa0b2674be205d59c8d6077c4277b7f821e1bd4b357e"
+  ],
+  "run-20261202-dspark/k5/pilot/C2-client.log": [
+   114,
+   1796174476954142985,
+   "b950ae7858ef7ed01d31325d7dad364047b2cef86e7baa99a5b9858f38b7b1b3"
+  ],
+  "run-20261202-dspark/k5/pilot/C2-engine.log.gz": [
+   10106,
+   1796174476954801320,
+   "7cdf9a9043f43efb12102b3081e746a98f72d2e3e1263b123ce304b0526be628"
+  ],
+  "run-20261202-dspark/k5/pilot/C2-exit.json": [
+   140,
+   1796174476955364363,
+   "26141e32cbfe6aa11093c0d2bc472b4a3ca874cf358e534dab9c26f1a9b4095e"
+  ],
+  "run-20261202-dspark/k5/pilot/C2-host.jsonl": [
+   31572,
+   1796174477129571980,
+   "44f49d1d8ed03860fa34a661c3df363f6e24043cb5f8d7c2a4031ff825333fd8"
+  ],
+  "run-20261202-dspark/k5/pilot/C2-ready.json": [
+   2071,
+   1796174477130800775,
+   "b6d804599c08541a566c0e7f7bc6ab361d98091ea0b670ffdcf064ebb7ffe393"
+  ],
+  "run-20261202-dspark/k5/pilot/C32/config.json": [
+   867,
+   1796174477274357202,
+   "f3567178c96dc422ebf16e09636547f33554bde709253b0af74ec6aeee534c74"
+  ],
+  "run-20261202-dspark/k5/pilot/C32/metrics.jsonl.gz": [
+   6295,
+   1796174477274893995,
+   "69e8f571fe254eddcd3cfc892b9f40bd64f6423cff68bfca8fc76acc30f7fb4d"
+  ],
+  "run-20261202-dspark/k5/pilot/C32/paired-observations.json": [
+   1373,
+   1796174477276089081,
+   "a6a04467f6adf1cef22444d2b939e125206660eec070fa6f97acb93125f6d718"
+  ],
+  "run-20261202-dspark/k5/pilot/C32/requests.jsonl": [
+   53917,
+   1796174477277343583,
+   "3433c9b9a371da4ea650df746133f5eb278877e9d1bde79cd09ea534ff6b72ad"
+  ],
+  "run-20261202-dspark/k5/pilot/C32/summary.json": [
+   17393,
+   1796174477278158419,
+   "9ff592ed24f0929877bb53dabd4e30fb974611b59a79e8bfd2a714c817b54b01"
+  ],
+  "run-20261202-dspark/k5/pilot/C32-argv.json": [
+   578,
+   1796174477131645485,
+   "fd040639054815855c770a68cf521f774411d0bc36df005ba80ba5dc59fb927b"
+  ],
+  "run-20261202-dspark/k5/pilot/C32-client.log": [
+   115,
+   1796174477132373444,
+   "a2468515e31762d5d92177ada22309302171b665b65d18dcd77ab25d0fc29846"
+  ],
+  "run-20261202-dspark/k5/pilot/C32-engine.log.gz": [
+   11968,
+   1796174477133294988,
+   "9874615bbef343ecec66e3ccd1c23c94b0e9e17b119d4a386022b6f25b95e5f0"
+  ],
+  "run-20261202-dspark/k5/pilot/C32-exit.json": [
+   140,
+   1796174477134305198,
+   "efaa6de2e93594f9358de82ec21248b69f3aef7c61eb222409305d6bc269667c"
+  ],
+  "run-20261202-dspark/k5/pilot/C32-host.jsonl": [
+   86823,
+   1796174477136028619,
+   "70dd4d317001cb1e6a9b264e4961029622a5f51794c257a4bd932c49382dc9d2"
+  ],
+  "run-20261202-dspark/k5/pilot/C32-ready.json": [
+   2073,
+   1796174477136795245,
+   "deddc8dc89ea0c591b4abd138079ae3028aa05429a2ab38f66b4ceeb799ffe08"
+  ],
+  "run-20261202-dspark/k5/pilot/C4/config.json": [
+   865,
+   1796174477278829087,
+   "76dc7d30fd9f479c8ea55a749c1c0bcb05920baa26ce69da81ed2e664cbb1a46"
+  ],
+  "run-20261202-dspark/k5/pilot/C4/metrics.jsonl.gz": [
+   2653,
+   1796174477279407213,
+   "dc864eec7ce553feb424606b4a1aa5e3e5d0745c66773f4e90f966cfe342742d"
+  ],
+  "run-20261202-dspark/k5/pilot/C4/paired-observations.json": [
+   1362,
+   1796174477280000256,
+   "42bd11c29dff06b2148099645a820d92314b42422e75c3a2666ee1422f76034d"
+  ],
+  "run-20261202-dspark/k5/pilot/C4/requests.jsonl": [
+   9940,
+   1796174477280690299,
+   "3782e3389efd331c3190749d96745948c0746052baf34644ceb99126b2756e58"
+  ],
+  "run-20261202-dspark/k5/pilot/C4/summary.json": [
+   17359,
+   1796174477281587134,
+   "b46f73528b777a3f986f906e75219ee8a7c523488977ee1c7aaa0bd69cf53ad2"
+  ],
+  "run-20261202-dspark/k5/pilot/C4-argv.json": [
+   576,
+   1796174477137679914,
+   "96a98c511b4ddab9f7b231d0f8eafc85d6cd5c4083dc5219b5cbc650d9811982"
+  ],
+  "run-20261202-dspark/k5/pilot/C4-client.log": [
+   114,
+   1796174477138782166,
+   "78fa09f233a1fc6d4eb4b13d1dc027b2706dd70c82a81b1709eea52bf72b2d2a"
+  ],
+  "run-20261202-dspark/k5/pilot/C4-engine.log.gz": [
+   10287,
+   1796174477139971086,
+   "6af7950b841a13dc8f9aaf7e17e7e4dd7f75ec10aa1b0c7d07370c65cedb91aa"
+  ],
+  "run-20261202-dspark/k5/pilot/C4-exit.json": [
+   140,
+   1796174477140759212,
+   "75b3efe96df08225b732843dda723cf7ce154dce0718d7848a7f653d7b8be0e6"
+  ],
+  "run-20261202-dspark/k5/pilot/C4-host.jsonl": [
+   31572,
+   1796174477142057798,
+   "85433d193c2ea1f936560ebe8dfe0eed4e3cb8b22d2b087a9e37e66b1813b445"
+  ],
+  "run-20261202-dspark/k5/pilot/C4-ready.json": [
+   2071,
+   1796174477143058467,
+   "090ab049d244ab065ab8224ee7fdf480d83692af90261dee8c3a2be3eae1a468"
+  ],
+  "run-20261202-dspark/k5/pilot/C64/config.json": [
+   867,
+   1796174477282338136,
+   "78f86ace7f150213a5a8559e40ae06b807a742dffdbc6734d257bd6d776663be"
+  ],
+  "run-20261202-dspark/k5/pilot/C64/metrics.jsonl.gz": [
+   765,
+   1796174477282907179,
+   "aa901433f6111cf1e2d9920f52aceb05d112a0d5eef5139437e2a1aaeb3e49a6"
+  ],
+  "run-20261202-dspark/k5/pilot/C64/requests.jsonl": [
+   436,
+   1796174477349585569,
+   "e2038bdac3e137cf79955a16c4f5cbf83a30c9395e3eec77bc5d888e57a2d6f0"
+  ],
+  "run-20261202-dspark/k5/pilot/C64/summary.json": [
+   6333,
+   1796174477351256698,
+   "ccae446974cdd417bb1be544010ed2b2b8c69d6a1dd96b28df066713b1dbc279"
+  ],
+  "run-20261202-dspark/k5/pilot/C64-argv.json": [
+   578,
+   1796174477143857927,
+   "98770c392f3dd88c135fe86ddd597d1ec335bd5744106ed9ab4f5e7e34dcae4f"
+  ],
+  "run-20261202-dspark/k5/pilot/C64-client.log": [
+   117,
+   1796174477144573095,
+   "d4c4f808f39febc3f199742322674c215ad2bee7a08afbfa38affac73f5a034c"
+  ],
+  "run-20261202-dspark/k5/pilot/C64-engine.log.gz": [
+   5021,
+   1796174477145273222,
+   "3db0aabed0332b38ecd8aac81c5ac727e1ddc1a382f0ee97f8a5130b7246bf14"
+  ],
+  "run-20261202-dspark/k5/pilot/C64-exit.json": [
+   140,
+   1796174477146121973,
+   "98f91a215761b7a87851f406ae050e71724575bb9eaaed2671130cddb304ec73"
+  ],
+  "run-20261202-dspark/k5/pilot/C64-host.jsonl": [
+   15786,
+   1796174477147036142,
+   "3307b19b832564edd36adb0e8cc1a4072c34f15cb36b33754d1889b56b3d534b"
+  ],
+  "run-20261202-dspark/k5/pilot/C64-ready.json": [
+   2073,
+   1796174477147774310,
+   "cacbe096a83903cb760f8dfbda323440b87662a8b3f670d414853a12806072b5"
+  ],
+  "run-20261202-dspark/k5/pilot/C8/config.json": [
+   865,
+   1796174477352098158,
+   "10591481a21c2dddb810332319003e0d32ecb2215afee7d36f0ab46138df190d"
+  ],
+  "run-20261202-dspark/k5/pilot/C8/metrics.jsonl.gz": [
+   2688,
+   1796174477352753659,
+   "ac2a5d41f464eb9caf79db881faa6b4d69677627e32c56fd4d2bac6b014e07fd"
+  ],
+  "run-20261202-dspark/k5/pilot/C8/paired-observations.json": [
+   1360,
+   1796174477353261702,
+   "0db55adbbb71b28533495577e42f0ab021cf53893163f3c36d18efb7b160ca19"
+  ],
+  "run-20261202-dspark/k5/pilot/C8/requests.jsonl": [
+   14088,
+   1796174477353982245,
+   "f54c7edf8ac308a980e9f712058a2ad519418cb344d04bcc16010a0e6fe7a9bc"
+  ],
+  "run-20261202-dspark/k5/pilot/C8/summary.json": [
+   17359,
+   1796174477365658020,
+   "e4546441171434ad745f5c0038fb0c268fe497a345968899bf218fd3e4718373"
+  ],
+  "run-20261202-dspark/k5/pilot/C8-argv.json": [
+   576,
+   1796174477148497103,
+   "c485ff844155583ea3d65047dd8540c87f6125c1cecf19fd333acab914cca59d"
+  ],
+  "run-20261202-dspark/k5/pilot/C8-client.log": [
+   114,
+   1796174477149145897,
+   "40d50c2f6a83ccf8ce5d308eef98bd2a9b27026c59a196e152f8c68c1db1deb9"
+  ],
+  "run-20261202-dspark/k5/pilot/C8-engine.log.gz": [
+   9252,
+   1796174477149822690,
+   "ec87787d6ee5a82aaf7b268979d72d226906fc22811a09d7f3254bd6d475a3ef"
+  ],
+  "run-20261202-dspark/k5/pilot/C8-exit.json": [
+   140,
+   1796174477150342066,
+   "672ad6251e591e272053a5c9c7a756d72ee4609eacc523bce23a1b69f3a89ecb"
+  ],
+  "run-20261202-dspark/k5/pilot/C8-host.jsonl": [
+   31572,
+   1796174477151184276,
+   "058d716716a9ccac35243fdeac7af803f33fac029973ead7da2ce1610f15f997"
+  ],
+  "run-20261202-dspark/k5/pilot/C8-ready.json": [
+   2073,
+   1796174477151930486,
+   "cb25c13590ce64331c4216ec67a9b7806a98a359815260d5af8d23b5e75c8a65"
+  ],
+  "run-20261202-dspark/k5/post-failure-idle.json": [
+   2073,
+   1796174475314186194,
+   "f1cde31f6fbac0418f8c2c3560f896e4d6baca5b9bc7ff7f13e3387c277755fa"
+  ],
+  "run-20261202-dspark/k5/post-failure-metrics.txt": [
+   57796,
+   1796174475420091001,
+   "bff845a4adf8afb376c6deb5003b35f09e812b5479dfd0d2f38c434976b94a01"
+  ],
+  "run-20261202-dspark/k5/post-stop-npu.txt": [
+   7227,
+   1796174475421345712,
+   "0774b2b63a31526d015e6b7f26a67067d084c0596162f4240f4c45c2f7294317"
+  ],
+  "run-20261202-dspark/k5/post-stop.json": [
+   7878,
+   1796174475972980875,
+   "4240f2061ea83ee5e4e8af19ecdd31290fd225137d7ac5a36fa5f15c951c609d"
+  ],
+  "run-20261202-dspark/k5/pre-stop.json": [
+   7873,
+   1796174475974064086,
+   "89c1aacfcfa3db4e1ceddf6d25aedac5fea14e8f56c74d2bec21915a674b4d0d"
+  ],
+  "run-20261202-dspark/k5/ready-npu.txt": [
+   7623,
+   1796174475974609503,
+   "0c73fe45f6d1075e4e9823e24ef25c624cc9ad807ef5dfedbf025da1b12edee1"
+  ],
+  "run-20261202-dspark/k5/ready.json": [
+   9451,
+   1796174475975278171,
+   "75b15a9609dc1f83cbe53471d588cf06b973507890852fa87547d4f42ed2a905"
+  ],
+  "run-20261202-dspark/k5/runtime/container.cid": [
+   65,
+   1796174477366504480,
+   "512367d7dd37cbedac43031700ecbd9628292b02da68b69932c95716b17aa4bf"
+  ],
+  "run-20261202-dspark/k5/runtime/inspect.json": [
+   25602,
+   1796174477367424398,
+   "03353420b08a7bdf71d991247c9d967ff97002113655644e91f05b990b2ca70d"
+  ],
+  "run-20261202-dspark/k5/runtime-map.json": [
+   20138,
+   1796174475976537257,
+   "e7747f10f0d7b30e3fd9a8129d301c04b6698ece724eda19529275e1c682beed"
+  ],
+  "run-20261202-dspark/k5/runtime-report.json": [
+   14047,
+   1796174475977750552,
+   "5b0354ae196bd5301e3b8201fda4ddebaafb9893d74cf52f45ab19cb3bb74f93"
+  ],
+  "run-20261202-dspark/k5/runtime-versions.txt": [
+   215,
+   1796174475978641679,
+   "0caf27077af498ccd457acbc40f19d0948b60e29757a3ad7685f62eb8cdf7d45"
+  ],
+  "run-20261202-dspark/k5/startup-engine.log.gz": [
+   28866,
+   1796174475979889431,
+   "5122f86ef9623b89f4dfc1063970ab68b50e0d81cb8de4a452b1187cbfa087c0"
+  ],
+  "run-20261202-dspark/k5-eager/asset-metadata-hashes.json": [
+   771,
+   1796178362192723531,
+   "ee119ff48663ba733e8f76871aab72b60f3e471670b4b449d272aab8c6cb1d1f"
+  ],
+  "run-20261202-dspark/k5-eager/deployment/docs/evidence/ascend910c/vllm-reproduction/launch/runtime-map.json": [
+   20144,
+   1796178362373545308,
+   "e27d8b8ab3f38f33a950f43d43605e7b57504e83da912ee3cab10d482c4cb6c7"
+  ],
+  "run-20261202-dspark/k5-eager/deployment/docs/evidence/ascend910c/vllm-reproduction/p0-asset-inventory/public/metadata/engram_int8/PARTS.sha256": [
+   2421,
+   1796178362533955040,
+   "baba958502a4a6dc96f2e2e391eab4bff9baed1ec9ccc796fa4fc1e2b54ced78"
+  ],
+  "run-20261202-dspark/k5-eager/deployment/docs/evidence/ascend910c/vllm-reproduction/p0-asset-inventory/public/model-files.json": [
+   30378,
+   1796178362432049396,
+   "62e252b4a6d8eb23a89b0f2af65960d564711230bb1aba8b788e8936d5ed927c"
+  ],
+  "run-20261202-dspark/k5-eager/deployment/scripts/vllm_ascend_repro/container_gate.py": [
+   6752,
+   1796178362535645794,
+   "233e00a11121c123f664124d1e175d6433188d2d2e453db7be4429e9d79757d3"
+  ],
+  "run-20261202-dspark/k5-eager/deployment/scripts/vllm_ascend_repro/download_assets.py": [
+   12282,
+   1796178362537022630,
+   "32a59ee9f1a77d6680fd8d02c5c3df27de472c51984661692859729cc40e9d68"
+  ],
+  "run-20261202-dspark/k5-eager/deployment/scripts/vllm_ascend_repro/launch.py": [
+   11366,
+   1796178362538075132,
+   "55f6dfaa467be07a29cbebb28d7453e7a61c272dd3a830af7096d63206199a78"
+  ],
+  "run-20261202-dspark/k5-eager/deployment/scripts/vllm_ascend_repro/reassemble_engram.py": [
+   5379,
+   1796178362579840559,
+   "2424871224413ce712a60758d5fb75d9afb2dc829189cf476775a0a4bf53201f"
+  ],
+  "run-20261202-dspark/k5-eager/launcher-argv.json": [
+   1239,
+   1796178362193251949,
+   "c58060e04c147d50f510463f805b2ff439f3ca64e3ccc3da6a51d069707a82dc"
+  ],
+  "run-20261202-dspark/k5-eager/payload/acl_graph.py": [
+   18258,
+   1796178362580802894,
+   "d3631fac78c533d6e990643b547aa6624e87c87d0872ed5275445e4623395457"
+  ],
+  "run-20261202-dspark/k5-eager/payload/patches/files/ascend_forward_context.py": [
+   17147,
+   1796178362630183671,
+   "eb8442f593c11d666743c18b0936e64a302e53b2d0972c691706b179efb3bdee"
+  ],
+  "run-20261202-dspark/k5-eager/payload/patches/files/draft/dsa_v1.py": [
+   106842,
+   1796178362960841740,
+   "b7ace0e1b6f7fec381feedaafe14b1665fa63e61ebb61a1a88688a81c01d5a61"
+  ],
+  "run-20261202-dspark/k5-eager/payload/patches/files/draft/dspark_proposer.py": [
+   52360,
+   1796178362980626201,
+   "9bcd0bd03545a7e1428135fd53cb7006d58b092126d56368c6e1a5a700303e11"
+  ],
+  "run-20261202-dspark/k5-eager/payload/patches/files/draft/llm_base_proposer.py": [
+   185493,
+   1796178363240053529,
+   "ec7a7cd716b694fc4f1ab7e4721ee52120af9eb624fa52f96758c96a871fbda5"
+  ],
+  "run-20261202-dspark/k5-eager/payload/patches/files/engram_gate.py": [
+   9931,
+   1796178362631520424,
+   "955e40b94e933aabddb37035ec295e701bdfe3c12fef586a6b7ba775a05e90a2"
+  ],
+  "run-20261202-dspark/k5-eager/payload/patches/files/engram_hash.py": [
+   32728,
+   1796178362671727347,
+   "acf1aa4a9a75eef5ebe6dbf69bbeb8dd9195797c739ecc46751e3a79776ff4a8"
+  ],
+  "run-20261202-dspark/k5-eager/payload/patches/files/engram_hbm.py": [
+   62121,
+   1796178362750978023,
+   "f8a762a93b932bbf655cc8edea20c637655d0579775f2aeceb5bdd6653401269"
+  ],
+  "run-20261202-dspark/k5-eager/payload/patches/files/engram_jit_kernel.py": [
+   14709,
+   1796178362774900951,
+   "1394bbe7e9752a0bcf3cc177f3ff3baf10c9c1d6847569855f5d5ed5237f38cf"
+  ],
+  "run-20261202-dspark/k5-eager/payload/patches/files/engram_plan_kernel.py": [
+   4954,
+   1796178362776013121,
+   "87fd738eeb8c69d363d01105de1bb7067acc714e8d8e98739f146b6c547e8117"
+  ],
+  "run-20261202-dspark/k5-eager/payload/patches/files/model.py": [
+   78664,
+   1796178362856862259,
+   "dfbc3c0d3b0f9ce3349509de5dfb3799a47f834eec26a951769bf4a54e6c022b"
+  ],
+  "run-20261202-dspark/k5-eager/payload/patches/files/rope_dsv4.py": [
+   16442,
+   1796178362858128637,
+   "25151bcf62e49e1c1db780718eb7c29322c51767bf15693b46fe7b34ed3ba981"
+  ],
+  "run-20261202-dspark/k5-eager/payload/patches/files/token_dispatcher_moemask.py": [
+   35605,
+   1796178362884749696,
+   "37f96f834b98e257b5b82eaab607c451199b191c9c01078f61213c4e592fc9b8"
+  ],
+  "run-20261202-dspark/k5-eager/payload/scripts/serve_v2.sh": [
+   13097,
+   1796178363241376157,
+   "814ef3abd53d7413653e2e2ac7c0b0bef83becff461996f93414de0a17106114"
+  ],
+  "run-20261202-dspark/k5-eager/runtime-map.json": [
+   20144,
+   1796178362193779450,
+   "e27d8b8ab3f38f33a950f43d43605e7b57504e83da912ee3cab10d482c4cb6c7"
+  ],
+  "run-20261202-dspark/k5-eager/runtime-report.json": [
+   14047,
+   1796178362371959679,
+   "747de20d8f60f2d1f2432c78249a7161533fcb5ce3cd7bc98f48610c90bb4387"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/asset-metadata-hashes.json": [
+   771,
+   1796178363257964110,
+   "ee119ff48663ba733e8f76871aab72b60f3e471670b4b449d272aab8c6cb1d1f"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/before-start.txt": [
+   7445,
+   1796178363259013071,
+   "fec7f8b7e81a59de150ef00785131baeb011203382525f10d219cf5814c870f9"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/deployment/docs/evidence/ascend910c/vllm-reproduction/launch/runtime-map.json": [
+   20106,
+   1796178363786228869,
+   "d6c8d45bb42e124cfbcf8535c4acedb8a1e9dd48dfdbada1c39eb8fc6900d014"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/deployment/docs/evidence/ascend910c/vllm-reproduction/p0-asset-inventory/public/metadata/engram_int8/PARTS.sha256": [
+   2421,
+   1796178363788149957,
+   "baba958502a4a6dc96f2e2e391eab4bff9baed1ec9ccc796fa4fc1e2b54ced78"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/deployment/docs/evidence/ascend910c/vllm-reproduction/p0-asset-inventory/public/model-files.json": [
+   30378,
+   1796178363787360622,
+   "62e252b4a6d8eb23a89b0f2af65960d564711230bb1aba8b788e8936d5ed927c"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/deployment/scripts/vllm_ascend_repro/container_gate.py": [
+   6752,
+   1796178363789030542,
+   "233e00a11121c123f664124d1e175d6433188d2d2e453db7be4429e9d79757d3"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/deployment/scripts/vllm_ascend_repro/download_assets.py": [
+   12282,
+   1796178363790019044,
+   "32a59ee9f1a77d6680fd8d02c5c3df27de472c51984661692859729cc40e9d68"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/deployment/scripts/vllm_ascend_repro/launch.py": [
+   11366,
+   1796178363791135130,
+   "55f6dfaa467be07a29cbebb28d7453e7a61c272dd3a830af7096d63206199a78"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/deployment/scripts/vllm_ascend_repro/reassemble_engram.py": [
+   5379,
+   1796178363808752419,
+   "2424871224413ce712a60758d5fb75d9afb2dc829189cf476775a0a4bf53201f"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/driver.log": [
+   0,
+   1796178363259643197,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/driver.pid": [
+   7,
+   1796178363260236824,
+   "603b022233a3b30b732ccf8dc9c5ce03959dce3ef2e8c71ffa8f3117ccfb52e1"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/engine.log.gz": [
+   17580,
+   1796178363261544702,
+   "f21710f8bb3fa2ebc53b9102c98a16088b33d12083079b1b33bcb0ca790b3913"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/launch.log": [
+   100,
+   1796178363262546579,
+   "7277d14b4c7dc1daa52ed580ba9b42eba3d8ae19c93a0584e717fdaaced199ba"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/launcher-argv.json": [
+   1281,
+   1796178363263460873,
+   "4f8dad95b16c6425cfc7e09a43763eb9b583969f79fc5ab5c4cdbe2be69c9720"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/operator-note.txt": [
+   95,
+   1796178363264406875,
+   "5574245a12821e992b85c838cb67f21b26406c582af352ec9523237e381b6ac8"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/payload/acl_graph.py": [
+   18258,
+   1796178363809997130,
+   "d3631fac78c533d6e990643b547aa6624e87c87d0872ed5275445e4623395457"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/payload/patches/files/ascend_forward_context.py": [
+   17147,
+   1796178363843490872,
+   "eb8442f593c11d666743c18b0936e64a302e53b2d0972c691706b179efb3bdee"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/payload/patches/files/draft/dsa_v1.py": [
+   106842,
+   1796178364382563404,
+   "b7ace0e1b6f7fec381feedaafe14b1665fa63e61ebb61a1a88688a81c01d5a61"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/payload/patches/files/draft/dspark_proposer.py": [
+   52360,
+   1796178364383145739,
+   "9bcd0bd03545a7e1428135fd53cb7006d58b092126d56368c6e1a5a700303e11"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/payload/patches/files/draft/llm_base_proposer.py": [
+   185493,
+   1796178364385343786,
+   "ec7a7cd716b694fc4f1ab7e4721ee52120af9eb624fa52f96758c96a871fbda5"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/payload/patches/files/engram_gate.py": [
+   9931,
+   1796178363844608541,
+   "955e40b94e933aabddb37035ec295e701bdfe3c12fef586a6b7ba775a05e90a2"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/payload/patches/files/engram_hash.py": [
+   32728,
+   1796178363894208610,
+   "acf1aa4a9a75eef5ebe6dbf69bbeb8dd9195797c739ecc46751e3a79776ff4a8"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/payload/patches/files/engram_hbm.py": [
+   62121,
+   1796178363999581428,
+   "f8a762a93b932bbf655cc8edea20c637655d0579775f2aeceb5bdd6653401269"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/payload/patches/files/engram_jit_kernel.py": [
+   14709,
+   1796178364014068502,
+   "1394bbe7e9752a0bcf3cc177f3ff3baf10c9c1d6847569855f5d5ed5237f38cf"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/payload/patches/files/engram_plan_kernel.py": [
+   4954,
+   1796178364015053670,
+   "87fd738eeb8c69d363d01105de1bb7067acc714e8d8e98739f146b6c547e8117"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/payload/patches/files/model.py": [
+   78664,
+   1796178364080451066,
+   "dfbc3c0d3b0f9ce3349509de5dfb3799a47f834eec26a951769bf4a54e6c022b"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/payload/patches/files/rope_dsv4.py": [
+   16442,
+   1796178364344092069,
+   "25151bcf62e49e1c1db780718eb7c29322c51767bf15693b46fe7b34ed3ba981"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/payload/patches/files/token_dispatcher_moemask.py": [
+   35605,
+   1796178364344439403,
+   "37f96f834b98e257b5b82eaab607c451199b191c9c01078f61213c4e592fc9b8"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/payload/scripts/serve_v2.sh": [
+   13097,
+   1796178364385658495,
+   "814ef3abd53d7413653e2e2ac7c0b0bef83becff461996f93414de0a17106114"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/post-stop-npu.txt": [
+   7227,
+   1796178363638156039,
+   "cd2beef6412cde1695e10e266fa561e1bd4d5e254b236560c6b6b5a2687c1411"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/post-stop.json": [
+   8107,
+   1796178363638863124,
+   "5bfd0bb75af7d02d8af7ccbca4e7a8694e67c6b8ae09df1f2f0ab48411b46c9b"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/pre-stop.json": [
+   8100,
+   1796178363639379292,
+   "97671ab0665fadc6505bb6853d6b3324005d0b9b1aac320992824e4d4b55a317"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/runtime/container.cid": [
+   65,
+   1796178364385901329,
+   "f14fb88531035e9a2659ec64c480498c668002376e79093d8ee137a56b0a73ce"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/runtime/inspect.json": [
+   26034,
+   1796178364386241788,
+   "e16dea458e9f6b2b40e2035815de5a9c6e6ad4d42e89c096c3a5a1fe92cc29b9"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/runtime-map.json": [
+   20106,
+   1796178363640045669,
+   "d6c8d45bb42e124cfbcf8535c4acedb8a1e9dd48dfdbada1c39eb8fc6900d014"
+  ],
+  "run-20261202-dspark/k5-eager-narrow/runtime-report.json": [
+   14047,
+   1796178363784877158,
+   "e9968b93eb30401a49a5e20df393a50bdf559137c2eae0d677861a4aebb62a9f"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/asset-metadata-hashes.json": [
+   771,
+   1796178362752296693,
+   "ee119ff48663ba733e8f76871aab72b60f3e471670b4b449d272aab8c6cb1d1f"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/before-start.txt": [
+   7445,
+   1796178362754074155,
+   "e4228f87787c002b1982394532036420593e0ff1fd4a0470f5c0dda0ef764b70"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/capture-lines.txt": [
+   238,
+   1796178362755552450,
+   "c87242e9b4cbf2fb9927f7bb1e5ba170bc41ad53aca49d958d913b79727001a1"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/deployment/docs/evidence/ascend910c/vllm-reproduction/launch/runtime-map.json": [
+   20142,
+   1796178363627345640,
+   "676202a67905b2d7303a4238da816d84d2e38bd45cfcea2dfce8834c978fe9ac"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/deployment/docs/evidence/ascend910c/vllm-reproduction/p0-asset-inventory/public/metadata/engram_int8/PARTS.sha256": [
+   2421,
+   1796178363631532691,
+   "baba958502a4a6dc96f2e2e391eab4bff9baed1ec9ccc796fa4fc1e2b54ced78"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/deployment/docs/evidence/ascend910c/vllm-reproduction/p0-asset-inventory/public/model-files.json": [
+   30378,
+   1796178363629811521,
+   "62e252b4a6d8eb23a89b0f2af65960d564711230bb1aba8b788e8936d5ed927c"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/deployment/scripts/vllm_ascend_repro/container_gate.py": [
+   6752,
+   1796178363632876861,
+   "233e00a11121c123f664124d1e175d6433188d2d2e453db7be4429e9d79757d3"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/deployment/scripts/vllm_ascend_repro/download_assets.py": [
+   12282,
+   1796178363634608657,
+   "32a59ee9f1a77d6680fd8d02c5c3df27de472c51984661692859729cc40e9d68"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/deployment/scripts/vllm_ascend_repro/launch.py": [
+   11366,
+   1796178363635811701,
+   "55f6dfaa467be07a29cbebb28d7453e7a61c272dd3a830af7096d63206199a78"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/deployment/scripts/vllm_ascend_repro/reassemble_engram.py": [
+   5379,
+   1796178363637202871,
+   "2424871224413ce712a60758d5fb75d9afb2dc829189cf476775a0a4bf53201f"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/driver.log": [
+   1412,
+   1796178362757036578,
+   "d907882bb57cba86dcf15f2d463a39b0725e210833301656a089d6132e606bcb"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/driver.pid": [
+   7,
+   1796178362758457832,
+   "99ef48bc9b7c3a500a0e66b29b222118cb9330168e306708cfd5089b4df829c3"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/end-idle.json": [
+   2113,
+   1796178362759454125,
+   "d05e547f99c8add383da39c822a467bfe9597146f6ac9063b1b4de9fa0463a5b"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/engine.log.gz": [
+   228744,
+   1796178363462202148,
+   "bd32870f0b39e3a4488eef4df69cb84c8f323208d8677b21ced1efb5f677d29e"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/launch.log": [
+   100,
+   1796178363463790234,
+   "6a1ee313cb604fd32379447df8fd2b202aa493a664e9373a429cc20e3559bcf3"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/launcher-argv.json": [
+   1317,
+   1796178363465009612,
+   "ac5084865771ba2eb88e102766c360128b29aab4dacd03ea3f44f65f663122bf"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/live-source-sha256.txt": [
+   533,
+   1796178363466149281,
+   "517769c6b9d2ae5c9f2e5f2d654c2beaa17384a52e84602acfa6e630801dd38b"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C1/config.json": [
+   907,
+   1796178363767785120,
+   "fb0c15bf92194f64599d1a2baf4dc734757012b411b4157f4c2098fb80c63fb4"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C1/metrics.jsonl.gz": [
+   13392,
+   1796178363775428262,
+   "211ef614f725c3997dbf1d557c308bc9a45291c99c0c0d0dc31993839d6e9ea6"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C1/paired-observations.json": [
+   2868,
+   1796178363777173849,
+   "0d2c2cc3f5c3c41a003c77464db3b2e1db5d18fd3bced8658b79b596e6f09946"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C1/requests.jsonl": [
+   28247,
+   1796178363779786855,
+   "d7b1039c4dafb3c2d9cd1cf973350439d6b4397e560a4573b7d4d3ce1b0826e9"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C1/summary.json": [
+   40969,
+   1796178363783066612,
+   "fff42716d11bd1fd9f94055131ec0b6d5f70ecfd3077f69c7c82ca1d7f1a7f11"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C1-argv.json": [
+   618,
+   1796178363638278831,
+   "47be77476cc086f268ee5d808acb7eac9e83626894e1083c82cd999cc7024d0a"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C1-client.log": [
+   135,
+   1796178363639246125,
+   "19b5e55a8b1c42dc7b7bd2b989857e62209f851f300fb91a0fc97bb63769e5eb"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C1-engine.log.gz": [
+   67200,
+   1796178363642584633,
+   "ce92f9bf20397c1117b39eab4edf545792998339268d0a604bac099b44301936"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C1-exit.json": [
+   140,
+   1796178363643391884,
+   "551ffe178abb36e7bf3e6c88133d960af4a297bca168c12b631ef2648c8f2658"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C1-host.jsonl": [
+   142074,
+   1796178363646938184,
+   "7f6fd84e1a6bd785813eaf352fb3aa4ae78312cf53248aba39d32d46be2f660b"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C1-ready.json": [
+   2113,
+   1796178363647519477,
+   "169a6b6d9ada59dc674d48ec679d2c26a31539d3de2e84aef74995577bfd09b0"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C32/config.json": [
+   909,
+   1796178363784748991,
+   "15d9abbb423bf5c3565e5f83f85fb365ed33c860c52aee8cc6c68dd74ba49f86"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C32/metrics.jsonl.gz": [
+   19573,
+   1796178363786133994,
+   "77950a282cd3eea79c680dd81538149b3d928362debe250e2e602b5876d96c61"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C32/paired-observations.json": [
+   2784,
+   1796178363787458122,
+   "ce565607267dd9eaab06ff7348a99e2a855a376d603616416b937f4dbc2e5e40"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C32/requests.jsonl": [
+   164115,
+   1796178363798145062,
+   "aafc887f51b02159369b339bd0e6565d36dedabf8467da399a676321a712e699"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C32/summary.json": [
+   40938,
+   1796178363800929860,
+   "9f5f583697d4cc13a5e98167b3fb4f935f58f46bb066f519fe103e90f6f8d27a"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C32-argv.json": [
+   620,
+   1796178363647962436,
+   "c369352359218abab7daf1c6103a57f4542bfa13aabbb9c3f68d5dd9f38b652e"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C32-client.log": [
+   136,
+   1796178363648438396,
+   "76090990956873d65d4f4e8d3fae19d597c48b8d3694312d346c182389cc50ae"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C32-engine.log.gz": [
+   25694,
+   1796178363649812815,
+   "43761813a51b3533bcb729228a0f8cdf1afd6678a7742717eb1f8636c746c5bf"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C32-exit.json": [
+   140,
+   1796178363650496775,
+   "084a2ecbe03be69ece99e3bb63a47c8e07f4e6d917eeb5c84bc939fa005f090c"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C32-host.jsonl": [
+   221004,
+   1796178363654811660,
+   "f4d10d2f8712f21771d991a37b0a5b43beb3779aa546d8f55ab6d6cb19a9d290"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C32-ready.json": [
+   2113,
+   1796178363655366994,
+   "87b72f6ef4defc29996a41981c85be6322f1c36e6f91b9517cd7b5ed1e53b9f5"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C64/config.json": [
+   909,
+   1796178363801628570,
+   "f3fe361321f8b3e1369624d98a196ee6f85c36eafc6b19539d48f757be3837bd"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C64/metrics.jsonl.gz": [
+   32810,
+   1796178363802534780,
+   "f810e58aeee1feaf7af1a367c550ca01ff085c916ece1087c040adc318d86dcc"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C64/paired-observations.json": [
+   2782,
+   1796178363802867864,
+   "f6d075d8b1c3f5b2038d6a831b513cb449fbd86cccbf2d3606285491be59ed47"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C64/requests.jsonl": [
+   322420,
+   1796178363955138495,
+   "64fd06fc426657ac3da0a9ad01e28841067427911375ba423fddae5e704b700e"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C64/summary.json": [
+   40953,
+   1796178364189464142,
+   "dbd6f6d59e778a94414ab2a4f0650a1a1dd22efa49fe7031d3fe688a30a20b7f"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C64-argv.json": [
+   620,
+   1796178363655658828,
+   "c676e23b7a106086be9ef099fc264dbdbdf082a89652e935bb4277f29a091760"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C64-client.log": [
+   136,
+   1796178363655947954,
+   "455caebc4194b50062c3244224cc3f87eb91690ae2c7b874da2c00dcd0775abe"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C64-engine.log.gz": [
+   39596,
+   1796178363656368705,
+   "c5e39cd950ce4f9e3f349f71ac40c737d69da23d88acb73750f5de416b44a514"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C64-exit.json": [
+   140,
+   1796178363656617456,
+   "c372cbb5705b21eff9872bbe42585fa9d9612655c17abe08c1310099e24140b9"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C64-host.jsonl": [
+   386757,
+   1796178363765067447,
+   "476b9df8230ffa528b4eba5a0c018180e4ecc724efb3048d7f5fe4fc7e6a6707"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/measure/C64-ready.json": [
+   2113,
+   1796178363766415075,
+   "a20a31dd592e71cfadb5713489371021c587fbebf149aaf49dc2c4914400411d"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/metrics-end.txt": [
+   64987,
+   1796178363467684201,
+   "1fb045e1e913861384253907d5c52f6205ffce84adc07364298c577a37618c33"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/metrics-ready.txt": [
+   62895,
+   1796178363471528377,
+   "064ece9b76cbc8a71e5807e6f26329c6f80dc8f01fb98213bffd0c08384152d0"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/payload/acl_graph.py": [
+   18258,
+   1796178364192339899,
+   "d3631fac78c533d6e990643b547aa6624e87c87d0872ed5275445e4623395457"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/payload/patches/files/ascend_forward_context.py": [
+   17147,
+   1796178364195311113,
+   "eb8442f593c11d666743c18b0936e64a302e53b2d0972c691706b179efb3bdee"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/payload/patches/files/draft/dsa_v1.py": [
+   106842,
+   1796178364220983962,
+   "b7ace0e1b6f7fec381feedaafe14b1665fa63e61ebb61a1a88688a81c01d5a61"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/payload/patches/files/draft/dspark_proposer.py": [
+   52360,
+   1796178364222630591,
+   "9bcd0bd03545a7e1428135fd53cb7006d58b092126d56368c6e1a5a700303e11"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/payload/patches/files/draft/llm_base_proposer.py": [
+   185493,
+   1796178364226950434,
+   "ec7a7cd716b694fc4f1ab7e4721ee52120af9eb624fa52f96758c96a871fbda5"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/payload/patches/files/engram_gate.py": [
+   9931,
+   1796178364197234409,
+   "955e40b94e933aabddb37035ec295e701bdfe3c12fef586a6b7ba775a05e90a2"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/payload/patches/files/engram_hash.py": [
+   32728,
+   1796178364200389833,
+   "acf1aa4a9a75eef5ebe6dbf69bbeb8dd9195797c739ecc46751e3a79776ff4a8"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/payload/patches/files/engram_hbm.py": [
+   62121,
+   1796178364204065925,
+   "f8a762a93b932bbf655cc8edea20c637655d0579775f2aeceb5bdd6653401269"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/payload/patches/files/engram_jit_kernel.py": [
+   14709,
+   1796178364206070221,
+   "1394bbe7e9752a0bcf3cc177f3ff3baf10c9c1d6847569855f5d5ed5237f38cf"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/payload/patches/files/engram_plan_kernel.py": [
+   4954,
+   1796178364207458182,
+   "87fd738eeb8c69d363d01105de1bb7067acc714e8d8e98739f146b6c547e8117"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/payload/patches/files/model.py": [
+   78664,
+   1796178364212072442,
+   "dfbc3c0d3b0f9ce3349509de5dfb3799a47f834eec26a951769bf4a54e6c022b"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/payload/patches/files/rope_dsv4.py": [
+   16442,
+   1796178364214126489,
+   "25151bcf62e49e1c1db780718eb7c29322c51767bf15693b46fe7b34ed3ba981"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/payload/patches/files/token_dispatcher_moemask.py": [
+   35605,
+   1796178364216827620,
+   "37f96f834b98e257b5b82eaab607c451199b191c9c01078f61213c4e592fc9b8"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/payload/scripts/serve_v2.sh": [
+   13097,
+   1796178364227911061,
+   "814ef3abd53d7413653e2e2ac7c0b0bef83becff461996f93414de0a17106114"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C1/config.json": [
+   903,
+   1796178364259545215,
+   "2712648ac0df569aa0e85d1e226d3d377de7f652e18bea45a5086f13a884f83a"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C1/metrics.jsonl.gz": [
+   2615,
+   1796178364259863466,
+   "a8e53290d1021ac749f017f045dac6e2f68a9f4d10735bcdccacb64c36a076ae"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C1/paired-observations.json": [
+   977,
+   1796178364260125758,
+   "028707661b43b593e5b11c2695a850f73b93bd57e829108eb571783983398379"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C1/requests.jsonl": [
+   4134,
+   1796178364260558300,
+   "511007cbbc93729dccabc643c4743413ae66a8a2296e7d7e42603807ef8332e0"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C1/summary.json": [
+   18661,
+   1796178364261378427,
+   "63a734ae8273756a6f5bde3d3101c575d2ae9f2126c6bfd098f94e0487b1ebd9"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C1-argv.json": [
+   614,
+   1796178364228457062,
+   "c556a36c0894a2212751512cc4a33694318a5658b9b8e6d7feb39efd9a586068"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C1-client.log": [
+   133,
+   1796178364228943355,
+   "045c73f19428acc9b52a0161753be2e7c4b8df9f87d718247f6b7cef486ba6ef"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C1-engine.log.gz": [
+   11556,
+   1796178364229732815,
+   "238f0ce850761bf5c057d146edda3919fc91ea4d4d42eaccdd4743cdc015ea5e"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C1-exit.json": [
+   140,
+   1796178364230150274,
+   "9826045a0bced04049fd021d1acb85ddc2ab803b1403d47a708a0b7c88fdff1c"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C1-host.jsonl": [
+   39465,
+   1796178364231601694,
+   "7f06896578536d3cd31e5dd85b8c029c24831b2ebe87f23fa76063f87ad3c7dc"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C1-ready.json": [
+   2103,
+   1796178364232024112,
+   "f39a42efd6d692ca9abfe3ba7ca43f4da0e3608587b711c94a1f10d8cbd35968"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C16/config.json": [
+   905,
+   1796178364261779428,
+   "57db6a17baf01ca7f6ceb4558becf99bc958f355444720fa605b5f8b4e195658"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C16/metrics.jsonl.gz": [
+   5951,
+   1796178364261993470,
+   "7c730d5a1e881446297a7d064e36ef0b63e41bc7a4e8cb9bf40fbfde75ecadc5"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C16/paired-observations.json": [
+   949,
+   1796178364262455221,
+   "aa927adaa2ed5701c25396291b84bfcbdbc028be95aa27a49df416c2241fa99b"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C16/requests.jsonl": [
+   27301,
+   1796178364263249056,
+   "57553ad094536e6536c0678988576217059385e36944bdcdf0c128a37afc11e8"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C16/summary.json": [
+   18746,
+   1796178364263968600,
+   "758ea04fc4a17b9fff11725cdeea96bd5bf3e3f013cef5bc51dee4b76b23ac41"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C16-argv.json": [
+   616,
+   1796178364232596405,
+   "fb6249f6a1481dccae6e75a205e6d7273d32a81c40e22c8b182cc7ccc9c56e5e"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C16-client.log": [
+   134,
+   1796178364233134614,
+   "4aef953cb61c9cececd8794cd0663b6016b76ae12b356acc54986ff105f17f1b"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C16-engine.log.gz": [
+   9283,
+   1796178364233869533,
+   "505b60f5156207cc821e09a40c956333d7ba9ceebf05d696b79c4706baa0e865"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C16-exit.json": [
+   140,
+   1796178364234263700,
+   "c16cf2af7b8f981e59b55ce7d37387ae2ddc43c90bbfed93dd72568163104656"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C16-host.jsonl": [
+   71037,
+   1796178364236622414,
+   "d65a982ad552fba7b26204dea14954e3f4c322693e20a6eafaae58e06ffae3f6"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C16-ready.json": [
+   2111,
+   1796178364237147873,
+   "0d2e089a238409d6f5b76fb52b53f4222fb1a5f13b9a4a9016dd7540f0983eb0"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C2/config.json": [
+   903,
+   1796178364264386309,
+   "30b7ef1b6d803a044faf3797c416ef36af85894fdc1e8a133ca3364c4f7e913d"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C2/metrics.jsonl.gz": [
+   4465,
+   1796178364264598226,
+   "1c1ff1f9aa750953f49f8b120eeedd1ddb6e20ffa0eb1a1d2704cfa1c6522de3"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C2/paired-observations.json": [
+   976,
+   1796178364265037935,
+   "ec330667b5955285af62f8409bd59faaf366cb76fd9f8e627f4f1294802b9af2"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C2/requests.jsonl": [
+   4133,
+   1796178364265611978,
+   "88d22457b70ff2f0ad42b36933199f6a3785c9a74889da99edbcb24382c46c5b"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C2/summary.json": [
+   18704,
+   1796178364266339688,
+   "becbc7bdf7426eb4b6a92bee1b99dd50b165768f48287ffa57f0ac05d52e103c"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C2-argv.json": [
+   614,
+   1796178364237807625,
+   "5333da06c731992faf8b83f1f3415c789ba8fb088041c999dd7f2f884703a244"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C2-client.log": [
+   133,
+   1796178364238282751,
+   "5def97fc1b9f035b03b6ca5399c0edd61898ff2aefb23177778f21434cbaad22"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C2-engine.log.gz": [
+   9473,
+   1796178364239050461,
+   "f47f31f1d7d4891dfb9a798d92e096db9d3dee083dbf486ee161bd108c1a50ff"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C2-exit.json": [
+   140,
+   1796178364239512045,
+   "e723cf9419c0693d46a3414cf80a8a52b7d9a644605b40b638d53e4bd0bb4c99"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C2-host.jsonl": [
+   55251,
+   1796178364241168382,
+   "dbb2438951075bd915d71860f468633f83f2d194fddd0a902017175b316a84d8"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C2-ready.json": [
+   2109,
+   1796178364241965842,
+   "ad04d7b40362e42cbc79c5c4be07837a762517839d81b0e3fbfef2cbed0a8d38"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C32/config.json": [
+   905,
+   1796178364266607481,
+   "47b6b724ab0bcb7d94a9de0e803a25915550fccfea87825347dbdff398720efa"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C32/metrics.jsonl.gz": [
+   6893,
+   1796178364266817523,
+   "302c4aa58ce1d31a43b65075aea6dda1dafa219b15648dce4071370c6ab28927"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C32/paired-observations.json": [
+   952,
+   1796178364267085815,
+   "e1b39ee805bfbacc16ab86b6b3b0bb6cad33103a09e325725812729336bd4b21"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C32/requests.jsonl": [
+   53886,
+   1796178364268370359,
+   "fb3097c5600a76538628a286a9d8ed057e672d7d523154f863983cae6ea11808"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C32/summary.json": [
+   18746,
+   1796178364269004319,
+   "b1d5b92de4b12287f5fe814c7e6c554e1e93e7dd1241565d98ea55ec36bdba61"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C32-argv.json": [
+   616,
+   1796178364242439843,
+   "fba0ce2d847d99247b6dac424c3d49d4b2583f7428db91806a75af78426e5a0a"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C32-client.log": [
+   134,
+   1796178364243405762,
+   "678d7928fc4a2ff2ab0786732396d5621a160d83af154777e11faa3a2be6320e"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C32-engine.log.gz": [
+   10213,
+   1796178364244075722,
+   "c7c7e0ff972e5c636f9a43b7f477b1989140b810363f1f8d304a429b27c72a6f"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C32-exit.json": [
+   140,
+   1796178364244459306,
+   "4ab1b096f57cf1d7d429620b06ce782cf9c31c390a672cc78ae75e0213496090"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C32-host.jsonl": [
+   78930,
+   1796178364246849562,
+   "f501f7ab77f824df649792b545127b58398a58bb55504ed15d9543a21f53f7a6"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C32-ready.json": [
+   2111,
+   1796178364247298229,
+   "54325b83f04c4ff6e09b067597a562fd5b175de0b3878eaa7007f00c5e2f1526"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C4/config.json": [
+   903,
+   1796178364269245528,
+   "e1bbf6c6a9fabd621a9aab033f5367c36df34a4ff2b8ba6dd8b3190ccb1665fb"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C4/metrics.jsonl.gz": [
+   4388,
+   1796178364269436404,
+   "0c08c43ce73e4aa3c148b652b4ed142504746debb6e8c4ad5b51dad38e23ea3c"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C4/paired-observations.json": [
+   946,
+   1796178364269758071,
+   "c58e56a09335b667cd6c590c10373e198f575dec9c406c0711a81462ece16899"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C4/requests.jsonl": [
+   7447,
+   1796178364270231322,
+   "040c78570e0f1955010ee8daf71c0132fed5062c15b35527e6e639dd90358e4c"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C4/summary.json": [
+   18723,
+   1796178364270875698,
+   "36edf4ff79010bb65932e0352e167e2b06164f68b8ccbb525a439c961a6bf011"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C4-argv.json": [
+   614,
+   1796178364247785730,
+   "5fd7153aabb487c94ad7673b62a82af1a850bd90786c51eab3514632277005c8"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C4-client.log": [
+   133,
+   1796178364248503440,
+   "650308cdaae8315412e595e8b9ff68ec819d516738a0022df931a73138dc3a1b"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C4-engine.log.gz": [
+   10189,
+   1796178364249051150,
+   "18931858b098d93a71cc84c20c8534dc97a481182fcdc725660756a96fa1d47e"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C4-exit.json": [
+   140,
+   1796178364249401317,
+   "969579d44870fc7dfa4a9318fdc33ab81b93a5812f128ea1bfe2ba191ee9d691"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C4-host.jsonl": [
+   55251,
+   1796178364250648112,
+   "430c51e494763804f32962af8bba1b1106025ef1d833d452d11f3a5556bfaeed"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C4-ready.json": [
+   2109,
+   1796178364251033237,
+   "6250d6af9fd8d172aaddd82f31614be35482f2afc1d2b7a4205959198dc27b5b"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C64/config.json": [
+   905,
+   1796178364271254866,
+   "7b222eb87213c4ddd325f61bb550985b66ca054c4f3be0b9d0ac35f2b550aef5"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C64/metrics.jsonl.gz": [
+   11769,
+   1796178364271484075,
+   "ed1d466e0cdfbe1231cb60db7a391e489446b9feb7d190b5329174b2af08373b"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C64/paired-observations.json": [
+   954,
+   1796178364271919326,
+   "8882293d2042bea22ed434003e2e69d6e9f48fc33498a48c3ae2972ec2c4d328"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C64/requests.jsonl": [
+   107226,
+   1796178364273523871,
+   "16b69aea71eaca3de8c803cc7a4e61717ea438a867e799e67396ebf489073820"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C64/summary.json": [
+   18778,
+   1796178364274072706,
+   "061d83f6d2d0e8935faac4ae70e82c8d430aab8ec3e95bbe9a5007fb0e7cfe79"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C64-argv.json": [
+   616,
+   1796178364251486113,
+   "f6b8f50dd8866fef76896d6c059345d583362dc130a088eaeaf356dea8451db7"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C64-client.log": [
+   134,
+   1796178364251903781,
+   "6d0c233ab71f08de3499407d3c7446b746db4e401e5e6220f6da5783088f1b13"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C64-engine.log.gz": [
+   15697,
+   1796178364252492532,
+   "f5bd62bfc8fce1ae217d890b3eb2827eb37b2e57e81863d7f0487aea3059d853"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C64-exit.json": [
+   140,
+   1796178364252871950,
+   "e8c75c3ebf452ee03c930e20e32b7658c9cc467644a040ff7a4cf6514df7e0c5"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C64-host.jsonl": [
+   142074,
+   1796178364255049496,
+   "420205e30b818d04bf44f55071e57d36a5c3e3eb1913c551e493b8b107f69a3c"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C64-ready.json": [
+   2111,
+   1796178364255495497,
+   "33026759f4f60c28fc0c57aefed80dcdf14220c28fd1c0c4e9b1ff4992000ce9"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C8/config.json": [
+   903,
+   1796178364274674415,
+   "523fe15490178c72a027e8bd48e20b22260ddfc6d79f8f39b7587cb33ede4fd8"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C8/metrics.jsonl.gz": [
+   5064,
+   1796178364274914624,
+   "55ff247471b1a132eb1d40daca602725d765540154d57b7de18f5e99298bbb44"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C8/paired-observations.json": [
+   949,
+   1796178364275464375,
+   "1be5cdca21c66a1b83941ff0ddbc6cc6db8e309f58025ed1359ee1b202ccebd1"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C8/requests.jsonl": [
+   14059,
+   1796178364276117085,
+   "41be1ef813cf7efe884e592e49d10f93c7d1337caf15497051926157cae87777"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C8/summary.json": [
+   18715,
+   1796178364276639961,
+   "4de2a308700b1c21eb25e0648760725452ed48e17769d3e722b727d340a5debb"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C8-argv.json": [
+   614,
+   1796178364255959332,
+   "e59047a3bf7427321f8019d83b81c48ae0ec52311e36d8119cbf85fa2fa03013"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C8-client.log": [
+   133,
+   1796178364256522916,
+   "c706d0a7954d1d966272d4d30b4715483793097b9375a20fdad0acc03fdf2767"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C8-engine.log.gz": [
+   10853,
+   1796178364257002126,
+   "eab69d086c6d163b215d7b9a8a8020af418b86567efdc765a7f52edc6775e0c8"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C8-exit.json": [
+   140,
+   1796178364257313585,
+   "101aa93f245be958cf84f656ebc64270ad683025cbc915dd7c5db8f6a0264bdd"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C8-host.jsonl": [
+   55251,
+   1796178364258705505,
+   "488b258bf0882edd9a80462e178922e433c3631a7c6b19d0a5afaa172a89c657"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pilot/C8-ready.json": [
+   2109,
+   1796178364259132880,
+   "ce8a4a23c91960b534321c7655ac7f62c90bc83cfe559cd02718e63b2b1d3c47"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/post-stop-npu.txt": [
+   7227,
+   1796178363610939062,
+   "faeee52d0b378a0203432f04f885644e9c6cdfd6b1c9dad085050f711c1e7d55"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/post-stop.json": [
+   8199,
+   1796178363612481774,
+   "25d615829c0bcd19a6b43b05a89e5ef94e2976b362fb14859dd684015e1a6517"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/pre-stop.json": [
+   8194,
+   1796178363613537901,
+   "cfb977c96b9fc4b4f80bfb7df4abee4e37a5b6050210a2b78cfe3b506c94a7d1"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/ready-npu.txt": [
+   7623,
+   1796178363615114655,
+   "5176071154a15fdb8ed28cf131510f8fe6b7082e1df6d5b8e0bc7d9c2d6ce1d5"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/ready.json": [
+   9791,
+   1796178363616791117,
+   "9b211373bc5a006e1c529c48eb5dd8de6256a36c7a0c46ad7f63865f9af51500"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/runtime/container.cid": [
+   65,
+   1796178364276906003,
+   "271f0b3ddda14efcb2807a4b572cb90f118dd02f5ae0b0cdd5ac2b7dea20c9e2"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/runtime/inspect.json": [
+   26265,
+   1796178364277775714,
+   "1d6369b507ec5bc4428e47fe062e16a0eb07417cc37489140d474d82690187ca"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/runtime-map.json": [
+   20142,
+   1796178363619559831,
+   "676202a67905b2d7303a4238da816d84d2e38bd45cfcea2dfce8834c978fe9ac"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/runtime-report.json": [
+   14047,
+   1796178363621290794,
+   "e2859a20665baddd2f203a2cbd2d876ae8bdce97f476d8507cb1693bac33ba8f"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/runtime-versions.txt": [
+   215,
+   1796178363622841964,
+   "0caf27077af498ccd457acbc40f19d0948b60e29757a3ad7685f62eb8cdf7d45"
+  ],
+  "run-20261202-dspark/k5-eager-quiet-narrow/startup-engine.log.gz": [
+   25830,
+   1796178363625091052,
+   "297927c2737b1b1e4ac08d9283dfabf537d455452ba2d3be5861e1b6b0fc46fe"
+  ],
+  "run-20261202-dspark/k5-listeners-and-workers.txt": [
+   9164,
+   1796174181974530895,
+   "243a74b647ee3351979e7cbbf7afc25e1a89c769e59e0e100a51eafc29963184"
+  ],
+  "run-20261202-dspark/k5-narrow-listeners-and-workers.txt": [
+   8153,
+   1796177295677856714,
+   "649608b6bc58e097d0259b3196c546beec3bb54ffb1c6c611e69b036a19f99c4"
+  ],
+  "run-20261202-dspark/paired-config-diff.json": [
+   2896,
+   1796176002448033494,
+   "6eec180696886e40245a9ecce4732cd10f14801b51d585439e5fffcaf9abb6f0"
+  ],
+  "run-20261202-dspark/preflight.json": [
+   18415,
+   1796173690529775083,
+   "2ffc9c81a593333a08f5875aa1e664d699046decbc65a3c6d61ec659b9bacfe4"
+  ],
+  "run-20261202-dspark/recover.log": [
+   0,
+   1796179537642068026,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "run-20261202-dspark/rounds.csv": [
+   2976,
+   1796179168652565712,
+   "c12620eca131c87408c95150ad60d0aa817193a77ce2dfeea7f0334de3faff55"
+  ],
+  "run-20261202-dspark/runtime-metrics-source.txt": [
+   5776,
+   1796173795482263445,
+   "e09acf724488aa14a63fb2f4f6a3997341776b7ef5a0dafed22a83768399fc37"
+  ],
+  "run-20261202-dspark/spec0/asset-metadata-hashes.json": [
+   771,
+   1796175351068145310,
+   "ee119ff48663ba733e8f76871aab72b60f3e471670b4b449d272aab8c6cb1d1f"
+  ],
+  "run-20261202-dspark/spec0/before-start.txt": [
+   7445,
+   1796175351070471857,
+   "7eb45a6f47d6f4b21af7142d2daada84f4136d6042c6a281513a84b83ff83b73"
+  ],
+  "run-20261202-dspark/spec0/capture-lines.txt": [
+   1432,
+   1796175351074737866,
+   "8c1008a9c811c73ae34206768c3e56d45e9a5fc9997b0aa5f06c863759941ba2"
+  ],
+  "run-20261202-dspark/spec0/deployment/docs/evidence/ascend910c/vllm-reproduction/launch/runtime-map.json": [
+   20137,
+   1796175352152894514,
+   "019ca544f9e32603aa9d4804c0257fd5f173cdbd23c98fe3eb0f19a8c0c0f394"
+  ],
+  "run-20261202-dspark/spec0/deployment/docs/evidence/ascend910c/vllm-reproduction/p0-asset-inventory/public/metadata/engram_int8/PARTS.sha256": [
+   2421,
+   1796175352156744314,
+   "baba958502a4a6dc96f2e2e391eab4bff9baed1ec9ccc796fa4fc1e2b54ced78"
+  ],
+  "run-20261202-dspark/spec0/deployment/docs/evidence/ascend910c/vllm-reproduction/p0-asset-inventory/public/model-files.json": [
+   30378,
+   1796175352155118769,
+   "62e252b4a6d8eb23a89b0f2af65960d564711230bb1aba8b788e8936d5ed927c"
+  ],
+  "run-20261202-dspark/spec0/deployment/scripts/vllm_ascend_repro/container_gate.py": [
+   6752,
+   1796175352158136483,
+   "233e00a11121c123f664124d1e175d6433188d2d2e453db7be4429e9d79757d3"
+  ],
+  "run-20261202-dspark/spec0/deployment/scripts/vllm_ascend_repro/download_assets.py": [
+   12282,
+   1796175352158902860,
+   "32a59ee9f1a77d6680fd8d02c5c3df27de472c51984661692859729cc40e9d68"
+  ],
+  "run-20261202-dspark/spec0/deployment/scripts/vllm_ascend_repro/launch.py": [
+   11366,
+   1796175352159862946,
+   "55f6dfaa467be07a29cbebb28d7453e7a61c272dd3a830af7096d63206199a78"
+  ],
+  "run-20261202-dspark/spec0/deployment/scripts/vllm_ascend_repro/reassemble_engram.py": [
+   5379,
+   1796175352160582655,
+   "2424871224413ce712a60758d5fb75d9afb2dc829189cf476775a0a4bf53201f"
+  ],
+  "run-20261202-dspark/spec0/driver.log": [
+   809,
+   1796175351075888493,
+   "214d92bcd8ce6b3c4b9e138376f60b24eb8149342c65ded4d16a04f0e07b5106"
+  ],
+  "run-20261202-dspark/spec0/driver.pid": [
+   7,
+   1796175351077034579,
+   "2c9711ad92cf467a24998506687e9044aeb512f529954ff5db1c0458e409e4a0"
+  ],
+  "run-20261202-dspark/spec0/engine.log.gz": [
+   121724,
+   1796175351406559857,
+   "f243c3a48c23dff3b21e7de024100ef90e68f5b7a12c394a65d2c8a70bf95c4a"
+  ],
+  "run-20261202-dspark/spec0/failure.txt": [
+   640,
+   1796175351407946318,
+   "503ccdcfe211a493ea9ce17e6810c6a059fc782dface1549b6faa0b19c20684f"
+  ],
+  "run-20261202-dspark/spec0/fault-cann-logs.tar.gz": [
+   424978,
+   1796175352132193845,
+   "ac48b471471cf496aa1df9e7acd6e49f2a2bb5c1c03f7488ce70c24462e2af11"
+  ],
+  "run-20261202-dspark/spec0/fault-kernel-journal.txt": [
+   595,
+   1796175352133364723,
+   "2ff25a6df60075047887346922fcb4ba213e90499233d5f34dd88e9e89764b2f"
+  ],
+  "run-20261202-dspark/spec0/fault-processes.txt": [
+   7941,
+   1796175352134284350,
+   "13f9ec4e45d0c1e0627480fb74a332246f89a042ab7d957db1c033d5f0d34427"
+  ],
+  "run-20261202-dspark/spec0/launch.log": [
+   100,
+   1796175352135579853,
+   "469192dd348075c6b92799ce2d13e8ad0287e0602e2a24bee357a8303aaac5f5"
+  ],
+  "run-20261202-dspark/spec0/launcher-argv.json": [
+   1221,
+   1796175352136988897,
+   "623027b0e4f8ccd95960efd8b5192824f522fe0b300b6567454d81825b86d074"
+  ],
+  "run-20261202-dspark/spec0/live-source-sha256.txt": [
+   533,
+   1796175352137941774,
+   "517769c6b9d2ae5c9f2e5f2d654c2beaa17384a52e84602acfa6e630801dd38b"
+  ],
+  "run-20261202-dspark/spec0/measure/C1/config.json": [
+   875,
+   1796175352393527396,
+   "fa63274c1ccda0e07f8c241eb500a0f8aaec82d96acde05a4cecf194550f1ca2"
+  ],
+  "run-20261202-dspark/spec0/measure/C1/metrics.jsonl.gz": [
+   6423,
+   1796175352394258023,
+   "0bd26b52abdbe0b1160ea3fb82a2bea5f810fdf6e2d8884263e13908fcfe637d"
+  ],
+  "run-20261202-dspark/spec0/measure/C1/paired-observations.json": [
+   1706,
+   1796175352394875691,
+   "ad4f176827a74e7ad2bb0299d991c989a650f593338511868e3cf96ceb76836a"
+  ],
+  "run-20261202-dspark/spec0/measure/C1/requests.jsonl": [
+   11996,
+   1796175352481895499,
+   "70de790250d3aae172cdc731983a82db17c30fc936a52387a02558278edcebd6"
+  ],
+  "run-20261202-dspark/spec0/measure/C1/summary.json": [
+   30601,
+   1796175352483397544,
+   "9e30bdf49a54eaf921186c7c152e7ad97304530a00e962a3c680afbcb368ebfc"
+  ],
+  "run-20261202-dspark/spec0/measure/C1-argv.json": [
+   586,
+   1796175352160987823,
+   "f4aaf6e97cc5950096d07d2b516ff4ebc0584666c748e4c9f24be033c1fb2215"
+  ],
+  "run-20261202-dspark/spec0/measure/C1-client.log": [
+   119,
+   1796175352161267115,
+   "329f8c0a08c160d9c7c10e3e91ddcb8368ab2e43f6fab4f63f3e8b1762d599d9"
+  ],
+  "run-20261202-dspark/spec0/measure/C1-engine.log.gz": [
+   90327,
+   1796175352384261794,
+   "8508f53d0c9250a10f3de9d74974ebf9e3cdb5943af444b874aa9a83c8f1e3e2"
+  ],
+  "run-20261202-dspark/spec0/measure/C1-exit.json": [
+   140,
+   1796175352385550880,
+   "3b8ae06a96eb2c48fed2d6757badd15b3dbf6439b278efe797ce071eeaffbd02"
+  ],
+  "run-20261202-dspark/spec0/measure/C1-host.jsonl": [
+   157860,
+   1796175352388133052,
+   "7ce4ce773312dd83b02f24fad0c2e0ed06e8800d0f507cfd8058b80cf1d64982"
+  ],
+  "run-20261202-dspark/spec0/measure/C1-ready.json": [
+   2071,
+   1796175352388780928,
+   "411905bd0d710e92bf325b2f90be4bae28f28bc3d8b7bed224a38a5a3be78cb9"
+  ],
+  "run-20261202-dspark/spec0/measure/C32/config.json": [
+   877,
+   1796175352484260588,
+   "8178236b5d2b5130a1e0d00ff39c5e1ccc48a50300fdc592e1ac934b48ab1f78"
+  ],
+  "run-20261202-dspark/spec0/measure/C32/metrics.jsonl.gz": [
+   1463,
+   1796175352484921881,
+   "aa353e92c7f32c3c8be14e8da6466a94a2649df103d2cfc549d705bc6592c96c"
+  ],
+  "run-20261202-dspark/spec0/measure/C32/requests.jsonl": [
+   834,
+   1796175352485604007,
+   "6686d8958c4cca197c630908beac9f7bcfe358e0f1947bba9ec549a4d839cf97"
+  ],
+  "run-20261202-dspark/spec0/measure/C32/summary.json": [
+   4728,
+   1796175352486334300,
+   "c840b42f5e42c7e7dc83329bc938efb07e73a74d35118662f3c4f475d4e1fd8b"
+  ],
+  "run-20261202-dspark/spec0/measure/C32-argv.json": [
+   588,
+   1796175352389419138,
+   "1389b846b7683c294f436ee23a010aa3d4a17134ea8a38ab404d8ff9e189015b"
+  ],
+  "run-20261202-dspark/spec0/measure/C32-client.log": [
+   0,
+   1796175352390011514,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "run-20261202-dspark/spec0/measure/C32-engine.log.gz": [
+   13416,
+   1796175352390654849,
+   "aacbf7f75c2c58fdc92c17ac155ae0ee13e51bc4921fe9be364e68dc5a39dee6"
+  ],
+  "run-20261202-dspark/spec0/measure/C32-exit.json": [
+   187,
+   1796175352391278267,
+   "5e8c2be6104923ba9ffca847a2968d17af123f92e39ed8d54a7bcbf30fd459c0"
+  ],
+  "run-20261202-dspark/spec0/measure/C32-host.jsonl": [
+   31572,
+   1796175352392050643,
+   "9b6275170dc1216580f03e159ae5cdc8e696093b0cf11af2a694ba2ba01fafaf"
+  ],
+  "run-20261202-dspark/spec0/measure/C32-ready.json": [
+   2077,
+   1796175352392734061,
+   "6f7b59b35d7c4518e157c9a14e54bc1eede6e9fed3128be570afc21b9594dcf9"
+  ],
+  "run-20261202-dspark/spec0/metrics-ready.txt": [
+   53994,
+   1796175352140820947,
+   "2bf1bfceee2f5ebb671d72f26cd8ae8898b9f10db9edb617f85c9c0446c6f6fd"
+  ],
+  "run-20261202-dspark/spec0/payload/acl_graph.py": [
+   18258,
+   1796175352488740472,
+   "d3631fac78c533d6e990643b547aa6624e87c87d0872ed5275445e4623395457"
+  ],
+  "run-20261202-dspark/spec0/payload/patches/files/ascend_forward_context.py": [
+   17147,
+   1796175352491613561,
+   "eb8442f593c11d666743c18b0936e64a302e53b2d0972c691706b179efb3bdee"
+  ],
+  "run-20261202-dspark/spec0/payload/patches/files/draft/dsa_v1.py": [
+   106842,
+   1796175352509578224,
+   "b7ace0e1b6f7fec381feedaafe14b1665fa63e61ebb61a1a88688a81c01d5a61"
+  ],
+  "run-20261202-dspark/spec0/payload/patches/files/draft/dspark_proposer.py": [
+   52360,
+   1796175352511589354,
+   "9bcd0bd03545a7e1428135fd53cb7006d58b092126d56368c6e1a5a700303e11"
+  ],
+  "run-20261202-dspark/spec0/payload/patches/files/draft/llm_base_proposer.py": [
+   185493,
+   1796175352514549026,
+   "ec7a7cd716b694fc4f1ab7e4721ee52120af9eb624fa52f96758c96a871fbda5"
+  ],
+  "run-20261202-dspark/spec0/payload/patches/files/engram_gate.py": [
+   9931,
+   1796175352493201773,
+   "955e40b94e933aabddb37035ec295e701bdfe3c12fef586a6b7ba775a05e90a2"
+  ],
+  "run-20261202-dspark/spec0/payload/patches/files/engram_hash.py": [
+   32728,
+   1796175352495562487,
+   "acf1aa4a9a75eef5ebe6dbf69bbeb8dd9195797c739ecc46751e3a79776ff4a8"
+  ],
+  "run-20261202-dspark/spec0/payload/patches/files/engram_hbm.py": [
+   62121,
+   1796175352498398534,
+   "f8a762a93b932bbf655cc8edea20c637655d0579775f2aeceb5bdd6653401269"
+  ],
+  "run-20261202-dspark/spec0/payload/patches/files/engram_jit_kernel.py": [
+   14709,
+   1796175352499967496,
+   "1394bbe7e9752a0bcf3cc177f3ff3baf10c9c1d6847569855f5d5ed5237f38cf"
+  ],
+  "run-20261202-dspark/spec0/payload/patches/files/engram_plan_kernel.py": [
+   4954,
+   1796175352501196832,
+   "87fd738eeb8c69d363d01105de1bb7067acc714e8d8e98739f146b6c547e8117"
+  ],
+  "run-20261202-dspark/spec0/payload/patches/files/model.py": [
+   78664,
+   1796175352503428253,
+   "dfbc3c0d3b0f9ce3349509de5dfb3799a47f834eec26a951769bf4a54e6c022b"
+  ],
+  "run-20261202-dspark/spec0/payload/patches/files/rope_dsv4.py": [
+   16442,
+   1796175352504983840,
+   "25151bcf62e49e1c1db780718eb7c29322c51767bf15693b46fe7b34ed3ba981"
+  ],
+  "run-20261202-dspark/spec0/payload/patches/files/token_dispatcher_moemask.py": [
+   35605,
+   1796175352507431887,
+   "37f96f834b98e257b5b82eaab607c451199b191c9c01078f61213c4e592fc9b8"
+  ],
+  "run-20261202-dspark/spec0/payload/scripts/serve_v2.sh": [
+   13097,
+   1796175352515411320,
+   "814ef3abd53d7413653e2e2ac7c0b0bef83becff461996f93414de0a17106114"
+  ],
+  "run-20261202-dspark/spec0/post-stop-npu.txt": [
+   7227,
+   1796175352141915991,
+   "75ff6df52358bc420fc67b18eb55b570bb08d483513f2fb399009d53956ae74a"
+  ],
+  "run-20261202-dspark/spec0/post-stop.json": [
+   7929,
+   1796175352142496034,
+   "518e99af802ddf9831af2a1998a6ba01769a15f224d9fbc86bb94f588bde61c4"
+  ],
+  "run-20261202-dspark/spec0/pre-stop.json": [
+   7924,
+   1796175352142937743,
+   "40ee4173407ddd69d0fdacc3ed394471bf854af0b86caa14b83457288cdb6673"
+  ],
+  "run-20261202-dspark/spec0/ready-npu.txt": [
+   7623,
+   1796175352144055662,
+   "daa20eb54cf4879d498f02f72fbda32d7e8bbf2ddec9d2f02f00dd1a1b97b5d2"
+  ],
+  "run-20261202-dspark/spec0/ready.json": [
+   9505,
+   1796175352145274456,
+   "7fa81b58161da81829c9891d2e6feba2fad0feb02ec5fe210de77c2fe2d31aee"
+  ],
+  "run-20261202-dspark/spec0/runtime/container.cid": [
+   65,
+   1796175352515865154,
+   "6f38ab561fc88d601f006fb612465293cefe6d7036a142b9ff25345958f52b13"
+  ],
+  "run-20261202-dspark/spec0/runtime/inspect.json": [
+   25700,
+   1796175352516899157,
+   "7e81f8e9b5ecf71d0aed7207d9f627dfecede314b254a194e1ca9227f17760f4"
+  ],
+  "run-20261202-dspark/spec0/runtime-map.json": [
+   20137,
+   1796175352146865001,
+   "019ca544f9e32603aa9d4804c0257fd5f173cdbd23c98fe3eb0f19a8c0c0f394"
+  ],
+  "run-20261202-dspark/spec0/runtime-report.json": [
+   14047,
+   1796175352148204713,
+   "9767d5f1b2084bc64f8ff8d88810131fe71bbc99a6fb507aba92ad2c45a4a0ec"
+  ],
+  "run-20261202-dspark/spec0/runtime-versions.txt": [
+   215,
+   1796175352149163465,
+   "0caf27077af498ccd457acbc40f19d0948b60e29757a3ad7685f62eb8cdf7d45"
+  ],
+  "run-20261202-dspark/spec0/startup-engine.log.gz": [
+   18502,
+   1796175352150869218,
+   "756cb73870519c6782e8d43f0b0bb414a4a15d7a80caeb655e0b32f62f309eec"
+  ],
+  "run-20261202-dspark/spec0-listeners-and-workers.txt": [
+   8153,
+   1796174908602626724,
+   "4fc47c933926ca39e9050c535fa2c18534a4224ffff36334875fd0e345dafa17"
+  ],
+  "run-20261202-dspark/spec0-narrow/asset-metadata-hashes.json": [
+   771,
+   1796179151248939141,
+   "ee119ff48663ba733e8f76871aab72b60f3e471670b4b449d272aab8c6cb1d1f"
+  ],
+  "run-20261202-dspark/spec0-narrow/before-start.txt": [
+   7445,
+   1796179151250045686,
+   "bcc0e47f8fd35fafeff8553c62d37af5319618a6ccbc1da52a4f5e2c2e27aff6"
+  ],
+  "run-20261202-dspark/spec0-narrow/capture-lines.txt": [
+   238,
+   1796179151250885063,
+   "81b0633a502357bde237c40426e21de260d275995f203d868423711d2e46e334"
+  ],
+  "run-20261202-dspark/spec0-narrow/deployment/docs/evidence/ascend910c/vllm-reproduction/launch/runtime-map.json": [
+   19243,
+   1796179152558721598,
+   "5383b3e70d9f6aa1b4052e0458ff633a6e5e51124395030d807bed632b02ebea"
+  ],
+  "run-20261202-dspark/spec0-narrow/deployment/docs/evidence/ascend910c/vllm-reproduction/p0-asset-inventory/public/metadata/engram_int8/PARTS.sha256": [
+   2421,
+   1796179152583614195,
+   "baba958502a4a6dc96f2e2e391eab4bff9baed1ec9ccc796fa4fc1e2b54ced78"
+  ],
+  "run-20261202-dspark/spec0-narrow/deployment/docs/evidence/ascend910c/vllm-reproduction/p0-asset-inventory/public/model-files.json": [
+   30378,
+   1796179152582339901,
+   "62e252b4a6d8eb23a89b0f2af65960d564711230bb1aba8b788e8936d5ed927c"
+  ],
+  "run-20261202-dspark/spec0-narrow/deployment/scripts/vllm_ascend_repro/container_gate.py": [
+   6752,
+   1796179152587162953,
+   "233e00a11121c123f664124d1e175d6433188d2d2e453db7be4429e9d79757d3"
+  ],
+  "run-20261202-dspark/spec0-narrow/deployment/scripts/vllm_ascend_repro/download_assets.py": [
+   12282,
+   1796179152642953494,
+   "32a59ee9f1a77d6680fd8d02c5c3df27de472c51984661692859729cc40e9d68"
+  ],
+  "run-20261202-dspark/spec0-narrow/deployment/scripts/vllm_ascend_repro/launch.py": [
+   11366,
+   1796179152643878204,
+   "55f6dfaa467be07a29cbebb28d7453e7a61c272dd3a830af7096d63206199a78"
+  ],
+  "run-20261202-dspark/spec0-narrow/deployment/scripts/vllm_ascend_repro/reassemble_engram.py": [
+   5379,
+   1796179152644600081,
+   "2424871224413ce712a60758d5fb75d9afb2dc829189cf476775a0a4bf53201f"
+  ],
+  "run-20261202-dspark/spec0-narrow/driver.log": [
+   851,
+   1796179151251623439,
+   "35aaab307743b0e3285e9264209f6eda060b60d937cfdf5cfa12a19c55a6b9ee"
+  ],
+  "run-20261202-dspark/spec0-narrow/driver.pid": [
+   7,
+   1796179151252466816,
+   "1f23410b50eaa4187142f475afb6c83c2ad76746b82b442f14278d977e87a916"
+  ],
+  "run-20261202-dspark/spec0-narrow/engine.log.gz": [
+   121395,
+   1796179151867577351,
+   "941653db41673b8dfed0a47ecd012b91b21cf1cfe30e99d9777030e1b1673b92"
+  ],
+  "run-20261202-dspark/spec0-narrow/failure.txt": [
+   661,
+   1796179151868763187,
+   "ef2e98b79cbfb779c2ab3d15b1a1d84244c26f0f949e672d2930b9fc0c084e46"
+  ],
+  "run-20261202-dspark/spec0-narrow/fault-cann-logs.tar.gz": [
+   265881,
+   1796179152182321094,
+   "4762ca1658cd16df09a6d65af17cef0641c70e968018015a61ac8588c9fa6b1d"
+  ],
+  "run-20261202-dspark/spec0-narrow/fault-kernel-journal.txt": [
+   489,
+   1796179152183849722,
+   "0fd22bf35ba0d0e8af8183305fe4bb804251609cb64ee50d6b3c2dd6bd5dd080"
+  ],
+  "run-20261202-dspark/spec0-narrow/fault-processes.txt": [
+   7941,
+   1796179152184865766,
+   "ff054d7d331eb62399330bcbdd5807f59e9ebd5929026257996023c4ed61fbca"
+  ],
+  "run-20261202-dspark/spec0-narrow/launch.log": [
+   100,
+   1796179152186021436,
+   "87b65f090cccb3d62ecaa0136fea804b1932b25f292722383cc3d4b7cd55eeff"
+  ],
+  "run-20261202-dspark/spec0-narrow/launcher-argv.json": [
+   1263,
+   1796179152186839771,
+   "ac246f1b2aa6bd8e604abe8134e3c0cf739cc1e44c276e558e27115f51461ea8"
+  ],
+  "run-20261202-dspark/spec0-narrow/live-source-sha256.txt": [
+   257,
+   1796179152187594564,
+   "f2b50bce64fdb4883ca4e136a4142c679bb30da7ee67656dfb9a9b5a7b5d8f7b"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C1/config.json": [
+   889,
+   1796179152854559423,
+   "a2cc12276fedcf7dd4648bc4828f90804d9bf1f0d05bbd5f9de6853545dc70f3"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C1/metrics.jsonl.gz": [
+   6609,
+   1796179152855417008,
+   "a84f1024c56b5e5f1fc411d288f2e1efe8a704cd0b4df4cd6d82d1de5727d603"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C1/paired-observations.json": [
+   1706,
+   1796179152856102510,
+   "efbf47df8995982b7abab8397a0b2cdc49f28d634643fd8916c7433476e6fc9c"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C1/requests.jsonl": [
+   12000,
+   1796179152856906845,
+   "2b7a89830bffd3b4c2931d0ca7d876db3b6df85ac799540b244566e8aee34932"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C1/summary.json": [
+   31135,
+   1796179152857998223,
+   "9881388c15c26577a4098d126efc724ca5f0c728f8d68eb5cf26ba967c55a0c5"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C1-argv.json": [
+   600,
+   1796179152645244957,
+   "1f0aea24efb83eee0153edbeec4d85fdf320bbb4f564b63da4f8f2d1918ceda9"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C1-client.log": [
+   126,
+   1796179152645792958,
+   "d0d818c99d7172e9610831aebd8740ca85ee7b54f0c8c2619fa3e17cb9979d34"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C1-engine.log.gz": [
+   89982,
+   1796179152684135711,
+   "c55029682de487569c67a34231b1d9e75d4d498a53e4d74413a1d997bb679f1e"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C1-exit.json": [
+   140,
+   1796179152685229963,
+   "65581e0e928e56e37d65d8f0f9be88d6e3f65455d696abe416fe115354512311"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C1-host.jsonl": [
+   157860,
+   1796179152846856281,
+   "ec81ceaee667bd10bf6bd22108c75ac38bb990897c71058d40cf0ae0db4def27"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C1-ready.json": [
+   2085,
+   1796179152848057367,
+   "d41bcfc571986dfb2eaae394fbe25fa199f828ee627004e3b64392a065514d7b"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C32/config.json": [
+   891,
+   1796179152858846058,
+   "47b9ca724fd46b9ac673951502f46b50d6164197d58c18a8bdae8b34a7abcea3"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C32/metrics.jsonl.gz": [
+   1535,
+   1796179152884064739,
+   "eda9c55cf44b8f40d15c84e1b63597cfcfd18c524f9406731a73f96e71ae5e35"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C32/requests.jsonl": [
+   834,
+   1796179152885203492,
+   "011c67d8943d5dfc7e09e705a019651eb4414a772f5536fd0d63f62c8dccc29b"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C32/summary.json": [
+   4868,
+   1796179152885846410,
+   "38708c3b6cee96f651bfbed8894ef8767ab32dbbe632c7b22693f18f96e9c776"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C32-argv.json": [
+   602,
+   1796179152848841202,
+   "299a161e91f79d557702b88a31ca78de4cde5d723a6b544eaa1706bc884311d9"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C32-client.log": [
+   0,
+   1796179152849556246,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C32-engine.log.gz": [
+   13320,
+   1796179152850434747,
+   "d3b7424bbd4214437efe4c2ad9cf092a94120635665cd3abd422e22deb9483bb"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C32-exit.json": [
+   187,
+   1796179152851365375,
+   "5deb455475a340f8af82fbb2adf02e5c79c838d0e950ebb6cf8af60cecb58b09"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C32-host.jsonl": [
+   31572,
+   1796179152852497710,
+   "7abab5d3520b6e27c5eeccc311402b3419bf306ff8ad87c2afa7c1a6f03a1998"
+  ],
+  "run-20261202-dspark/spec0-narrow/measure/C32-ready.json": [
+   2091,
+   1796179152853441046,
+   "9c5988d8b51ae2ddd3d014191588830f76ecea15958f14eb46f80fdfa914448a"
+  ],
+  "run-20261202-dspark/spec0-narrow/metrics-ready.txt": [
+   56463,
+   1796179152536799174,
+   "10b4cabf3019c8de0a95ccc83bc2c159cf1893483f91bbf0dc917b6288d23c7b"
+  ],
+  "run-20261202-dspark/spec0-narrow/payload/acl_graph.py": [
+   18258,
+   1796179152886548370,
+   "d3631fac78c533d6e990643b547aa6624e87c87d0872ed5275445e4623395457"
+  ],
+  "run-20261202-dspark/spec0-narrow/payload/patches/files/ascend_forward_context.py": [
+   17147,
+   1796179152941668159,
+   "eb8442f593c11d666743c18b0936e64a302e53b2d0972c691706b179efb3bdee"
+  ],
+  "run-20261202-dspark/spec0-narrow/payload/patches/files/dsa_v1.py": [
+   91605,
+   1796179152967893426,
+   "f2633fd764203b14beff046a8029b48f4585d57df38914895be1cd432f41612c"
+  ],
+  "run-20261202-dspark/spec0-narrow/payload/patches/files/engram_gate.py": [
+   9931,
+   1796179152968794344,
+   "955e40b94e933aabddb37035ec295e701bdfe3c12fef586a6b7ba775a05e90a2"
+  ],
+  "run-20261202-dspark/spec0-narrow/payload/patches/files/engram_hash.py": [
+   32728,
+   1796179153232018764,
+   "acf1aa4a9a75eef5ebe6dbf69bbeb8dd9195797c739ecc46751e3a79776ff4a8"
+  ],
+  "run-20261202-dspark/spec0-narrow/payload/patches/files/engram_hbm.py": [
+   62121,
+   1796179153426722738,
+   "f8a762a93b932bbf655cc8edea20c637655d0579775f2aeceb5bdd6653401269"
+  ],
+  "run-20261202-dspark/spec0-narrow/payload/patches/files/engram_jit_kernel.py": [
+   14709,
+   1796179153427984033,
+   "1394bbe7e9752a0bcf3cc177f3ff3baf10c9c1d6847569855f5d5ed5237f38cf"
+  ],
+  "run-20261202-dspark/spec0-narrow/payload/patches/files/engram_plan_kernel.py": [
+   4954,
+   1796179153429012160,
+   "87fd738eeb8c69d363d01105de1bb7067acc714e8d8e98739f146b6c547e8117"
+  ],
+  "run-20261202-dspark/spec0-narrow/payload/patches/files/model.py": [
+   78664,
+   1796179153434670506,
+   "dfbc3c0d3b0f9ce3349509de5dfb3799a47f834eec26a951769bf4a54e6c022b"
+  ],
+  "run-20261202-dspark/spec0-narrow/payload/patches/files/rope_dsv4.py": [
+   16442,
+   1796179153435861133,
+   "25151bcf62e49e1c1db780718eb7c29322c51767bf15693b46fe7b34ed3ba981"
+  ],
+  "run-20261202-dspark/spec0-narrow/payload/patches/files/token_dispatcher_moemask.py": [
+   35605,
+   1796179153436960261,
+   "37f96f834b98e257b5b82eaab607c451199b191c9c01078f61213c4e592fc9b8"
+  ],
+  "run-20261202-dspark/spec0-narrow/payload/scripts/serve_v2.sh": [
+   13097,
+   1796179153437833763,
+   "814ef3abd53d7413653e2e2ac7c0b0bef83becff461996f93414de0a17106114"
+  ],
+  "run-20261202-dspark/spec0-narrow/post-stop-npu.txt": [
+   7227,
+   1796179152537856843,
+   "948e1f9461204a65fc8c90d3af801bc7a296e5aaa242465c43ea6a3502afd662"
+  ],
+  "run-20261202-dspark/spec0-narrow/post-stop.json": [
+   7328,
+   1796179152538568511,
+   "ed447234d0bd88b2a8a0056a5fd8a6888a103c002162551ad53f03f8319483b0"
+  ],
+  "run-20261202-dspark/spec0-narrow/pre-stop.json": [
+   7323,
+   1796179152539142304,
+   "0c9ebeab947aa9814f3a3ffde8df818862e7fab8406b81a38e713a1154b3c1f8"
+  ],
+  "run-20261202-dspark/spec0-narrow/ready-npu.txt": [
+   7623,
+   1796179152550195287,
+   "748a12157ba48fcb9fca911993b95979ad959f7cd93643cb50f1ae92a72b31a8"
+  ],
+  "run-20261202-dspark/spec0-narrow/ready.json": [
+   8879,
+   1796179152551732291,
+   "84c9a68d6795212cd9e3620231080f0c65b239f76a4344e0486944ce4c56a0d8"
+  ],
+  "run-20261202-dspark/spec0-narrow/runtime/container.cid": [
+   65,
+   1796179153438936890,
+   "d7656a6c80217fd70ef76cb1e459636544d9addae54d6eb6f31dcf473cca96b9"
+  ],
+  "run-20261202-dspark/spec0-narrow/runtime/inspect.json": [
+   24560,
+   1796179153439980851,
+   "e595feeb4094000bd2bc5d212dafb63f48abb9eb85979552ee29d1139ea1df5f"
+  ],
+  "run-20261202-dspark/spec0-narrow/runtime-map.json": [
+   19243,
+   1796179152554884131,
+   "5383b3e70d9f6aa1b4052e0458ff633a6e5e51124395030d807bed632b02ebea"
+  ],
+  "run-20261202-dspark/spec0-narrow/runtime-report.json": [
+   14047,
+   1796179152555954342,
+   "142002a30c69df6f781808d27afd1683e8125fc71415122d3dd563c07d66776e"
+  ],
+  "run-20261202-dspark/spec0-narrow/runtime-versions.txt": [
+   215,
+   1796179152556653593,
+   "0caf27077af498ccd457acbc40f19d0948b60e29757a3ad7685f62eb8cdf7d45"
+  ],
+  "run-20261202-dspark/spec0-narrow/startup-engine.log.gz": [
+   18511,
+   1796179152557606262,
+   "6236405f9cae5acec6f6629ad691ff8f2c4027963e7e058e1b06ac6a58de98aa"
+  ],
+  "run-20261202-dspark/summarize_evidence.py": [
+   6358,
+   1796178197016708541,
+   "ffe8f95c9da8f62b93dfbd8c1448718268d006838d8d9a01636ddef86e90ce0b"
+  ],
+  "run-20261202-dspark/volume.txt": [
+   1216,
+   1796173684398593365,
+   "89713099c4ea291e416229234ccb476cc58bf67d6370db36f86c5156f5c2759f"
+  ],
+  "corpus/CPython-LICENSE.txt": [
+   13809,
+   1796089337658807781,
+   "78b12c3a81360b357002334f0e70ea0e92eebf7a9b358805c03c48484945f3bb"
+  ],
+  "corpus/manifest.json": [
+   738,
+   1796089337644605899,
+   "980139226397d523118a0dbb4f27bb408f95ecebd7065f10f8eaea117af041fc"
+  ],
+  "corpus/prompts.jsonl.gz": [
+   1404090,
+   1796089337639739354,
+   "f7f2b7e0c1599e964a598d1beee7dce525508b253da7b01e7ccee41228f1b767"
+  ]
+ },
+ "archived_manifests": {
+  "run-20261201/sweep-B/SHA256SUMS": {
+   "checked": 47,
+   "mismatches": []
+  },
+  "run-20261201/deployment-B/SHA256SUMS": {
+   "checked": 37,
+   "mismatches": []
+  },
+  "run-20261201/sweep-A/SHA256SUMS": {
+   "checked": 89,
+   "mismatches": []
+  },
+  "run-20261202-dspark/SHA256SUMS": {
+   "checked": 509,
+   "mismatches": []
+  }
+ }
+}

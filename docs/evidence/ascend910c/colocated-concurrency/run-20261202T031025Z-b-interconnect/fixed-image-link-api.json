@@ -1,0 +1,117 @@
+{
+  "utc": "2026-12-02T04:09:12.837840+00:00",
+  "cid": "c9ab5484adc8be33f39969883ab02fbeede295187db19bb40cbf7ecf6ba42faa",
+  "image": "sha256:1f2c08195c5b119aa9a107861fa2efa5d2b93b161f1ae91cb5358923a78cbcef",
+  "headers": [
+    {
+      "path": "/usr/local/Ascend/cann-9.1.0/include/hccl/hccl.h",
+      "sha256": "4bcdbf905fbf330bae14ce0bed9e38bb6d7f4c7b920e7e673124445e52f06046",
+      "hits": [
+        {
+          "line": 14,
+          "code": [
+            "",
+            "#include <hccl/hccl_types.h>",
+            "#include <hccl/hccl_comm.h>"
+          ]
+        },
+        {
+          "line": 249,
+          "code": [
+            "*/",
+            "extern HcclResult HcclBatchSendRecv(HcclSendRecvItem* sendRecvInfo, uint32_t itemNum, HcclComm comm, aclrtStream stream);",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/local/Ascend/cann-9.1.0/include/hccl/hccl_types.h",
+      "sha256": "e7a0f358e258b3dcbbc46303ee0d7bab5a68bc993602feaeded248dea57a3d95",
+      "hits": [
+        {
+          "line": 185,
+          "code": [
+            "",
+            "typedef struct HcclSendRecvItemDef {",
+            "    HcclSendRecvType sendRecvType;"
+          ]
+        },
+        {
+          "line": 191,
+          "code": [
+            "    uint32_t remoteRank;",
+            "} HcclSendRecvItem;",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/local/Ascend/cann-9.1.0/include/acl/acl.h",
+      "sha256": "4f7170f7a0c1a2ebe2cb016b07b1f04816bc20de98a4a392883206399856ec8b",
+      "hits": [
+        {
+          "line": 14,
+          "code": [
+            "",
+            "#include \"acl_rt.h\"",
+            "#include \"acl_op.h\""
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/local/Ascend/cann-9.1.0/include/acl/acl_rt.h",
+      "sha256": "22c603cb80ab582006d4f26697ceb14c059d7f3613cf13b3c72aeb0d3d36e3c1",
+      "hits": [
+        {
+          "line": 18,
+          "code": [
+            "#include \"acl_base.h\"",
+            "#include \"acl_rt_allocator.h\"",
+            ""
+          ]
+        },
+        {
+          "line": 2769,
+          "code": [
+            " */",
+            "ACL_FUNC_VISIBILITY aclError aclrtSynchronizeStreamWithTimeout(aclrtStream stream, int32_t timeout);",
+            ""
+          ]
+        },
+        {
+          "line": 5016,
+          "code": [
+            " */",
+            "ACL_FUNC_VISIBILITY aclError aclrtGetPhyDevIdByLogicDevId(const int32_t logicDevId, int32_t *const phyDevId);",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/usr/local/Ascend/cann-9.1.0/include/acl/acl_rt_api.h",
+      "sha256": "f580ded0d08ce3cab4458078e5fee4fdaf538109d374f44662986e7fb9e4ce54",
+      "hits": [
+        {
+          "line": 14,
+          "code": [
+            "",
+            "#include \"acl_rt.h\"",
+            ""
+          ]
+        },
+        {
+          "line": 25,
+          "code": [
+            "{",
+            "    return ::aclrtSynchronizeStreamWithTimeout(stream, timeout);",
+            "}"
+          ]
+        }
+      ]
+    }
+  ]
+}

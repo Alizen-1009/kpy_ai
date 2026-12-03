@@ -1,0 +1,33 @@
+{
+  "endpoint": [
+    [
+      "http://127.0.0.1:18561",
+      "colocated-a"
+    ],
+    [
+      "http://127.0.0.1:18562",
+      "colocated-b"
+    ]
+  ],
+  "corpus": "prompts.jsonl.gz",
+  "out": "B-measure-01/C1",
+  "mode": "measure",
+  "concurrency": 1,
+  "warmup": 10,
+  "seconds": 60.0,
+  "round_timeout": 3600.0,
+  "drain_timeout": 1200.0,
+  "request_timeout": 1200.0,
+  "metrics_period": 2,
+  "metrics_timeout": 5,
+  "settle_timeout": 30,
+  "allow_usage_fallback": false,
+  "prompts": 1024,
+  "started_utc": "2026-12-01T06:52:38Z",
+  "client_sha256": "dd6d491277ef790e1fac85702111a35722b021cfe9f421717215ec724623de62",
+  "corpus_uncompressed_sha256": "fc9c2e990af07c4dc64f2a35805a8af8db82a3e032df4b2c70f4512e65354643",
+  "expected_usage": [
+    1024,
+    256
+  ]
+}

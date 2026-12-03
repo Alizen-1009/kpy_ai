@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/continue_after_cache.py", line 70, in main
+    pd(strategy,int(tag.removeprefix('pd-window')))
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/drive_after_a_all.py", line 29, in pd
+    run(C,"run_pd.py",[layout,str(budget),mode,tag,strategy],scenario+".log")
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/drive_after_a.py", line 18, in run
+    subprocess.run([sys.executable,'-Bu',str(folder/file),*args],cwd=folder,
+  File "/usr/lib64/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-Bu', '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py', 'split', '8192', 'spec0', 't3b8192', 'whole-block']' returned non-zero exit status 1.
+

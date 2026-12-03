@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/inspect_owned_failure.py", line 33, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/inspect_owned_failure.py", line 16, in main
+    g.need(not any(text in raw for text in drift),'deployment guard or site drift requires protected exit')
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/site_guard.py", line 26, in need
+    raise RuntimeError(str(msg))
+RuntimeError: deployment guard or site drift requires protected exit

@@ -1,0 +1,20 @@
+[
+  "docker",
+  "exec",
+  "-w",
+  "/workspace/collective-profiles",
+  "-e",
+  "PYTHONDONTWRITEBYTECODE=1",
+  "-e",
+  "OMP_NUM_THREADS=2",
+  "73c0c90b917917a756d04f5fbfa0b7f722f28dd69cc311c1f81b7721af2e3442",
+  "timeout",
+  "-k",
+  "15",
+  "420",
+  "python3",
+  "-B",
+  "-c",
+  "from torch_npu.profiler.profiler import analyse; import sys; analyse(sys.argv[1],max_process_number=1)",
+  "/workspace/collective-profiles/dp0_pp0_tp4_dcp0_ep4_rank4_263_20261202131024477_ascend_pt"
+]

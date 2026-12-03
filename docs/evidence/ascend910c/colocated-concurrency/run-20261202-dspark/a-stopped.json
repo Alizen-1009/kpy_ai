@@ -1,0 +1,212 @@
+{
+  "Id": "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3",
+  "Name": "/yuhao-colocated-a-20261201",
+  "Image": "sha256:1f2c08195c5b119aa9a107861fa2efa5d2b93b161f1ae91cb5358923a78cbcef",
+  "State": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-01T02:15:27.189053488Z",
+    "FinishedAt": "2026-12-02T01:02:28.399770926Z"
+  },
+  "RestartCount": 0,
+  "Mounts": [
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/engram_hash.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_hash.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/engram_gate.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_gate.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/rope_dsv4.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ops/rope_dsv4.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/dsa_v1.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/attention/dsa_v1.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/token_dispatcher_moemask.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/token_dispatcher.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/engram_hbm.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_hbm.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/model.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/model.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/scripts/serve_v2.sh",
+      "Destination": "/opt/dsv41/scripts/serve_v2.sh",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-a-20261201/runtime/workspace",
+      "Destination": "/workspace",
+      "Mode": "",
+      "RW": true,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+      "Destination": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/ascend_forward_context.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ascend_forward_context.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/colocated-a-20261201/runtime/cache",
+      "Destination": "/numba_cache",
+      "Mode": "",
+      "RW": true,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/usr/local/Ascend/driver",
+      "Destination": "/usr/local/Ascend/driver",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/engram_jit_kernel.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_jit_kernel.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/payload/p1-20261121T203514Z-4f842308/patches/files/engram_plan_kernel.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_plan_kernel.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    }
+  ],
+  "labels": {
+    "experiment": "colocated-concurrency",
+    "org.opencontainers.image.version": "22.04",
+    "owner": "yuhao-vllm-repro",
+    "replica": "A",
+    "run_id": "colocated-a-20261201"
+  },
+  "devices": [
+    {
+      "PathOnHost": "/dev/davinci10",
+      "PathInContainer": "/dev/davinci10",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci11",
+      "PathInContainer": "/dev/davinci11",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci12",
+      "PathInContainer": "/dev/davinci12",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci13",
+      "PathInContainer": "/dev/davinci13",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci14",
+      "PathInContainer": "/dev/davinci14",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci15",
+      "PathInContainer": "/dev/davinci15",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci8",
+      "PathInContainer": "/dev/davinci8",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci9",
+      "PathInContainer": "/dev/davinci9",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci_manager",
+      "PathInContainer": "/dev/davinci_manager",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/devmm_svm",
+      "PathInContainer": "/dev/devmm_svm",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/hisi_hdc",
+      "PathInContainer": "/dev/hisi_hdc",
+      "CgroupPermissions": "rwm"
+    }
+  ],
+  "log_config": {
+    "Type": "json-file",
+    "Config": {
+      "max-file": "3",
+      "max-size": "100m"
+    }
+  }
+}

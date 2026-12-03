@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/matrix_after_gate.py", line 15, in matrix
+    run(C,'run_pd.py',[layout,str(budget),mode,tag,strategy],f'{tag}-{layout}-{mode}.log')
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/drive_after_a.py", line 18, in run
+    subprocess.run([sys.executable,'-Bu',str(folder/file),*args],cwd=folder,
+  File "/usr/lib64/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-Bu', '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py', 'interleave', '8192', 'spec0', 't5b8192', 'whole-block']' returned non-zero exit status 1.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/continue_after_cache.py", line 90, in <module>
+    
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/continue_after_cache.py", line 72, in main
+    else:from matrix_after_gate import matrix
+             ^^^^^^^^^^^^^^^^^^
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/matrix_after_gate.py", line 21, in matrix
+    run(C,'rejected_site.py',[folder.name],f'{tag}-{layout}-{mode}-rejected-site.log')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/site_guard.py", line 182, in snapshot
+    need(set(ids)==set(active)|({ORIG} if r['State']['Running'] else set()),('foreign container',ids))
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-a-patched/site_guard.py", line 26, in need
+    raise RuntimeError(str(msg))
+RuntimeError: ('foreign container', ['1adfa0bd58dd6edec333402ac0d901dc17d35ce91ea2797d5bbc53adcdeeb3a4', '11eb79d5d523fd62eeead0855fabd15fb5b11136e3b1fea694a7e7adb63936b5'])

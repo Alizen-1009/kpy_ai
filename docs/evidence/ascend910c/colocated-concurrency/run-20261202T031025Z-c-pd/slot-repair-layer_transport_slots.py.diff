@@ -1,0 +1,42 @@
+--- v1/layer_transport_slots.py
++++ v2/layer_transport_slots.py
+@@ -33,6 +33,39 @@
+ 
+ def layer_number(name):
+     return int(name.rsplit(".layers.", 1)[1].split(".", 1)[0])
++
++def register_slots(worker, caches, region_type):
++    """Use the compressed-model physical arenas, retaining the real per-plane offsets."""
++    ptrs, lengths = [], []
++    layouts = []
++    n = worker.kv_cache_config.num_blocks
++    for slot in worker.kv_cache_config.kv_cache_tensors:
++        planes = []
++        for name in slot.shared_by:
++            values = caches[name]
++            for tensor in (values if isinstance(values, (list, tuple)) else [values]):
++                stride = tensor.stride(0) * tensor.element_size()
++                page = tensor[0].numel() * tensor.element_size()
++                require(tensor.shape[0] == n and tensor[0].is_contiguous() and 0 < page <= stride,
++                        ("invalid arena plane", name, list(tensor.shape), page, stride))
++                planes.append((name, tensor.data_ptr(), stride, page))
++        require(planes, "native slot has no tensor views")
++        base = min(p[1] for p in planes)
++        strides = {p[2] for p in planes}
++        require(len(strides)==1, ("different physical page strides within one arena", strides))
++        span = n * next(iter(strides))
++        require(span == slot.size and span <= 2**32, ("registered size differs from allocator", span, slot.size))
++        require(all(base <= offset and offset + (n-1)*stride + page <= base+span
++                    for _,offset,stride,page in planes), "plane extends beyond its allocated arena")
++        ptrs.append(base)
++        lengths.append(span)
++        layouts.append(dict(base=base, length=span, members=sorted(slot.shared_by), plane_count=len(planes)))
++    require(len(ptrs)==4 and len(set(ptrs))==4, "expected four distinct V4.1 allocator arenas")
++    addresses=sorted(zip(ptrs,lengths))
++    require(all(a+l<=b for (a,l),(b,_) in zip(addresses,addresses[1:])), "model allocator arenas overlap")
++    audit.write_once(audit.BASE/f"registration-arenas-rank{worker.tp_rank}.json",dict(rank=worker.tp_rank, slots=layouts))
++    return region_type(ptrs=ptrs,lengths=lengths)
++
+ 
+ def check_geometry(worker, caches, regions):
+     groups = worker.kv_cache_config.kv_cache_groups

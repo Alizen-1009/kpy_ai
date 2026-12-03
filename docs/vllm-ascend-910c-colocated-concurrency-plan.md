@@ -2,7 +2,7 @@
 
 **决策：先建立一个 TP8/EP8 实例的连续批处理基线，再以两套独立 TP8/EP8 副本作为全机主候选。暂不启用 vLLM 内建 DP=2，也不做 P/D 分离。** 这是待验证方案，不是新测的性能结果。
 
-**执行记录（2026-12-01 UTC）：** [首次预检与阻塞原因](evidence/ascend910c/colocated-concurrency/preflight-20261201/RESULT.md)。初检时历史权重盘未挂载；经用户确认后于 02:03 UTC [恢复原数据卷的宿主机读写挂载](evidence/ascend910c/colocated-concurrency/preflight-20261201/restore-volume.txt)，复核模型索引和冻结部署目录可读，余量 996G，未改 fstab。[配置 A](evidence/ascend910c/colocated-concurrency/run-20261201/deployment-A/RESULT.md) 已就绪并验证真实 1024/256 usage，`max_num_seqs=32`，FULL decode graph 仅 capture batch 1。闭环客户端已在 910C 通过 11 项 mock 测试。已提交 A 的 C=32、128 pilot（与正式吞吐分开），B 尚未启动。
+**执行记录（2026-12-01 UTC）：** [首次预检与阻塞原因](evidence/ascend910c/colocated-concurrency/preflight-20261201/RESULT.md)。初检时历史权重盘未挂载；经用户确认后于 02:03 UTC [恢复原数据卷的宿主机读写挂载](evidence/ascend910c/colocated-concurrency/preflight-20261201/restore-volume.txt)，复核模型索引和冻结部署目录可读，余量 996G，未改 fstab。[配置 A](evidence/ascend910c/colocated-concurrency/run-20261201/deployment-A/RESULT.md) 已就绪并验证真实 1024/256 usage，`max_num_seqs=32`，FULL decode graph 仅 capture batch 1。闭环客户端已在 910C 通过 11 项 mock 测试。[A 的九档正式扫描](evidence/ascend910c/colocated-concurrency/run-20261201/sweep-A/RESULT.md)已完成：每档 3 轮、全轮 6,147/6,147 请求成功（含预热、排空，不含校准）。C32/64/256 吞吐分别为 143.65/147.39/146.65 tok/s。C128 pilot 的排空截止错误另有保留，不计入正式曲线。[B 双副本已实际部署](evidence/ascend910c/colocated-concurrency/run-20261201/deployment-B/RESULT.md)，并通过真实 1024/256 与双端分流校验。[正式扫描](evidence/ascend910c/colocated-concurrency/run-20261201/sweep-B/RESULT.md)完成全局 C1、2、4、8 各三轮；C16 首轮预热时，B 八个 die 均报告 `_pool_kernel` 执行故障，引擎退出。[故障证据与停止依据](evidence/ascend910c/colocated-concurrency/run-20261201/sweep-B/C16-INCIDENT.md)。C32–256 未运行；B 已释放，A 原 PID 未变且已排空。
 
 ## 部署与比较对象
 

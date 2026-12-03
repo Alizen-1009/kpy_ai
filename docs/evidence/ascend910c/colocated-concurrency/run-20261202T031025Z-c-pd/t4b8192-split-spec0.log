@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py", line 328, in run
+    else:accept(folder/'accept',plabel,dlabel,oracle)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/pd_requests.py", line 262, in accept
+    raise MonolithicMismatch(str(mismatches))
+pd_requests.MonolithicMismatch: ['/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/t4b8192-split-p8192-dspec0/accept/short/output-comparison.json', '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/t4b8192-split-p8192-dspec0/accept/1024-0/output-comparison.json', '/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/t4b8192-split-p8192-dspec0/accept/1024-1/output-comparison.json']
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py", line 380, in <module>
+    run(layout,int(budget),mode,[(1024,levels),(4096,levels)],tag,*extra)
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/run_pd.py", line 335, in run
+    if d[1].get('seeded_handoff'):first_token_control(folder/'seeded-diagnostics',p,d,oracle,seeded=True)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/p_first_control.py", line 72, in capture
+    work=confirm_seed(out,p,d,rid,n,first[0]) if seeded else save_prompt_work(out,p,d,rid,n+1)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/p_first_control.py", line 20, in confirm_seed
+    g.need(len(forwarded)==1 and forwarded[0]['position']==forwarded[0]['prompt_tokens']==n and
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261202T031025Z-c-pd/site_guard.py", line 26, in need
+    raise RuntimeError(str(msg))
+RuntimeError: ('missing first generated continuation batch', [])

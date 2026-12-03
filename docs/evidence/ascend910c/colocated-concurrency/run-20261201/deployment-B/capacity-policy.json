@@ -1,0 +1,9 @@
+{
+  "floor": "ceil(live A max_usage_in_bytes/GiB) + 96GiB",
+  "guard_floor_gib": 96,
+  "cgroup_oom_protection": "on for both, failcnt must stay zero",
+  "historical_A_rss_gib": 275.08,
+  "historical_A_host_delta_gib": 290.8,
+  "historical_A_sweep_peak_cgroup_gib": 586.2,
+  "guard": "6s + sample time; abort on A health/PID/restart/failcnt drift, low available, B cgroup failure, lost data volume or deadline"
+}

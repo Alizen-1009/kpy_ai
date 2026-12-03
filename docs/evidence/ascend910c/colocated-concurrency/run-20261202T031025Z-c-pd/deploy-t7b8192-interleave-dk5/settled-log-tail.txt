@@ -1,0 +1,160 @@
+2026-12-02T13:57:43.086289652Z (APIServer pid=1) INFO 12-02 13:57:43 [cuda_graph.py:123] | 1               | 1             | 0            | NONE         | 2     |
+2026-12-02T13:57:43.086291382Z (APIServer pid=1) INFO 12-02 13:57:43 [cuda_graph.py:123] | 23              | 23            | 0            | NONE         | 1     |
+2026-12-02T13:57:43.086293082Z (APIServer pid=1) INFO 12-02 13:57:43 [cuda_graph.py:123] | 1024            | 1024          | 0            | NONE         | 1     |
+2026-12-02T13:57:43.086294542Z (APIServer pid=1) INFO 12-02 13:57:43 [cuda_graph.py:123] | 22              | 22            | 0            | NONE         | 1     |
+2026-12-02T13:57:43.086296242Z (APIServer pid=1) INFO 12-02 13:57:43 [cuda_graph.py:123] | 1023            | 1023          | 0            | NONE         | 1     |
+2026-12-02T13:57:43.086297692Z (APIServer pid=1) INFO 12-02 13:57:43 [cuda_graph.py:123] 
+2026-12-02T13:57:47.026421747Z (APIServer pid=1) INFO:     127.0.0.1:55072 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:57:47.027602612Z (APIServer pid=1) INFO:     127.0.0.1:55074 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:57:47.034148604Z (APIServer pid=1) INFO:     127.0.0.1:55084 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:57:50.038881537Z (APIServer pid=1) INFO:     127.0.0.1:55088 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:57:50.039504521Z (APIServer pid=1) INFO:     127.0.0.1:55096 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:57:50.045638466Z (APIServer pid=1) INFO:     127.0.0.1:55106 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:57:53.086859031Z (APIServer pid=1) INFO 12-02 13:57:53 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 59.5%
+2026-12-02T13:57:53.187288959Z (APIServer pid=1) INFO 12-02 13:57:53 [api_router.py:23] Starting profiler...
+2026-12-02T13:57:53.188747495Z (Worker_TP0_EP0 pid=174) INFO 12-02 13:57:53 [wrapper.py:30] GPU profiling will stop after 8 worker steps, or when stop_profile is received.
+2026-12-02T13:57:53.301175593Z (APIServer pid=1) INFO 12-02 13:57:53 [api_router.py:25] Profiler started.
+2026-12-02T13:57:53.301327189Z (APIServer pid=1) INFO:     127.0.0.1:44378 - "POST /start_profile HTTP/1.1" 200 OK
+2026-12-02T13:57:53.645472379Z (APIServer pid=1) INFO:     127.0.0.1:44390 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:57:53.654452644Z (Worker_TP2_EP2 pid=217) INFO 12-02 13:57:53 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-72207b146e2c45bbb4b58e6a847aec0d-0-af643dd1 took 1.87 ms. local_ip 127.0.0.1 local_device_id 2 remote_session_id 127.0.0.1:16427
+2026-12-02T13:57:53.654697264Z (Worker_TP4_EP4 pid=289) INFO 12-02 13:57:53 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-72207b146e2c45bbb4b58e6a847aec0d-0-af643dd1 took 1.73 ms. local_ip 127.0.0.1 local_device_id 4 remote_session_id 127.0.0.1:15342
+2026-12-02T13:57:53.654855030Z (Worker_TP6_EP6 pid=361) INFO 12-02 13:57:53 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-72207b146e2c45bbb4b58e6a847aec0d-0-af643dd1 took 1.88 ms. local_ip 127.0.0.1 local_device_id 6 remote_session_id 127.0.0.1:15101
+2026-12-02T13:57:53.654874580Z (Worker_TP1_EP1 pid=183) INFO 12-02 13:57:53 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-72207b146e2c45bbb4b58e6a847aec0d-0-af643dd1 took 2.02 ms. local_ip 127.0.0.1 local_device_id 1 remote_session_id 127.0.0.1:16364
+2026-12-02T13:57:53.654878341Z (Worker_TP7_EP7 pid=397) INFO 12-02 13:57:53 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-72207b146e2c45bbb4b58e6a847aec0d-0-af643dd1 took 1.71 ms. local_ip 127.0.0.1 local_device_id 7 remote_session_id 127.0.0.1:16700
+2026-12-02T13:57:53.654964384Z (Worker_TP3_EP3 pid=253) INFO 12-02 13:57:53 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-72207b146e2c45bbb4b58e6a847aec0d-0-af643dd1 took 2.18 ms. local_ip 127.0.0.1 local_device_id 3 remote_session_id 127.0.0.1:16900
+2026-12-02T13:57:53.655248115Z (Worker_TP0_EP0 pid=174) INFO 12-02 13:57:53 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-72207b146e2c45bbb4b58e6a847aec0d-0-af643dd1 took 2.26 ms. local_ip 127.0.0.1 local_device_id 0 remote_session_id 127.0.0.1:16753
+2026-12-02T13:57:53.655546346Z (Worker_TP5_EP5 pid=325) INFO 12-02 13:57:53 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-72207b146e2c45bbb4b58e6a847aec0d-0-af643dd1 took 2.11 ms. local_ip 127.0.0.1 local_device_id 5 remote_session_id 127.0.0.1:15619
+2026-12-02T13:57:53.663450960Z (Worker_TP7_EP7 pid=397) INFO 12-02 13:57:53 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T13:57:53.663482791Z (Worker_TP2_EP2 pid=217) INFO 12-02 13:57:53 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T13:57:53.663500672Z (Worker_TP6_EP6 pid=361) INFO 12-02 13:57:53 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T13:57:53.663800263Z (Worker_TP4_EP4 pid=289) INFO 12-02 13:57:53 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T13:57:53.663814784Z (Worker_TP1_EP1 pid=183) INFO 12-02 13:57:53 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T13:57:53.663997711Z (Worker_TP3_EP3 pid=253) INFO 12-02 13:57:53 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T13:57:53.664031162Z (Worker_TP0_EP0 pid=174) INFO 12-02 13:57:53 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T13:57:53.664222029Z (Worker_TP5_EP5 pid=325) INFO 12-02 13:57:53 [model_runner_v1.py:2251] [CED-GRAPH] one-token prompt tail forced eager
+2026-12-02T13:57:53.682432389Z (Worker_TP0_EP0 pid=174) INFO 12-02 13:57:53 [acl_graph.py:134] RUN_GRAPH_COUNTS role=target {('direct', 'NONE', None): 18, ('replay', 'FULL', 6): 523}
+2026-12-02T13:57:54.067568423Z (Worker_TP6_EP6 pid=361) [2026-12-02 13:57:54] [WARNING] [361] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+2026-12-02T13:57:54.068235309Z (Worker_TP7_EP7 pid=397) [2026-12-02 13:57:54] [WARNING] [397] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+2026-12-02T13:57:54.068778610Z (Worker_TP2_EP2 pid=217) [2026-12-02 13:57:54] [WARNING] [217] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+2026-12-02T13:57:54.069248958Z (Worker_TP4_EP4 pid=289) [2026-12-02 13:57:54] [WARNING] [289] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+2026-12-02T13:57:54.069370033Z (Worker_TP5_EP5 pid=325) [2026-12-02 13:57:54] [WARNING] [325] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+2026-12-02T13:57:54.069486227Z (Worker_TP1_EP1 pid=183) [2026-12-02 13:57:54] [WARNING] [183] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+2026-12-02T13:57:54.069513578Z (Worker_TP3_EP3 pid=253) [2026-12-02 13:57:54] [WARNING] [253] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+2026-12-02T13:57:54.070740145Z (Worker_TP0_EP0 pid=174) INFO 12-02 13:57:54 [wrapper.py:112] Max profiling iterations reached. Stopping profiler...
+2026-12-02T13:57:54.070907572Z (Worker_TP0_EP0 pid=174) [2026-12-02 13:57:54] [WARNING] [174] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+2026-12-02T13:57:54.663619470Z (Worker_TP6_EP6 pid=361) [2026-12-02 13:57:54] [ERROR] [361] profiler.py: The profiling data cannot be parsed during the daemon process, it is recommended that you use an offline parsing interface to parse the collected data. 
+2026-12-02T13:57:54.663644541Z (Worker_TP6_EP6 pid=361) For example: 
+2026-12-02T13:57:54.663647541Z (Worker_TP6_EP6 pid=361) from torch_npu.profiler.profiler import analyse
+2026-12-02T13:57:54.663651041Z (Worker_TP6_EP6 pid=361) analyse("profiling_data_path")
+2026-12-02T13:57:54.690851816Z (Worker_TP0_EP0 pid=174) [2026-12-02 13:57:54] [ERROR] [174] profiler.py: The profiling data cannot be parsed during the daemon process, it is recommended that you use an offline parsing interface to parse the collected data. 
+2026-12-02T13:57:54.690875637Z (Worker_TP0_EP0 pid=174) For example: 
+2026-12-02T13:57:54.690878347Z (Worker_TP0_EP0 pid=174) from torch_npu.profiler.profiler import analyse
+2026-12-02T13:57:54.690887397Z (Worker_TP0_EP0 pid=174) analyse("profiling_data_path")
+2026-12-02T13:57:54.690936709Z (Worker_TP0_EP0 pid=174) INFO 12-02 13:57:54 [wrapper.py:66] Profiler stopped successfully.
+2026-12-02T13:57:54.706247618Z (Worker_TP5_EP5 pid=325) [2026-12-02 13:57:54] [ERROR] [325] profiler.py: The profiling data cannot be parsed during the daemon process, it is recommended that you use an offline parsing interface to parse the collected data. 
+2026-12-02T13:57:54.706277529Z (Worker_TP5_EP5 pid=325) For example: 
+2026-12-02T13:57:54.706280579Z (Worker_TP5_EP5 pid=325) from torch_npu.profiler.profiler import analyse
+2026-12-02T13:57:54.706283079Z (Worker_TP5_EP5 pid=325) analyse("profiling_data_path")
+2026-12-02T13:57:54.732668772Z (Worker_TP2_EP2 pid=217) [2026-12-02 13:57:54] [ERROR] [217] profiler.py: The profiling data cannot be parsed during the daemon process, it is recommended that you use an offline parsing interface to parse the collected data. 
+2026-12-02T13:57:54.732710554Z (Worker_TP2_EP2 pid=217) For example: 
+2026-12-02T13:57:54.732714104Z (Worker_TP2_EP2 pid=217) from torch_npu.profiler.profiler import analyse
+2026-12-02T13:57:54.732716344Z (Worker_TP2_EP2 pid=217) analyse("profiling_data_path")
+2026-12-02T13:57:54.732718324Z (Worker_TP3_EP3 pid=253) [2026-12-02 13:57:54] [ERROR] [253] profiler.py: The profiling data cannot be parsed during the daemon process, it is recommended that you use an offline parsing interface to parse the collected data. 
+2026-12-02T13:57:54.732720704Z (Worker_TP3_EP3 pid=253) For example: 
+2026-12-02T13:57:54.732722325Z (Worker_TP3_EP3 pid=253) from torch_npu.profiler.profiler import analyse
+2026-12-02T13:57:54.732724185Z (Worker_TP3_EP3 pid=253) analyse("profiling_data_path")
+2026-12-02T13:57:54.744807879Z (Worker_TP1_EP1 pid=183) [2026-12-02 13:57:54] [ERROR] [183] profiler.py: The profiling data cannot be parsed during the daemon process, it is recommended that you use an offline parsing interface to parse the collected data. 
+2026-12-02T13:57:54.744834940Z (Worker_TP1_EP1 pid=183) For example: 
+2026-12-02T13:57:54.744838020Z (Worker_TP1_EP1 pid=183) from torch_npu.profiler.profiler import analyse
+2026-12-02T13:57:54.744840250Z (Worker_TP1_EP1 pid=183) analyse("profiling_data_path")
+2026-12-02T13:57:54.745476474Z (Worker_TP4_EP4 pid=289) [2026-12-02 13:57:54] [ERROR] [289] profiler.py: The profiling data cannot be parsed during the daemon process, it is recommended that you use an offline parsing interface to parse the collected data. 
+2026-12-02T13:57:54.745499425Z (Worker_TP4_EP4 pid=289) For example: 
+2026-12-02T13:57:54.745502825Z (Worker_TP4_EP4 pid=289) from torch_npu.profiler.profiler import analyse
+2026-12-02T13:57:54.745504956Z (Worker_TP4_EP4 pid=289) analyse("profiling_data_path")
+2026-12-02T13:57:54.745507066Z (Worker_TP7_EP7 pid=397) [2026-12-02 13:57:54] [ERROR] [397] profiler.py: The profiling data cannot be parsed during the daemon process, it is recommended that you use an offline parsing interface to parse the collected data. 
+2026-12-02T13:57:54.745509236Z (Worker_TP7_EP7 pid=397) For example: 
+2026-12-02T13:57:54.745530757Z (Worker_TP7_EP7 pid=397) from torch_npu.profiler.profiler import analyse
+2026-12-02T13:57:54.745533657Z (Worker_TP7_EP7 pid=397) analyse("profiling_data_path")
+2026-12-02T13:57:55.323342562Z (Worker_TP6_EP6 pid=361) [bneck] mode=stock steps=560 dec=20 d2h=11.432 hash=0.509 hp=674.944 meta=0.002 pad=0.128 route=2.404 total=15.045 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:55.323372844Z (Worker_TP1_EP1 pid=183) [bneck] mode=stock steps=560 dec=20 d2h=5.101 hash=0.491 hp=675.054 meta=0.002 pad=0.133 route=2.447 total=8.702 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:55.323375904Z (Worker_TP2_EP2 pid=217) [bneck] mode=stock steps=560 dec=20 d2h=6.322 hash=0.496 hp=675.103 meta=0.002 pad=0.135 route=2.420 total=9.916 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:55.323378704Z (Worker_TP4_EP4 pid=289) [bneck] mode=stock steps=560 dec=20 d2h=4.851 hash=0.492 hp=674.888 meta=0.002 pad=0.141 route=2.446 total=8.466 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:55.323381034Z (Worker_TP7_EP7 pid=397) [bneck] mode=stock steps=560 dec=20 d2h=6.795 hash=0.488 hp=674.982 meta=0.002 pad=0.135 route=2.414 total=10.371 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:55.323383034Z (Worker_TP3_EP3 pid=253) [bneck] mode=stock steps=560 dec=20 d2h=5.292 hash=0.475 hp=675.073 meta=0.002 pad=0.147 route=2.434 total=8.886 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:55.323385234Z (Worker_TP5_EP5 pid=325) [bneck] mode=stock steps=560 dec=20 d2h=6.430 hash=0.508 hp=675.035 meta=0.002 pad=0.146 route=2.444 total=10.057 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:55.323387224Z (Worker_TP0_EP0 pid=174) [bneck] mode=stock steps=560 dec=20 d2h=5.146 hash=0.504 hp=675.067 meta=0.002 pad=0.152 route=2.589 total=8.686 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:56.125994075Z (Worker_TP6_EP6 pid=361) [bneck] mode=stock steps=580 dec=20 d2h=6.577 hash=0.425 hp=40.106 meta=0.002 pad=0.120 route=2.067 total=9.730 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:56.126019706Z (Worker_TP1_EP1 pid=183) [bneck] mode=stock steps=580 dec=20 d2h=5.407 hash=0.411 hp=40.095 meta=0.002 pad=0.124 route=2.099 total=8.560 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:56.126023166Z (Worker_TP2_EP2 pid=217) [bneck] mode=stock steps=580 dec=20 d2h=5.395 hash=0.413 hp=40.092 meta=0.002 pad=0.127 route=2.089 total=8.550 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:56.126025526Z (Worker_TP4_EP4 pid=289) [bneck] mode=stock steps=580 dec=20 d2h=5.107 hash=0.420 hp=40.105 meta=0.002 pad=0.133 route=2.125 total=8.270 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:56.126027627Z (Worker_TP7_EP7 pid=397) [bneck] mode=stock steps=580 dec=20 d2h=6.534 hash=0.413 hp=40.099 meta=0.002 pad=0.128 route=2.078 total=9.684 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:56.126029657Z (Worker_TP5_EP5 pid=325) [bneck] mode=stock steps=580 dec=20 d2h=4.342 hash=0.420 hp=40.097 meta=0.002 pad=0.140 route=2.109 total=7.529 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:56.126031607Z (Worker_TP3_EP3 pid=253) [bneck] mode=stock steps=580 dec=20 d2h=5.141 hash=0.390 hp=40.106 meta=0.002 pad=0.146 route=2.116 total=8.312 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:56.126053408Z (Worker_TP0_EP0 pid=174) [bneck] mode=stock steps=580 dec=20 d2h=3.731 hash=0.401 hp=40.096 meta=0.002 pad=0.145 route=2.414 total=6.931 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:56.932603320Z (Worker_TP6_EP6 pid=361) [bneck] mode=stock steps=600 dec=20 d2h=6.686 hash=0.453 hp=40.360 meta=0.002 pad=0.120 route=2.127 total=9.894 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:56.932632051Z (Worker_TP7_EP7 pid=397) [bneck] mode=stock steps=600 dec=20 d2h=6.681 hash=0.412 hp=40.338 meta=0.002 pad=0.126 route=2.167 total=9.887 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:56.932635211Z (Worker_TP1_EP1 pid=183) [bneck] mode=stock steps=600 dec=20 d2h=5.524 hash=0.410 hp=40.353 meta=0.002 pad=0.124 route=2.182 total=8.728 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:56.932637481Z (Worker_TP2_EP2 pid=217) [bneck] mode=stock steps=600 dec=20 d2h=5.630 hash=0.412 hp=40.349 meta=0.002 pad=0.126 route=2.191 total=8.850 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:56.932639741Z (Worker_TP3_EP3 pid=253) [bneck] mode=stock steps=600 dec=20 d2h=5.148 hash=0.390 hp=40.360 meta=0.002 pad=0.144 route=2.196 total=8.361 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:56.932641752Z (Worker_TP5_EP5 pid=325) [bneck] mode=stock steps=600 dec=20 d2h=4.367 hash=0.422 hp=40.364 meta=0.002 pad=0.140 route=2.190 total=7.600 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:56.932643572Z (Worker_TP4_EP4 pid=289) [bneck] mode=stock steps=600 dec=20 d2h=5.062 hash=0.421 hp=40.366 meta=0.002 pad=0.132 route=2.169 total=8.279 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:56.932645342Z (Worker_TP0_EP0 pid=174) [bneck] mode=stock steps=600 dec=20 d2h=3.694 hash=0.412 hp=40.396 meta=0.002 pad=0.145 route=2.451 total=6.943 n=6 padded=6 max=8192 lookup=(8192, 6144) fake=0 mirror=0/0
+2026-12-02T13:57:57.492036110Z (APIServer pid=1) INFO:     127.0.0.1:44406 - "POST /v1/completions HTTP/1.1" 200 OK
+2026-12-02T13:57:57.499595580Z (APIServer pid=1) INFO:     127.0.0.1:44420 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:57:57.505696205Z (APIServer pid=1) INFO 12-02 13:57:57 [api_router.py:31] Stopping profiler...
+2026-12-02T13:57:57.531655922Z (APIServer pid=1) INFO 12-02 13:57:57 [api_router.py:33] Profiler stopped.
+2026-12-02T13:57:57.531771386Z (APIServer pid=1) INFO:     127.0.0.1:44424 - "POST /stop_profile HTTP/1.1" 200 OK
+2026-12-02T13:58:03.087063166Z (APIServer pid=1) INFO 12-02 13:58:03 [loggers.py:310] Engine 000: Avg prompt throughput: 0.1 tokens/s, Avg generation throughput: 25.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 63.2%
+2026-12-02T13:58:03.087353157Z (APIServer pid=1) INFO 12-02 13:58:03 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 3.63, Accepted throughput: 9.35 tokens/s, Drafted throughput: 17.75 tokens/s, Accepted: 187 tokens, Drafted: 355 tokens, Per-position acceptance rate: 0.761, 0.690, 0.535, 0.366, 0.282, Avg Draft acceptance rate: 52.7%
+2026-12-02T13:58:03.087649848Z (APIServer pid=1) INFO 12-02 13:58:03 [cuda_graph.py:123] **CUDAGraph Config Settings:**
+2026-12-02T13:58:03.087692960Z (APIServer pid=1) INFO 12-02 13:58:03 [cuda_graph.py:123] 
+2026-12-02T13:58:03.087695510Z (APIServer pid=1) INFO 12-02 13:58:03 [cuda_graph.py:123] - Mode: FULL_DECODE_ONLY
+2026-12-02T13:58:03.087697450Z (APIServer pid=1) INFO 12-02 13:58:03 [cuda_graph.py:123] - Capture sizes: [6]
+2026-12-02T13:58:03.087699090Z (APIServer pid=1) INFO 12-02 13:58:03 [cuda_graph.py:123] 
+2026-12-02T13:58:03.087700730Z (APIServer pid=1) INFO 12-02 13:58:03 [cuda_graph.py:123] **CUDAGraph Stats:**
+2026-12-02T13:58:03.087702320Z (APIServer pid=1) INFO 12-02 13:58:03 [cuda_graph.py:123] 
+2026-12-02T13:58:03.087703940Z (APIServer pid=1) INFO 12-02 13:58:03 [cuda_graph.py:123] | Unpadded Tokens | Padded Tokens | Num Paddings | Runtime Mode | Count |
+2026-12-02T13:58:03.087705540Z (APIServer pid=1) INFO 12-02 13:58:03 [cuda_graph.py:123] |-----------------|---------------|--------------|--------------|-------|
+2026-12-02T13:58:03.087707200Z (APIServer pid=1) INFO 12-02 13:58:03 [cuda_graph.py:123] | 6               | 6             | 0            | FULL         | 72    |
+2026-12-02T13:58:03.087708740Z (APIServer pid=1) INFO 12-02 13:58:03 [cuda_graph.py:123] | 1               | 1             | 0            | NONE         | 1     |
+2026-12-02T13:58:03.087710231Z (APIServer pid=1) INFO 12-02 13:58:03 [cuda_graph.py:123] 
+2026-12-02T13:58:13.088217017Z (APIServer pid=1) INFO 12-02 13:58:13 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 63.2%
+2026-12-02T13:59:45.959818519Z (APIServer pid=1) INFO:     127.0.0.1:42228 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:59:45.960810957Z (APIServer pid=1) INFO:     127.0.0.1:42230 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:59:45.968058675Z (APIServer pid=1) INFO:     127.0.0.1:42234 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T13:59:48.972484287Z (APIServer pid=1) INFO:     127.0.0.1:42248 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T13:59:48.973199074Z (APIServer pid=1) INFO:     127.0.0.1:42258 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T13:59:48.979947363Z (APIServer pid=1) INFO:     127.0.0.1:42272 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T14:01:40.189263739Z (APIServer pid=1) INFO:     127.0.0.1:54300 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T14:01:40.190167724Z (APIServer pid=1) INFO:     127.0.0.1:54312 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T14:01:40.197311468Z (APIServer pid=1) INFO:     127.0.0.1:54318 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T14:01:43.201663391Z (APIServer pid=1) INFO:     127.0.0.1:37452 - "GET /health HTTP/1.1" 200 OK
+2026-12-02T14:01:43.202333897Z (APIServer pid=1) INFO:     127.0.0.1:37462 - "GET /v1/models HTTP/1.1" 200 OK
+2026-12-02T14:01:43.209057675Z (APIServer pid=1) INFO:     127.0.0.1:37476 - "GET /metrics HTTP/1.1" 200 OK
+2026-12-02T14:01:55.464683043Z (APIServer pid=1) INFO 12-02 14:01:55 [launcher.py:112] [shutdown] API server: shutdown triggered
+2026-12-02T14:01:55.464769116Z (APIServer pid=1) INFO 12-02 14:01:55 [launcher.py:128] [shutdown] API server: stopping engine client mode=abort timeout=0s
+2026-12-02T14:01:55.465425421Z (APIServer pid=1) INFO 12-02 14:01:55 [core_client.py:686] [shutdown] MPClient: start timeout=0s
+2026-12-02T14:01:55.465634029Z (APIServer pid=1) INFO 12-02 14:01:55 [core_client.py:688] [shutdown] MPClient: stopping engine manager
+2026-12-02T14:01:55.465738683Z (APIServer pid=1) INFO 12-02 14:01:55 [utils.py:612] [shutdown] Process manager: send sigterm to process EngineCore
+2026-12-02T14:01:55.465818676Z (APIServer pid=1) WARNING 12-02 14:01:55 [utils.py:632] [shutdown] Process manager: force killing remaining processes count=1
+2026-12-02T14:01:55.465871868Z (APIServer pid=1) WARNING 12-02 14:01:55 [utils.py:637] [shutdown] Process manager: force killing remaining process EngineCore pid 157
+2026-12-02T14:01:55.466092007Z (EngineCore pid=157) INFO 12-02 14:01:55 [core.py:1332] [shutdown] EngineCore: trigger received signal=SIGTERM
+2026-12-02T14:01:55.466398019Z (EngineCore pid=157) INFO 12-02 14:01:55 [core.py:1468] [shutdown] EngineCore: start mode=abort timeout=0s
+2026-12-02T14:01:55.466499642Z (EngineCore pid=157) INFO 12-02 14:01:55 [core.py:1499] [shutdown] EngineCore: request processing complete; starting resource teardown
+2026-12-02T14:01:55.466648768Z (EngineCore pid=157) INFO 12-02 14:01:55 [core.py:1345] [shutdown] EngineCore: exiting busy loop
+2026-12-02T14:01:55.466911698Z (EngineCore pid=157) INFO 12-02 14:01:55 [multiproc_executor.py:440] [shutdown] Executor: waiting for worker exit count=8
+2026-12-02T14:01:55.467206830Z (Worker_TP0_EP0 pid=174) INFO 12-02 14:01:55 [multiproc_executor.py:804] Parent process exited, terminating worker queues
+2026-12-02T14:01:55.467678438Z (Worker_TP0_EP0 pid=174) INFO 12-02 14:01:55 [wrapper.py:142] Shutting down profiler
+2026-12-02T14:01:55.513757259Z (APIServer pid=1) INFO 12-02 14:01:55 [core_client.py:690] [shutdown] MPClient: engine manager stopped
+2026-12-02T14:01:55.513873473Z (APIServer pid=1) INFO 12-02 14:01:55 [core_client.py:691] [shutdown] MPClient: cleaning up background resources
+2026-12-02T14:01:55.514035879Z (APIServer pid=1) INFO 12-02 14:01:55 [core_client.py:693] [shutdown] MPClient: complete
+2026-12-02T14:01:55.612497613Z (APIServer pid=1) INFO 12-02 14:01:55 [launcher.py:137] [shutdown] API server: engine client stopped
+2026-12-02T14:01:55.612524174Z (APIServer pid=1) INFO 12-02 14:01:55 [launcher.py:140] [shutdown] API server: signalling HTTP server shutdown
+2026-12-02T14:01:55.718909413Z (APIServer pid=1) INFO 12-02 14:01:55 [launcher.py:161] [shutdown] API server: shutting down FastAPI HTTP server
+2026-12-02T14:01:55.719080100Z (APIServer pid=1) INFO:     Shutting down
+2026-12-02T14:01:55.819418046Z (APIServer pid=1) INFO:     Waiting for application shutdown.
+2026-12-02T14:01:55.819603823Z (APIServer pid=1) INFO:     Application shutdown complete.
+2026-12-02T14:01:56.519134327Z /usr/local/python3.12.13/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 248 leaked semaphore objects to clean up at shutdown
+2026-12-02T14:01:56.519171199Z   warnings.warn('resource_tracker: There appear to be %d '
+2026-12-02T14:01:56.520231409Z /usr/local/python3.12.13/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 10 leaked shared_memory objects to clean up at shutdown
+2026-12-02T14:01:56.520249190Z   warnings.warn('resource_tracker: There appear to be %d '

@@ -1,0 +1,25 @@
+transfer,placement,prefill_budget,decode_mode,stage,status,expected_formal_points,recorded_error,producer_healthy_after_error,accepted_oracles,rejected_output_oracles,measured_1024,measured_4096
+whole-block,split,8192,spec0,t1b8192-split-p8192-dspec0,correctness rejected,18,,,0,1,0,0
+whole-block,split,8192,spec0,t2b8192-split-p8192-dspec0,correctness rejected,18,,,0,3,0,0
+whole-block,split,8192,spec0,t3b8192-split-p8192-dspec0,correctness rejected,18,,,0,3,0,0
+whole-block,split,8192,spec0,t4b8192-split-p8192-dspec0,correctness rejected,18,,,0,3,0,0
+whole-block,split,8192,spec0,t7b8192-split-p8192-dspec0,correctness rejected,18,monolithic-output-divergence,True,0,3,0,0
+whole-block,split,8192,k5,t7b8192-r1-split-p8192-dk5,correctness rejected,18,monolithic-output-divergence,True,1,2,0,0
+whole-block,split,8192,k5,t7b8192-split-p8192-dk5,model deployment or transport gate failure,18,model deployment or transport gate failure,True,0,0,0,0
+whole-block,split,2048,spec0,t7b2048-split-p2048-dspec0,correctness rejected,18,monolithic-output-divergence,True,0,3,0,0
+whole-block,split,2048,k5,t7b2048-split-p2048-dk5,correctness rejected,18,monolithic-output-divergence,True,0,3,0,0
+whole-block,interleave,8192,spec0,t5b8192-interleave-p8192-dspec0,correctness rejected,18,,,0,3,0,0
+whole-block,interleave,8192,spec0,t7b8192-interleave-p8192-dspec0,correctness rejected,18,monolithic-output-divergence,True,1,2,0,0
+whole-block,interleave,8192,k5,t7b8192-interleave-p8192-dk5,correctness rejected,18,monolithic-output-divergence,True,0,3,0,0
+whole-block,interleave,2048,spec0,t7b2048-interleave-p2048-dspec0,correctness rejected,18,monolithic-output-divergence,True,0,3,0,0
+whole-block,interleave,2048,k5,t7b2048-interleave-p2048-dk5,correctness rejected,18,monolithic-output-divergence,True,0,3,0,0
+layerwise,split,8192,spec0,ly6b8192-split-p8192-dspec0,model deployment or transport gate failure,18,model deployment or transport gate failure,False,0,0,0,0
+layerwise,split,8192,spec0,ly7b8192-split-p8192-dspec0,correctness rejected,18,monolithic-output-divergence,True,0,3,0,0
+layerwise,split,8192,k5,ly7b8192-split-p8192-dk5,correctness rejected,18,monolithic-output-divergence,True,0,3,0,0
+layerwise,split,2048,spec0,ly7b2048-split-p2048-dspec0,correctness rejected,18,monolithic-output-divergence,True,0,3,0,0
+layerwise,split,2048,k5,ly7b2048-split-p2048-dk5,correctness rejected,18,monolithic-output-divergence,True,0,3,0,0
+layerwise,interleave,8192,spec0,ly6b8192-interleave-p8192-dspec0,correctness rejected,18,,,0,1,0,0
+layerwise,interleave,8192,spec0,ly7b8192-interleave-p8192-dspec0,correctness rejected,18,monolithic-output-divergence,True,0,3,0,0
+layerwise,interleave,8192,k5,ly7b8192-interleave-p8192-dk5,correctness rejected,18,monolithic-output-divergence,True,0,3,0,0
+layerwise,interleave,2048,spec0,ly7b2048-interleave-p2048-dspec0,correctness rejected,18,monolithic-output-divergence,True,0,3,0,0
+layerwise,interleave,2048,k5,ly7b2048-interleave-p2048-dk5,correctness rejected,18,monolithic-output-divergence,True,0,3,0,0
