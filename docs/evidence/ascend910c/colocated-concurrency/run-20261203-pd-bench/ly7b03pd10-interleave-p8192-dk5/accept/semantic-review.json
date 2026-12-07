@@ -1,0 +1,15 @@
+{
+  "cids": [
+    "ef73ec04a40102d588043ba53a92bd8936f4904c76b2677352c319ad6c1de7ec",
+    "8567de0da993093fcaba054f9f5b7f28a6285793fccca29690fb1c68dc932274"
+  ],
+  "hashes": {
+    "short": "53beeed8735203d2fc3a3ba74a34b8ef13b17ba11b166037b5df2bbac4843947",
+    "1024-0": "9853b617b7f4e83f093f1cd9563924637c883a910c2c49d710075aef462d74de",
+    "1024-1": "38f3980dcdf3e8b62b9c1d9e8fcfaa0d8b37e714c0a2f60d00b20ccb7ca98452",
+    "4096-0": "8baf303d2329baad742e2ed7b4faa253ac2edffa53e7b3f68f2b397824f71786"
+  },
+  "verdict": "pass",
+  "basis": "短例衔接 try 正常退出时执行 else。1024-0 用 ExceptionGroup、TypeError 与 OSError 说明 except* 分组匹配、as 清理及 sys.exception()。1024-1 连贯说明富比较、NotImplemented、默认同一性和哈希一致性。4096-0 续写解释器退出时的全局变量和 __del__，随后解释 __repr__ 以及与 __str__ 的关系。四条语义可读，符合固定长度输入的主题。",
+  "utc": "2026-12-04T00:59:46.171144+00:00"
+}

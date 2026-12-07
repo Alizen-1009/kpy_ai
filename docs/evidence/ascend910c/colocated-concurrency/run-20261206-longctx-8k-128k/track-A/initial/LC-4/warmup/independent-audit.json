@@ -1,0 +1,65 @@
+{
+  "phase": "warmup",
+  "checked_streams": 2,
+  "verified_target_tokens": 2048,
+  "direct_text_review_flags": [
+    {
+      "id": "LC-4-warmup-002",
+      "unique_trigram_ratio": 0.1527,
+      "words": 657,
+      "alpha_fraction": 0.6855,
+      "head": "’t want to be dukes, all these people, who are all either great lords or villagers, will never be reconciled to me. If I had been a nobleman——”\n\n“What, you are not a nobleman, Porthos?”\n\n“No, I am not a nobleman.”\n\n“But you have a title, I suppose?”\n\n“I have a title, yes, but it is not mine.”\n\n“What is it, then?”\n\n“Du Vallon, from my father, de Bra",
+      "tail": "tle, I suppose?”\n\n“I have a title, yes, but it is not mine.”\n\n“What is it, then?”\n\n“Du Vallon, from my father, de Bracieux from my mother, de Pierrefonds from my wife. I am a plebeian, my friend; I am a nobody. I am not of noble blood.”\n\n“What, Porthos, you are not a nobleman? You are a baron?”\n\n“No"
+    }
+  ],
+  "target_by_client_endpoint": {
+    "v41-lc1206-lca-left": 2048
+  },
+  "visible_outputs": [
+    {
+      "id": "LC-4-warmup-002",
+      "words": 657,
+      "trigram_diversity": 0.1527,
+      "alpha_fraction": 0.6855,
+      "head": "’t want to be dukes, all these people, who are all either great lords or villagers, will never be reconciled to me. If I",
+      "tail": " a nobody. I am not of noble blood.”\n\n“What, Porthos, you are not a nobleman? You are a baron?”\n\n“No",
+      "text_sha256": "5365c3e79da1ed5dc55612fd261648da90e13d5a65d404fe9e358713db7e3894"
+    },
+    {
+      "id": "LC-4-warmup-001",
+      "words": 706,
+      "trigram_diversity": 0.5469,
+      "alpha_fraction": 0.7129,
+      "head": " Planchet under present circumstances. While he turned this over in his mind Planchet did his best to make up for lost t",
+      "tail": "het.”\n\n“Yes, sir, and I have a hundred pistoles.”\n\n“Well, then, Planchet, I will go into partnership",
+      "text_sha256": "f8291750f52895869739772c5940f0032aa54c915723711a205b524c5e684951"
+    }
+  ],
+  "graph_counts_within_client_window": {
+    "v41-lc1206-lca-left.log.gz": {
+      "target": {
+        "snapshots": 13,
+        "observed_increments_between_logged_samples": {
+          "('direct', 'NONE', None)": 222,
+          "('replay', 'FULL', 6)": 122
+        },
+        "first": {
+          "wall_s": 1796529407.38104,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 9854,
+            "('replay', 'FULL', 6)": 5477
+          }
+        },
+        "last": {
+          "wall_s": 1796529469.886753,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 10076,
+            "('replay', 'FULL', 6)": 5599
+          }
+        }
+      }
+    }
+  }
+}

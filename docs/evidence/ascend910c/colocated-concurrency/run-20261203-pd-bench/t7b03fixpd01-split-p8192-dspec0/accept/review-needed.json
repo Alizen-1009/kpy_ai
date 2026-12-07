@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-03T10:37:52.241189+00:00",
+  "cids": [
+    "152efae0408aae2a4358f2e04dbb69796f3dd74cc04798e055c661b877af939d",
+    "1094e1be48b6ca2bc72c8c1339a6da83890cb9cbe18e1e2758e0e9b34c50a6a9"
+  ],
+  "outputs": {
+    "short": {
+      "text": " a try clause, the handler is not executed. When an\nexception occurs,",
+      "text_sha256": "89a9c6ed3cb32ad3ff98c0ee409080be36633a9b0092c2137ee1c0699d69ce17"
+    },
+    "1024-0": {
+      "text": "The excerpt explains how Python handles exceptions using try/except blocks. When an exception occurs in a try block, Python searches for a matching except clause. If found, the exception is assigned to the target specified after the \"as\" keyword, and the except clause's suite is executed. The exception is cleared at the end of the except clause to avoid reference cycles. The excerpt also mentions the \"except*\" clause, which is used for handling ExceptionGroups and allows for partial matches.\n\nExample:\n```python\ntry:\n    raise TypeError\nexcept:\n    print(repr(sys.exception()))\n    try:\n        raise ValueError\n    except:\n        print(repr(sys.exception()))\n    print(repr(sys.exception()))\n```\nOutput:\n```\nTypeError()\nValueError()\nTypeError()\n``` (Note: This example is from the excerpt itself) \n\n(Note: The excerpt is from the Python documentation, and the example is a direct quote from it.) \n\n(Note: The excerpt is from the Python documentation, and the example is a direct quote from it.) \n\n(Note: The excerpt is from the Python documentation, and the example is a direct quote from it.) \n\n(Note: The excerpt is from the Python documentation, and the example is a direct quote from it.) \n\n(",
+      "text_sha256": "1f9113f6d64cfd1143fba459bbf1667f405264d9f37d970a80999a2d46008b26"
+    },
+    "1024-1": {
+      "text": "The excerpt discusses the `__format__` method and rich comparison methods in Python. It explains that `object.__format__(x, '')` is now equivalent to `str(x)` rather than `format(str(x), '')`. It also describes the rich comparison methods (`__lt__`, `__le__`, `__eq__`, `__ne__`, `__gt__`, `__ge__`) and their correspondence to operator symbols. The excerpt mentions that these methods can return `NotImplemented` and that Python will call `bool()` on the value to determine if the result is true or false. It also notes that `object` implements `__eq__()` by using `is`, returning `NotImplemented` in the case of a false comparison.\n\nExample:\n```python\nclass Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n    def __eq__(self, other):\n        if isinstance(other, Person):\n            return self.name == other.name and self.age == other.age\n        return NotImplemented\n\n    def __hash__(self):\n        return hash((self.name, self.age))\n\nperson1 = Person(\"John\", 25)\nperson2 = Person(\"John\", ",
+      "text_sha256": "7bc8d80f34fd0ec5ecbfc4809781e2df306adaa7b89385fc995cd58dc8ae2bad"
+    }
+  }
+}

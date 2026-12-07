@@ -1,0 +1,28 @@
+--- a/mooncake_seeded.py
++++ b/mooncake_seeded.py
+@@ -1865,6 +1865,12 @@
+ 
+     def start_load_kv(self, metadata: MooncakeConnectorMetadata):
+         """Start loading KV blocks from remote engine."""
++        for req_id in metadata.reqs_in_batch:
++            if self.kv_send_thread is not None:
++                self.kv_send_thread.task_tracker.add_req_to_process(req_id)
++            if self.kv_recv_thread is not None:
++                self.kv_recv_thread.task_tracker.add_req_to_process(req_id)
++
+         for req_id, meta in metadata.requests.items():
+             audit.prepare_draft(self,meta)
+             logger.debug(
+@@ -1941,12 +1947,6 @@
+                         all_task_done=(i == tp_num_need_pulls * self._prefill_pp_size - 1),
+                     )
+ 
+-        for req_id in metadata.reqs_in_batch:
+-            if self.kv_send_thread is not None:
+-                self.kv_send_thread.task_tracker.add_req_to_process(req_id)
+-            if self.kv_recv_thread is not None:
+-                self.kv_recv_thread.task_tracker.add_req_to_process(req_id)
+-
+         if self.kv_send_thread is not None:
+             for req_id, delay_start_time in metadata.requests_to_send.items():
+                 if self.tp_rank in self._prefill_get_remote_rank(req_id):

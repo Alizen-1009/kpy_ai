@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-03T17:10:52.943590+00:00",
+  "cids": [
+    "237d1fdfff5dc0bd9227c22f1569e88d31c423fb231daf60444a9347082a1f7d",
+    "39e5eae36cd3751f011021c44554bc53e6a649f59e7853d4feefbd7b9a31ec2f"
+  ],
+  "outputs": {
+    "short": {
+      "text": " a try clause, the handler is not executed. When an\nexception occurs,",
+      "text_sha256": "89a9c6ed3cb32ad3ff98c0ee409080be36633a9b0092c2137ee1c0699d69ce17"
+    },
+    "1024-0": {
+      "text": "```\ntry:\n    raise TypeError\nexcept:\n    print(repr(sys.exception()))\n    try:\n        raise ValueError\n    except:\n        print(repr(sys.exception()))\n    print(repr(sys.exception()))\n```\nThe output is:\n```\nTypeError()\nValueError()\nTypeError()\n```\n```python\nprint(sys.exception())\n```\nThe output is:\n```\nNone\n```\n\n\nThe main ideas in the excerpt are:\n\n1. Exception handling in Python: The \"try\" and \"except\" clauses are used to handle exceptions. When an exception occurs in the \"try\" suite, a search for an exception handler is started. The \"except\" clauses are inspected in turn until one is found that matches the exception.\n\n2. Matching exceptions: An \"except\" clause with an expression must evaluate to an exception type or a tuple of exception types. The raised exception matches an \"except\" clause whose expression evaluates to the class or a non-virtual base class of the exception object, or to a tuple that contains such a class.\n\n3. Exception assignment: When a matching \"except\" clause is found, the exception is assigned to the target specified after the \"as\" keyword in that \"except\" clause, if present, and the \"except\" clause's suite is executed.\n\n4. Exception",
+      "text_sha256": "a76449d131f3715d301472b1b5aa5a128c5599531c5f7882a5076cc1d2e8e7d7"
+    },
+    "1024-1": {
+      "text": "```\nclass Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n    def __eq__(self, other):\n        if not isinstance(other, Person):\n            return NotImplemented\n        return self.name == other.name and self.age == other.age\n\n    def __hash__(self):\n        return hash((self.name, self.age))\n```\nThe excerpt is from the Python documentation, specifically the section on the `object` class and its methods. The main ideas are:\n\n1. **Rich comparison methods**: The `object` class provides methods for rich comparisons (`__lt__`, `__le__`, `__eq__`, `__ne__`, `__gt__`, `__ge__`). These methods are used to implement comparison operators like `<`, `<=`, `==`, `!=`, `>`, and `>=`.\n2. **Default behavior**: By default, `object` implements `__eq__` using `is` (identity comparison) and returns `NotImplemented` if the comparison is false. For `__ne__`, it delegates to `__eq__` and inverts the result unless it's `NotImplemented`.\n3. **Custom comparison**: When creating custom classes,",
+      "text_sha256": "67e9504d5fde1110e2e07e129fe54178eeed38fefddf32f7c2e8acfa3d005413"
+    }
+  }
+}

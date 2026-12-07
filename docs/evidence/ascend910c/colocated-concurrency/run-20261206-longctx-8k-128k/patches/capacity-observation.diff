@@ -1,0 +1,16 @@
+--- image/kv_cache_utils.py
++++ run/kv_cache_utils.py
+@@ -2232,6 +2232,13 @@
+                 vllm_config, kv_cache_config
+             )
+ 
++            logger.info_once(
++                "LONGCTX_KV blocks=%d configured_max_len=%d tensor_bytes=%d limit=29076",
++                kv_cache_config.num_blocks, max_model_len,
++                sum(t.size for t in kv_cache_config.kv_cache_tensors),
++            )
++            if not 0 < kv_cache_config.num_blocks <= 29076:
++                raise ValueError(f"Long-context launch exceeds verified page range: {kv_cache_config.num_blocks}")
+             logger.info_once("GPU KV cache size: %s tokens", f"{num_tokens:,}")
+             logger.info_once(
+                 "Maximum concurrency for %s tokens per request: %.2fx",

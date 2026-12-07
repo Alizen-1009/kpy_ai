@@ -1,0 +1,325 @@
+{
+  "Id": "3761114121fbd538d3e83c4c25828b8dcadf34116f784d48f20d5d2594ac355c",
+  "Name": "/amazing_yonath",
+  "Image": "sha256:1f2c08195c5b119aa9a107861fa2efa5d2b93b161f1ae91cb5358923a78cbcef",
+  "State": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-06T06:22:56.899786772Z",
+    "FinishedAt": "2026-12-06T08:44:13.18011279Z"
+  },
+  "RestartCount": 0,
+  "Mounts": [
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/patches/files/ascend_forward_context.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ascend_forward_context.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/gpu_seed_runner.py",
+      "Destination": "/vllm-workspace/vllm/vllm/v1/worker/gpu_model_runner.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/runtime/cache",
+      "Destination": "/numba_cache",
+      "Mode": "",
+      "RW": true,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/patches/files/engram_plan_kernel.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_plan_kernel.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/mooncake_transfer_engine.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/utils/mooncake_transfer_engine.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/runtime/workspace",
+      "Destination": "/workspace",
+      "Mode": "",
+      "RW": true,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/patches/files/draft/llm_base_proposer.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/spec_decode/llm_base_proposer.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/patches/files/engram_gate.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_gate.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/patches/files/token_dispatcher_moemask.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/token_dispatcher.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/patches/files/draft/dsa_v1.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/attention/dsa_v1.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/acl_graph.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/compilation/acl_graph.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/seeded_handoff.py",
+      "Destination": "/usr/local/python3.12.13/lib/python3.12/site-packages/bench_seeded_handoff.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+      "Destination": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/patches/files/draft/dspark_proposer.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/spec_decode/dspark_proposer.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/scheduler_seed.py",
+      "Destination": "/vllm-workspace/vllm/vllm/v1/core/sched/scheduler.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/ngram_seed_boundary.py",
+      "Destination": "/usr/local/python3.12.13/lib/python3.12/site-packages/bench_ngram_boundary.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/patches/files/rope_dsv4.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ops/rope_dsv4.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/engram_seed_hash.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_hash.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/kv_cache_utils.py",
+      "Destination": "/vllm-workspace/vllm/vllm/v1/core/kv_cache_utils.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/scripts/serve_v2.sh",
+      "Destination": "/opt/dsv41/scripts/serve_v2.sh",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/mooncake_seeded.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_p2p/mooncake_hybrid_connector.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/usr/local/Ascend/driver",
+      "Destination": "/usr/local/Ascend/driver",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/patches/files/model.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/model.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/patches/files/engram_jit_kernel.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_jit_kernel.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/compressor_triton.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/compressor/compressor_triton.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/stats.py",
+      "Destination": "/vllm-workspace/vllm/vllm/v1/metrics/stats.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/pd_seed_audit.py",
+      "Destination": "/usr/local/python3.12.13/lib/python3.12/site-packages/bench_pd_audit.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/model_runner_seed.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/worker/model_runner_v1.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    },
+    {
+      "Type": "bind",
+      "Source": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261206-longctx-8k-128k/deploy-t7blc-interleave-dk5/payload/patches/files/engram_hbm.py",
+      "Destination": "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_hbm.py",
+      "Mode": "",
+      "RW": false,
+      "Propagation": "rprivate"
+    }
+  ],
+  "labels": {
+    "org.opencontainers.image.version": "22.04",
+    "owner": "yuhao-vllm-repro",
+    "run_id": "v41-lc1206-t7blc-interleave-dk5"
+  },
+  "devices": [
+    {
+      "PathOnHost": "/dev/davinci1",
+      "PathInContainer": "/dev/davinci1",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci11",
+      "PathInContainer": "/dev/davinci11",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci13",
+      "PathInContainer": "/dev/davinci13",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci15",
+      "PathInContainer": "/dev/davinci15",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci3",
+      "PathInContainer": "/dev/davinci3",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci5",
+      "PathInContainer": "/dev/davinci5",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci7",
+      "PathInContainer": "/dev/davinci7",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci9",
+      "PathInContainer": "/dev/davinci9",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/davinci_manager",
+      "PathInContainer": "/dev/davinci_manager",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/devmm_svm",
+      "PathInContainer": "/dev/devmm_svm",
+      "CgroupPermissions": "rwm"
+    },
+    {
+      "PathOnHost": "/dev/hisi_hdc",
+      "PathInContainer": "/dev/hisi_hdc",
+      "CgroupPermissions": "rwm"
+    }
+  ],
+  "security": {
+    "Privileged": false,
+    "SecurityOpt": [
+      "no-new-privileges"
+    ],
+    "IpcMode": "private",
+    "Memory": 824633720832,
+    "PidsLimit": 8192,
+    "OomKillDisable": false
+  }
+}

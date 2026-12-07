@@ -1,0 +1,87 @@
+{
+  "phase": "warmup",
+  "checked_streams": 2,
+  "verified_target_tokens": 2048,
+  "direct_text_review_flags": [
+    {
+      "id": "LC-2-warmup-001",
+      "unique_trigram_ratio": 0.3368,
+      "words": 581,
+      "alpha_fraction": 0.7195,
+      "head": ".\n\nSar*coph\"a*gy (?), n. The practice of eating flesh.\n\nSar*coph\"i*lous (?), a. [Sarcophagus + L. folium leaf.] (Bot.) Of or pertaining to the Sarcophilous, a genus of Australian shrubs with thick fleshy leaves.\n\nSar*cop\"ter*y*gian (?), a. (Zoöl.) Of or pertaining to the Sarcopterygii.\n\n||Sar*cop`te*ryg\"i*i (?), n. pl. sa`rx, sa`rkos, flesh + pte`r",
+      "tail": ".] 1. A species of limestone used among the Greeks for making coffins, which was so called because it consumed within a few weeks the flesh of bodies deposited in it. It is otherwise called lapis Assius, or Assian stone, and is said to have been found at Assos, a city of Lycia. Holland.\n\nA coffin or"
+    }
+  ],
+  "target_by_client_endpoint": {
+    "pd-bench": 2048
+  },
+  "visible_outputs": [
+    {
+      "id": "LC-2-warmup-001",
+      "words": 581,
+      "trigram_diversity": 0.3368,
+      "alpha_fraction": 0.7195,
+      "head": ".\n\nSar*coph\"a*gy (?), n. The practice of eating flesh.\n\nSar*coph\"i*lous (?), a. [Sarcophagus + L. folium leaf.] (Bot.) O",
+      "tail": "us, or Assian stone, and is said to have been found at Assos, a city of Lycia. Holland.\n\nA coffin or",
+      "text_sha256": "e5a2068c52fe932a0016082dcf8fbcda69eb02374808ea4d3063d5e3626447ec"
+    },
+    {
+      "id": "LC-2-warmup-002",
+      "words": 515,
+      "trigram_diversity": 0.7758,
+      "alpha_fraction": 0.6896,
+      "head": " instrument used in the preparation of ||sauter.\n\nSau\"terne (?), n. sauternes.] A white wine made at Sauterne, in France",
+      "tail": "|resemblance of the words to a string of sausages.\n\nSau\"ve*loy` (?), n. cervelas, It. cervellata, fr",
+      "text_sha256": "1f33eecd8b4032c2c0cb6fdecdb32e45766c9ba97154b93f7237c6435e094558"
+    }
+  ],
+  "graph_counts_within_client_window": {
+    "v41-lc1206-t7blc-interleave-dk5.log.gz": {
+      "target": {
+        "snapshots": 16,
+        "observed_increments_between_logged_samples": {
+          "('direct', 'NONE', None)": 323,
+          "('replay', 'FULL', 6)": 25
+        },
+        "first": {
+          "wall_s": 1796539100.2449,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 19,
+            "('replay', 'FULL', 6)": 6099
+          }
+        },
+        "last": {
+          "wall_s": 1796539182.367569,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 342,
+            "('replay', 'FULL', 6)": 6124
+          }
+        }
+      }
+    },
+    "v41-lc1206-t7blc-interleave-p8192.log.gz": {
+      "target": {
+        "snapshots": 2,
+        "observed_increments_between_logged_samples": {
+          "('direct', 'NONE', None)": 2
+        },
+        "first": {
+          "wall_s": 1796539089.52024,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 47
+          }
+        },
+        "last": {
+          "wall_s": 1796539100.219077,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 49
+          }
+        }
+      }
+    }
+  }
+}

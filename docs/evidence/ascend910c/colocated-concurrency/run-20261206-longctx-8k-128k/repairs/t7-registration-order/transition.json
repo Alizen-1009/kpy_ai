@@ -1,0 +1,265 @@
+{
+  "utc": "2026-12-03T09:49:18.929156+00:00",
+  "authorization": "保留原栈故障，新增修复版本，重新准入并做匹配复测",
+  "original_sha256": "4779e2fa5f80d304ee5ade6e4c538b8a0fd9fd267e51c68c42a9c787bce99bc9",
+  "repaired_D_sha256": "7750444721b646f38d7b8c846f11c1b92ef3f07cab206241df102ce2a1b4f909",
+  "prior_completed_and_failed": "ORIGINAL-STACK.md",
+  "parent_pid": 2869564,
+  "worker_pid": 3084397,
+  "stopped_at": "t7b03pd02r128-split-p8192-dk5/accept/review-needed.json",
+  "idle": {
+    "P": [
+      {
+        "name": "v41-031025-t7b03pd02r128-split-p8192",
+        "port": 18673,
+        "health_http_status": 200,
+        "health_body": "",
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "v41-031025-t7b03pd02r128-split-p8192",
+              "object": "model",
+              "created": 1796291352,
+              "owned_by": "vllm",
+              "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+              "parent": null,
+              "max_model_len": 8192,
+              "permission": [
+                {
+                  "id": "modelperm-a0cfbb9fab72c90b",
+                  "object": "model_permission",
+                  "created": 1796291352,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        },
+        "metrics": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "generation_tokens_total": 3.0,
+          "prompt_tokens_total": 2068.0
+        },
+        "raw_gauges": {
+          "num_requests_running": "vllm:num_requests_running{engine=\"0\",model_name=\"v41-031025-t7b03pd02r128-split-p8192\"} 0.0",
+          "num_requests_waiting": "vllm:num_requests_waiting{engine=\"0\",model_name=\"v41-031025-t7b03pd02r128-split-p8192\"} 0.0",
+          "generation_tokens_total": "vllm:generation_tokens_total{engine=\"0\",model_name=\"v41-031025-t7b03pd02r128-split-p8192\"} 3.0",
+          "prompt_tokens_total": "vllm:prompt_tokens_total{engine=\"0\",model_name=\"v41-031025-t7b03pd02r128-split-p8192\"} 2068.0"
+        },
+        "established_connections": {
+          "utc": "2026-12-03T09:49:12.784230+00:00",
+          "argv": [
+            "ss",
+            "-Hnt",
+            "state",
+            "established",
+            "sport",
+            "=",
+            ":18673"
+          ],
+          "stdout": ""
+        }
+      },
+      {
+        "name": "v41-031025-t7b03pd02r128-split-p8192",
+        "port": 18673,
+        "health_http_status": 200,
+        "health_body": "",
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "v41-031025-t7b03pd02r128-split-p8192",
+              "object": "model",
+              "created": 1796291355,
+              "owned_by": "vllm",
+              "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+              "parent": null,
+              "max_model_len": 8192,
+              "permission": [
+                {
+                  "id": "modelperm-ba38d9f82f6cba06",
+                  "object": "model_permission",
+                  "created": 1796291355,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        },
+        "metrics": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "generation_tokens_total": 3.0,
+          "prompt_tokens_total": 2068.0
+        },
+        "raw_gauges": {
+          "num_requests_running": "vllm:num_requests_running{engine=\"0\",model_name=\"v41-031025-t7b03pd02r128-split-p8192\"} 0.0",
+          "num_requests_waiting": "vllm:num_requests_waiting{engine=\"0\",model_name=\"v41-031025-t7b03pd02r128-split-p8192\"} 0.0",
+          "generation_tokens_total": "vllm:generation_tokens_total{engine=\"0\",model_name=\"v41-031025-t7b03pd02r128-split-p8192\"} 3.0",
+          "prompt_tokens_total": "vllm:prompt_tokens_total{engine=\"0\",model_name=\"v41-031025-t7b03pd02r128-split-p8192\"} 2068.0"
+        },
+        "established_connections": {
+          "utc": "2026-12-03T09:49:15.796400+00:00",
+          "argv": [
+            "ss",
+            "-Hnt",
+            "state",
+            "established",
+            "sport",
+            "=",
+            ":18673"
+          ],
+          "stdout": ""
+        }
+      }
+    ],
+    "D": [
+      {
+        "name": "v41-031025-t7b03pd02r128-split-dk5",
+        "port": 18674,
+        "health_http_status": 200,
+        "health_body": "",
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "v41-031025-t7b03pd02r128-split-dk5",
+              "object": "model",
+              "created": 1796291355,
+              "owned_by": "vllm",
+              "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+              "parent": null,
+              "max_model_len": 8192,
+              "permission": [
+                {
+                  "id": "modelperm-9b058d276bb2b41d",
+                  "object": "model_permission",
+                  "created": 1796291355,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        },
+        "metrics": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "generation_tokens_total": 528.0,
+          "prompt_tokens_total": 2071.0
+        },
+        "raw_gauges": {
+          "num_requests_running": "vllm:num_requests_running{engine=\"0\",model_name=\"v41-031025-t7b03pd02r128-split-dk5\"} 0.0",
+          "num_requests_waiting": "vllm:num_requests_waiting{engine=\"0\",model_name=\"v41-031025-t7b03pd02r128-split-dk5\"} 0.0",
+          "generation_tokens_total": "vllm:generation_tokens_total{engine=\"0\",model_name=\"v41-031025-t7b03pd02r128-split-dk5\"} 528.0",
+          "prompt_tokens_total": "vllm:prompt_tokens_total{engine=\"0\",model_name=\"v41-031025-t7b03pd02r128-split-dk5\"} 2071.0"
+        },
+        "established_connections": {
+          "utc": "2026-12-03T09:49:15.809521+00:00",
+          "argv": [
+            "ss",
+            "-Hnt",
+            "state",
+            "established",
+            "sport",
+            "=",
+            ":18674"
+          ],
+          "stdout": ""
+        }
+      },
+      {
+        "name": "v41-031025-t7b03pd02r128-split-dk5",
+        "port": 18674,
+        "health_http_status": 200,
+        "health_body": "",
+        "models": {
+          "object": "list",
+          "data": [
+            {
+              "id": "v41-031025-t7b03pd02r128-split-dk5",
+              "object": "model",
+              "created": 1796291358,
+              "owned_by": "vllm",
+              "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+              "parent": null,
+              "max_model_len": 8192,
+              "permission": [
+                {
+                  "id": "modelperm-96d24b4ad53b5f02",
+                  "object": "model_permission",
+                  "created": 1796291358,
+                  "allow_create_engine": false,
+                  "allow_sampling": true,
+                  "allow_logprobs": true,
+                  "allow_search_indices": false,
+                  "allow_view": true,
+                  "allow_fine_tuning": false,
+                  "organization": "*",
+                  "group": null,
+                  "is_blocking": false
+                }
+              ]
+            }
+          ]
+        },
+        "metrics": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "generation_tokens_total": 528.0,
+          "prompt_tokens_total": 2071.0
+        },
+        "raw_gauges": {
+          "num_requests_running": "vllm:num_requests_running{engine=\"0\",model_name=\"v41-031025-t7b03pd02r128-split-dk5\"} 0.0",
+          "num_requests_waiting": "vllm:num_requests_waiting{engine=\"0\",model_name=\"v41-031025-t7b03pd02r128-split-dk5\"} 0.0",
+          "generation_tokens_total": "vllm:generation_tokens_total{engine=\"0\",model_name=\"v41-031025-t7b03pd02r128-split-dk5\"} 528.0",
+          "prompt_tokens_total": "vllm:prompt_tokens_total{engine=\"0\",model_name=\"v41-031025-t7b03pd02r128-split-dk5\"} 2071.0"
+        },
+        "established_connections": {
+          "utc": "2026-12-03T09:49:18.821328+00:00",
+          "argv": [
+            "ss",
+            "-Hnt",
+            "state",
+            "established",
+            "sport",
+            "=",
+            ":18674"
+          ],
+          "stdout": ""
+        }
+      }
+    ]
+  },
+  "cids": [
+    "f46770ac8d95ec5250f23a275c622f1e4001bed9ce50fb70bf35e8d7f6209c07",
+    "c207234438b9adf3d90b8ce5c87cbeb052d6c5ce7b4ca97cd5eb115fe7d56097"
+  ],
+  "reason": "original C128 K5 was idle before load; supervisor releases both CIDs before starting the separate repair"
+}

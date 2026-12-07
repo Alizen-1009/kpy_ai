@@ -1,0 +1,87 @@
+{
+  "phase": "warmup",
+  "checked_streams": 2,
+  "verified_target_tokens": 2048,
+  "direct_text_review_flags": [
+    {
+      "id": "LC-4-warmup-002",
+      "unique_trigram_ratio": 0.3653,
+      "words": 763,
+      "alpha_fraction": 0.7345,
+      "head": "’t want to be dukes, all these people, who are all either great lords or villagers, will never be familiar with the idea that I have been a _musketeer_. Ah, if you only knew how that word ‘musketeer’ is out of fashion in these days!”\n\n“In fact,” said Porthos, “they call it ‘an old soldier’s trade;’ and then I am a baron, a very recent one. A man ma",
+      "tail": " thousand francs a year, and your château, and your meadows, and your woods.”\n\n“What! do you mean to say that I am to leave my château and my meadows and my woods?”\n\n“Yes, and your forty thousand francs a year, and your château, and your meadows, and your woods.”\n\n“What! do you mean to say that I am"
+    }
+  ],
+  "target_by_client_endpoint": {
+    "pd-bench": 2048
+  },
+  "visible_outputs": [
+    {
+      "id": "LC-4-warmup-002",
+      "words": 763,
+      "trigram_diversity": 0.3653,
+      "alpha_fraction": 0.7345,
+      "head": "’t want to be dukes, all these people, who are all either great lords or villagers, will never be familiar with the idea",
+      "tail": "cs a year, and your château, and your meadows, and your woods.”\n\n“What! do you mean to say that I am",
+      "text_sha256": "af580ec4746cffa0728b1557a221963bc5ea851bdee3ddf299b13562f147d7f3"
+    },
+    {
+      "id": "LC-4-warmup-001",
+      "words": 783,
+      "trigram_diversity": 0.936,
+      "alpha_fraction": 0.7466,
+      "head": " Planchet under present circumstances. While he turned this over in his mind Planchet did his best to make up for lost t",
+      "tail": "\n\n“Yes, sir,” said Planchet.\n\nD’Artagnan mounted his horse and set off at a gallop, followed by Plan",
+      "text_sha256": "a7b3b3dd966fae6e9f38107c4fc19245b52211eb427fb78abc283fde201ab729"
+    }
+  ],
+  "graph_counts_within_client_window": {
+    "v41-lc1206-t7blc-interleave-dk5.log.gz": {
+      "target": {
+        "snapshots": 18,
+        "observed_increments_between_logged_samples": {
+          "('direct', 'NONE', None)": 349,
+          "('replay', 'FULL', 6)": 211
+        },
+        "first": {
+          "wall_s": 1796541468.159686,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 10353,
+            "('replay', 'FULL', 6)": 6819
+          }
+        },
+        "last": {
+          "wall_s": 1796541554.52918,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 10702,
+            "('replay', 'FULL', 6)": 7030
+          }
+        }
+      }
+    },
+    "v41-lc1206-t7blc-interleave-p8192.log.gz": {
+      "target": {
+        "snapshots": 2,
+        "observed_increments_between_logged_samples": {
+          "('direct', 'NONE', None)": 3
+        },
+        "first": {
+          "wall_s": 1796541462.761082,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 283
+          }
+        },
+        "last": {
+          "wall_s": 1796541468.23543,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 286
+          }
+        }
+      }
+    }
+  }
+}

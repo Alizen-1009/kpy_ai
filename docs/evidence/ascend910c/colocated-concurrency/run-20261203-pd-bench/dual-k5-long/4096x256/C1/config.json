@@ -1,0 +1,33 @@
+{
+  "endpoint": [
+    [
+      "http://127.0.0.1:18671",
+      "v41-031025-pd03dual11-left"
+    ],
+    [
+      "http://127.0.0.1:18672",
+      "v41-031025-pd03dual11-right"
+    ]
+  ],
+  "corpus": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/long-corpus/prompts.jsonl.gz",
+  "out": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/dual-k5-long/4096x256/C1",
+  "mode": "measure",
+  "concurrency": 1,
+  "warmup": 10,
+  "seconds": 60.0,
+  "round_timeout": 3600.0,
+  "drain_timeout": 1200.0,
+  "request_timeout": 1200.0,
+  "metrics_period": 2,
+  "metrics_timeout": 5,
+  "settle_timeout": 30,
+  "allow_usage_fallback": false,
+  "prompts": 256,
+  "started_utc": "2026-12-04T02:02:05Z",
+  "client_sha256": "7383f56adc009945a6e3786540fdfab474b5bf551a952296ecd62b173ee3fdfa",
+  "corpus_uncompressed_sha256": "e6feb5c190f165aac5e8a6469cba1acd30ae03fe8a78aae431b874e58d7ca7d0",
+  "expected_usage": [
+    4096,
+    256
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-03T03:38:23.322081+00:00",
+  "cids": [
+    "777c8e28a27f3ede29b090fe87d29f3dca36ca5a5f79552fe7eb03134cd7d34b",
+    "3dfd49dcb8f4cd2199038ff7198ce593e158d56eaf951c34500f987065180422"
+  ],
+  "outputs": {
+    "short": {
+      "text": " a try clause, the handler is not executed. When an\nexception occurs,",
+      "text_sha256": "89a9c6ed3cb32ad3ff98c0ee409080be36633a9b0092c2137ee1c0699d69ce17"
+    },
+    "1024-0": {
+      "text": "The excerpt explains how Python handles exceptions using try/except blocks. When an exception occurs in a try block, Python searches for a matching except clause. If found, the exception is assigned to the target specified after the \"as\" keyword, and the except clause's suite is executed. The exception is cleared at the end of the except clause to avoid reference cycles. The excerpt also mentions the \"except*\" clause, which is used for handling ExceptionGroups and allows for partial matches.\n\nExample:\n```python\ntry:\n    raise TypeError\nexcept:\n    print(repr(sys.exception()))\n    try:\n        raise ValueError\n    except:\n        print(repr(sys.exception()))\n    print(repr(sys.exception()))\n```\nOutput:\n```\nTypeError()\nValueError()\nTypeError()\n```</s>\n# Example\n\nThe following example demonstrates the use of the `except*` clause:\n\n```python\ntry:\n    raise ExceptionGroup(\"eg\",\n        [ValueError(1), TypeError(2), OSError(3), OSError(4)])\nexcept* TypeError as e:\n    print(f'caught {type(e)} with nested {e.exceptions}')\nexcept* OSError as e:\n    print(f'caught {type(e)} with nested {e.ex",
+      "text_sha256": "9f5d1b82da02c22c9bd4a7f6a9a339b09557fe6483150b0a554ee001be831522"
+    },
+    "1024-1": {
+      "text": "The excerpt discusses the `__format__` method and rich comparison methods in Python. It explains how `object.__format__` raises a `TypeError` for non-empty format strings and how it changed in version 3.7. It also describes the rich comparison methods (`__lt__`, `__le__`, `__eq__`, `__ne__`, `__gt__`, `__ge__`) and their behavior, including returning `NotImplemented` and the default implementations in the `object` class. Additionally, it covers the `__hash__` method and its importance for hashable objects.\n\nExample:\n```python\nclass Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n    def __eq__(self, other):\n        if not isinstance(other, Person):\n            return NotImplemented\n        return self.name == other.name and self.age == other.age\n\n    def __hash__(self):\n        return hash((self.name, self.age))\n\nperson1 = Person(\"Alice\", 30)\nperson2 = Person(\"Alice\", 30)\nperson3 = Person(\"Bob\", 25)\n\nprint(person1 == person2)  # True\nprint(person1 == person3)",
+      "text_sha256": "b3da931817044fab201aeabf2daa32753d82dd7d99f93c81f8ea7c02e5f894c5"
+    }
+  }
+}

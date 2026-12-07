@@ -1,0 +1,12 @@
+{
+  "original": {
+    "colocated_load.py": "dd6d491277ef790e1fac85702111a35722b021cfe9f421717215ec724623de62",
+    "run_colocated_stage.sh": "06d0f8c3f21cdc4f06365778a953a254e79618d0d5fc098f12c434cb69389f5c",
+    "manifest.json": "980139226397d523118a0dbb4f27bb408f95ecebd7065f10f8eaea117af041fc"
+  },
+  "changed_from": "flags=(--mode measure --seconds 60)",
+  "changed_to": "flags=(--mode measure --seconds 60 --round-timeout 3600 --request-timeout 1200 --drain-timeout 1200)",
+  "new_stage_sha256": "d3073bd31dae9c1fb64692662471ffe81dacfe975b0149f1ed622d9ba0a7ca3f",
+  "engine_config": "unchanged; max_num_seqs=32, FULL_DECODE_ONLY([1]), spec0/prefix0, bat8192",
+  "reason": "Scheduler limits 32 running. At C256 eight waves are outstanding. Bound queue-inclusive request, full round and drain time explicitly; no oracle changes."
+}

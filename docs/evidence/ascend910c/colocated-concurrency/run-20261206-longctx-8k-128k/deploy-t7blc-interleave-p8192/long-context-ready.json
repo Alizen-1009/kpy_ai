@@ -1,0 +1,138 @@
+{
+  "utc": "2026-12-06T06:22:33.018614+00:00",
+  "cid": "110be0e11869d8709a11bf0a39d3d1ca895e2018959dcaf61af69041c1ceba11",
+  "roles": "P",
+  "physical_dies": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "ranks": {
+    "0": {
+      "pid": 1243187,
+      "die": 0,
+      "capacity_observer_sha256": "09a9126b8667540eaec4960ad208bd281c08fc8fc28b1488df1166265c29fe20"
+    },
+    "1": {
+      "pid": 1243355,
+      "die": 2,
+      "capacity_observer_sha256": "09a9126b8667540eaec4960ad208bd281c08fc8fc28b1488df1166265c29fe20"
+    },
+    "2": {
+      "pid": 1243426,
+      "die": 4,
+      "capacity_observer_sha256": "09a9126b8667540eaec4960ad208bd281c08fc8fc28b1488df1166265c29fe20"
+    },
+    "3": {
+      "pid": 1243516,
+      "die": 6,
+      "capacity_observer_sha256": "09a9126b8667540eaec4960ad208bd281c08fc8fc28b1488df1166265c29fe20"
+    },
+    "4": {
+      "pid": 1243703,
+      "die": 8,
+      "capacity_observer_sha256": "09a9126b8667540eaec4960ad208bd281c08fc8fc28b1488df1166265c29fe20"
+    },
+    "5": {
+      "pid": 1243872,
+      "die": 10,
+      "capacity_observer_sha256": "09a9126b8667540eaec4960ad208bd281c08fc8fc28b1488df1166265c29fe20"
+    },
+    "6": {
+      "pid": 1244152,
+      "die": 12,
+      "capacity_observer_sha256": "09a9126b8667540eaec4960ad208bd281c08fc8fc28b1488df1166265c29fe20"
+    },
+    "7": {
+      "pid": 1244299,
+      "die": 14,
+      "capacity_observer_sha256": "09a9126b8667540eaec4960ad208bd281c08fc8fc28b1488df1166265c29fe20"
+    }
+  },
+  "startup_blocks": [
+    15899
+  ],
+  "cache_tensor_bytes": [
+    8600214272
+  ],
+  "target_graph_capture": [
+    "2026-12-06T06:22:12.892579500Z (Worker_TP0_EP0 pid=149) INFO 12-06 06:22:12 [acl_graph.py:126] RUN_GRAPH_CAPTURE role=target mode=FULL descriptor=BatchDescriptor(num_tokens=1, num_reqs=1, uniform=True, has_lora=False, num_active_loras=0)"
+  ],
+  "selected_mounts": {
+    "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_hbm.py": "f8a762a93b932bbf655cc8edea20c637655d0579775f2aeceb5bdd6653401269",
+    "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_hash.py": "acf1aa4a9a75eef5ebe6dbf69bbeb8dd9195797c739ecc46751e3a79776ff4a8",
+    "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_jit_kernel.py": "1394bbe7e9752a0bcf3cc177f3ff3baf10c9c1d6847569855f5d5ed5237f38cf",
+    "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_plan_kernel.py": "87fd738eeb8c69d363d01105de1bb7067acc714e8d8e98739f146b6c547e8117",
+    "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_gate.py": "955e40b94e933aabddb37035ec295e701bdfe3c12fef586a6b7ba775a05e90a2",
+    "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/model.py": "dfbc3c0d3b0f9ce3349509de5dfb3799a47f834eec26a951769bf4a54e6c022b",
+    "/vllm-workspace/vllm-ascend/vllm_ascend/ascend_forward_context.py": "eb8442f593c11d666743c18b0936e64a302e53b2d0972c691706b179efb3bdee",
+    "/vllm-workspace/vllm-ascend/vllm_ascend/ops/rope_dsv4.py": "25151bcf62e49e1c1db780718eb7c29322c51767bf15693b46fe7b34ed3ba981",
+    "/vllm-workspace/vllm-ascend/vllm_ascend/attention/dsa_v1.py": "f2633fd764203b14beff046a8029b48f4585d57df38914895be1cd432f41612c",
+    "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/token_dispatcher.py": "37f96f834b98e257b5b82eaab607c451199b191c9c01078f61213c4e592fc9b8",
+    "/opt/dsv41/scripts/serve_v2.sh": "814ef3abd53d7413653e2e2ac7c0b0bef83becff461996f93414de0a17106114",
+    "/vllm-workspace/vllm-ascend/vllm_ascend/compilation/acl_graph.py": "d3631fac78c533d6e990643b547aa6624e87c87d0872ed5275445e4623395457",
+    "/vllm-workspace/vllm-ascend/vllm_ascend/ops/triton/compressor/compressor_triton.py": "a3ba226c6ef0e350884fe33a1f87ec720f86b90862d047cca3ca8b2ae0d3b311",
+    "/vllm-workspace/vllm/vllm/v1/metrics/stats.py": "585e9ceeb92915f87b32b6f94dd41c0b5eb877c4f06989f686ff9f8b5e680fce",
+    "/vllm-workspace/vllm/vllm/v1/core/sched/scheduler.py": "92b1d924408c21cf2d27947512511c230824019205941a4d17cb957e700f571e",
+    "/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/utils/mooncake_transfer_engine.py": "0c935b026255ca79a668bf5489e00bfc1133a887d0717ba107fb26c495c518cb",
+    "/vllm-workspace/vllm-ascend/vllm_ascend/distributed/kv_transfer/kv_p2p/mooncake_hybrid_connector.py": "4779e2fa5f80d304ee5ade6e4c538b8a0fd9fd267e51c68c42a9c787bce99bc9",
+    "/usr/local/python3.12.13/lib/python3.12/site-packages/bench_pd_audit.py": "80f22f676bb99cfb04c1f1c005396782d429ea60d7d7801e6fafc7aa293dec51",
+    "/usr/local/python3.12.13/lib/python3.12/site-packages/bench_seeded_handoff.py": "436c24540f02e28069a89f03c2577245de2d266fb727d5ed21035ca938b34de6",
+    "/vllm-workspace/vllm/vllm/v1/core/kv_cache_utils.py": "09a9126b8667540eaec4960ad208bd281c08fc8fc28b1488df1166265c29fe20"
+  },
+  "service": {
+    "name": "v41-lc1206-t7blc-interleave-p8192",
+    "port": 18673,
+    "health_http_status": 200,
+    "health_body": "",
+    "models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "v41-lc1206-t7blc-interleave-p8192",
+          "object": "model",
+          "created": 1796538146,
+          "owned_by": "vllm",
+          "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+          "parent": null,
+          "max_model_len": 131072,
+          "permission": [
+            {
+              "id": "modelperm-aac1e2c99fd6d218",
+              "object": "model_permission",
+              "created": 1796538146,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "num_requests_running": 0.0,
+      "num_requests_waiting": 0.0,
+      "generation_tokens_total": 0.0,
+      "prompt_tokens_total": 0.0
+    },
+    "raw_gauges": {
+      "num_requests_running": "vllm:num_requests_running{engine=\"0\",model_name=\"v41-lc1206-t7blc-interleave-p8192\"} 0.0",
+      "num_requests_waiting": "vllm:num_requests_waiting{engine=\"0\",model_name=\"v41-lc1206-t7blc-interleave-p8192\"} 0.0",
+      "generation_tokens_total": "vllm:generation_tokens_total{engine=\"0\",model_name=\"v41-lc1206-t7blc-interleave-p8192\"} 0.0",
+      "prompt_tokens_total": "vllm:prompt_tokens_total{engine=\"0\",model_name=\"v41-lc1206-t7blc-interleave-p8192\"} 0.0"
+    }
+  },
+  "model_len": 131072,
+  "upper_block_limit": 29076
+}

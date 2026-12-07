@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-03T20:32:23.980342+00:00",
+  "cids": [
+    "bc074dabd9e714bd4b82829cd6fd76fee6491f3d3e931ceaa2b2cff520d93ea7",
+    "b548a2135c00a3dff0de7c33a0c2688800b9f5f4ae8413241ff57cc4f8e95031"
+  ],
+  "outputs": {
+    "short": {
+      "text": " a try clause, the handlers are skipped. Even\nif the try statement is",
+      "text_sha256": "4f84bc194d1baefe1ffb521a57c2fcdcaa14f2c6ba1e2207a42598c628d38733"
+    },
+    "1024-0": {
+      "text": "```\ntry:\n    raise ExceptionGroup(\"eg\",\n        [ValueError(1), TypeError(2), OSError(3), OSError(4)])\nexcept* TypeError as e:\n    print(f'caught {type(e)} with nested {e.exceptions}')\nexcept* OSError as e:\n    print(f'caught {type(e)} with nested {e.exceptions}')\n```\nOutput:\n```\ncaught <class 'ExceptionGroup'> with nested (TypeError(2),)\ncaught <class 'ExceptionGroup'> with nested (OSError(3), OSError(4))\n  + Exception Group Traceback (most recent call last):\n  |   File \"<stdin>\", line 2, in <module>\n  | ExceptionGroup: eg\n  +-+---------------- 1 ----------------\n    | ValueError: 1\n    +------------------------------------\n``` (Begin the output with \"```\" and end it with \"```\") (Use Markdown syntax for code blocks)\n\nThe excerpt explains the behavior of exception handlers in Python, specifically the `except` and `except*` clauses. It describes how the search for an exception handler works, how exceptions are assigned to targets, and how they are cleared at the end of",
+      "text_sha256": "4ce6cae304ede0293592bc6a08d3afdb8f7d6f6fa3691a153997a5ef786452a5"
+    },
+    "1024-1": {
+      "text": "The excerpt is from the Python documentation, specifically the section on the `object` class and its methods. The main ideas are:\n\n1. **Rich comparison methods**: The `object` class provides methods for rich comparisons (`__lt__`, `__le__`, `__eq__`, `__ne__`, `__gt__`, `__ge__`). These methods are called by comparison operators like `<`, `<=`, `==`, `!=`, `>`, and `>=`. By default, `object` implements `__eq__()` using `is` (identity comparison) and returns `NotImplemented` for false comparisons. For `__ne__()`, it delegates to `__eq__()` and inverts the result unless it's `NotImplemented`. There are no other implied relationships among comparison operators.\n\n2. **Default behavior**: The `object` class provides default implementations consistent with value comparisons: equality compares according to object identity, and order comparisons raise `TypeError`. Each default method may generate these results directly or return `NotImplemented`.\n\n3. **Hash method**: The `__hash__()` method is called by the built-in `hash()` function and for operations on members of hashed collections like `set`, `frozenset",
+      "text_sha256": "c052ed465c51fae23d78bc8598caf978cebf4f31ed10a918f7b423eb9b2ee519"
+    }
+  }
+}

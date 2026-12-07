@@ -1,0 +1,105 @@
+--- a/vllm_ascend/ops/triton/compressor/compressor_triton.py
++++ b/vllm_ascend/ops/triton/compressor/compressor_triton.py
+@@ -110,8 +110,12 @@
+         token_pos = group_idx * RATIO + rows
+         seg_off = token_pos - start_pos
+         in_seg = seg_off >= 0
++        # Guard against backends (e.g., Triton-Ascend ttadapter) that lower masked
++        # 2D loads to unmasked DMA copy + post-load select: clamp masked-off row
++        # indices to seg_row_base (always valid since groups_in_batch >= 1 => used_len >= 1).
++        safe_seg_row = tl.where(row_valid & in_seg, seg_row_base + seg_off, seg_row_base)
+         score_seg = tl.load(
+-            score_ptr + (seg_row_base + seg_off)[:, None] * HEAD_DIM + offs_h[None, :],
++            score_ptr + safe_seg_row[:, None] * HEAD_DIM + offs_h[None, :],
+             mask=(row_valid & in_seg)[:, None],
+             other=0.0,
+         )
+@@ -134,8 +138,9 @@
+         token_pos = group_idx * RATIO + rows
+         seg_off = token_pos - start_pos
+         in_seg = seg_off >= 0
++        safe_seg_row = tl.where(row_valid & in_seg, seg_row_base + seg_off, seg_row_base)
+         score_seg = tl.load(
+-            score_ptr + (seg_row_base + seg_off)[:, None] * HEAD_DIM + offs_h[None, :],
++            score_ptr + safe_seg_row[:, None] * HEAD_DIM + offs_h[None, :],
+             mask=(row_valid & in_seg)[:, None],
+             other=0.0,
+         )
+@@ -158,8 +163,9 @@
+         token_pos = group_idx * RATIO + rows
+         seg_off = token_pos - start_pos
+         in_seg = seg_off >= 0
++        safe_seg_row = tl.where(row_valid & in_seg, seg_row_base + seg_off, seg_row_base)
+         score_seg = tl.load(
+-            score_ptr + (seg_row_base + seg_off)[:, None] * HEAD_DIM + offs_h[None, :],
++            score_ptr + safe_seg_row[:, None] * HEAD_DIM + offs_h[None, :],
+             mask=(row_valid & in_seg)[:, None],
+             other=0.0,
+         )
+@@ -176,7 +182,7 @@
+         score = tl.where(row_valid[:, None], score, -float("inf"))
+         prob = tl.exp(score - score_max[None, :]) / exp_sum[None, :]
+         kv_seg = tl.load(
+-            kv_ptr + (seg_row_base + seg_off)[:, None] * HEAD_DIM + offs_h[None, :],
++            kv_ptr + safe_seg_row[:, None] * HEAD_DIM + offs_h[None, :],
+             mask=(row_valid & in_seg)[:, None],
+             other=0.0,
+         )
+@@ -240,23 +246,40 @@
+             residual = start_pos - group_idx * RATIO  # 段前残余数，仅 local_group==0 时可能 >0
+             cache_row = tl.load(block_table_ptr + batch)
+             if residual > 0:
+-                # 残余组（每 batch 至多 1 个）：cache 拼接
+-                pooled = _pooled_blocked(
+-                    group_idx,
+-                    start_pos,
+-                    seg_row_base,
+-                    cache_row,
+-                    kv_ptr,
+-                    score_ptr,
+-                    cache_ptr,
+-                    offs_h,
+-                    CACHE_SIZE,
+-                    HEAD_DIM,
+-                    RATIO,
+-                    RATIO_PAD,
+-                    CHUNK_ROWS,
+-                    True,
+-                )
++                if RATIO == 2:
++                    # For RATIO==2 with residual>0, residual is strictly 1:
++                    #   token 0 (start_pos - 1) is always in state_cache;
++                    #   token 1 (start_pos) is always at seg_row_base in kv/score.
++                    # Direct 1D loads avoid any masked 2D load with negative row offset.
++                    prev_slot = (start_pos - 1) % CACHE_SIZE
++                    cache_base = (cache_row * CACHE_SIZE + prev_slot) * 2 * HEAD_DIM
++                    score_c = tl.load(score_ptr + seg_row_base * HEAD_DIM + offs_h)
++                    score_p = tl.load(cache_ptr + cache_base + HEAD_DIM + offs_h)
++                    score_max = tl.maximum(score_p, score_c)
++                    e_p = tl.exp(score_p - score_max)
++                    e_c = tl.exp(score_c - score_max)
++                    denom = e_p + e_c
++                    kv_c = tl.load(kv_ptr + seg_row_base * HEAD_DIM + offs_h)
++                    kv_p = tl.load(cache_ptr + cache_base + offs_h)
++                    pooled = (e_p / denom) * kv_p + (e_c / denom) * kv_c
++                else:
++                    # 残余组（每 batch 至多 1 个）：cache 拼接
++                    pooled = _pooled_blocked(
++                        group_idx,
++                        start_pos,
++                        seg_row_base,
++                        cache_row,
++                        kv_ptr,
++                        score_ptr,
++                        cache_ptr,
++                        offs_h,
++                        CACHE_SIZE,
++                        HEAD_DIM,
++                        RATIO,
++                        RATIO_PAD,
++                        CHUNK_ROWS,
++                        True,
++                    )
+             else:
+                 # 非残余组：单块直读；RATIO 超出单块容量时走分块版
+                 if SINGLE_BLOCK:

@@ -1,0 +1,87 @@
+{
+  "phase": "warmup",
+  "checked_streams": 2,
+  "verified_target_tokens": 2048,
+  "direct_text_review_flags": [
+    {
+      "id": "LC-6-warmup-001",
+      "unique_trigram_ratio": 0.2013,
+      "words": 747,
+      "alpha_fraction": 0.7645,
+      "head": " the tune we play, Which no spring of strength would quell; In subduing charm they stay, Like the notes of Philomel. Fain would bid the heart be strong, Fain would have it sweet and true: Only this in fine is wrong, This, the way you should not woo.\n\nStop me in the midst of men, Headlong, hurling to the plain, Crying, I am born to reign, And my bei",
+      "tail": "e strength of mind, That the world’s delight can be? Dread we not the strength of mind, That the world’s delight can be? Dread we not the strength of mind, That the world’s delight can be? Dread we not the strength of mind, That the world’s delight can be? Dread we not the strength of mind, That the"
+    }
+  ],
+  "target_by_client_endpoint": {
+    "pd-bench": 2048
+  },
+  "visible_outputs": [
+    {
+      "id": "LC-6-warmup-001",
+      "words": 747,
+      "trigram_diversity": 0.2013,
+      "alpha_fraction": 0.7645,
+      "head": " the tune we play, Which no spring of strength would quell; In subduing charm they stay, Like the notes of Philomel. Fai",
+      "tail": "t the strength of mind, That the world’s delight can be? Dread we not the strength of mind, That the",
+      "text_sha256": "7e50b7c7812f5906ac024f5f3f326b8bd14a4c137759b57af8c4504c989f286a"
+    },
+    {
+      "id": "LC-6-warmup-002",
+      "words": 741,
+      "trigram_diversity": 0.9269,
+      "alpha_fraction": 0.7583,
+      "head": " place in rank and right.\n\nFor right is with us. We are they Who fought for freedom to defy Possession: in our fathers’ ",
+      "tail": "mposed she kept: As gossip neighbours in the lane Declared, who saw and pitied Jane.\n\nThese knew she",
+      "text_sha256": "7c648536c10cfd1eb542e36aa1ad0811c96e2b8f52ee419c54e438f97e2447b5"
+    }
+  ],
+  "graph_counts_within_client_window": {
+    "v41-lc1206-t7blc-interleave-dk5.log.gz": {
+      "target": {
+        "snapshots": 7,
+        "observed_increments_between_logged_samples": {
+          "('direct', 'NONE', None)": 1,
+          "('replay', 'FULL', 6)": 579
+        },
+        "first": {
+          "wall_s": 1796543773.19687,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 20223,
+            "('replay', 'FULL', 6)": 8342
+          }
+        },
+        "last": {
+          "wall_s": 1796543803.388002,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 20224,
+            "('replay', 'FULL', 6)": 8921
+          }
+        }
+      }
+    },
+    "v41-lc1206-t7blc-interleave-p8192.log.gz": {
+      "target": {
+        "snapshots": 6,
+        "observed_increments_between_logged_samples": {
+          "('direct', 'NONE', None)": 15
+        },
+        "first": {
+          "wall_s": 1796543757.327393,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 674
+          }
+        },
+        "last": {
+          "wall_s": 1796543789.793835,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 689
+          }
+        }
+      }
+    }
+  }
+}

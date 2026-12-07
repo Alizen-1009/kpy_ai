@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-03T21:25:38.952178+00:00",
+  "cids": [
+    "99c3057e79e9552fdae2ac3da69c06ccd6ee76e423e81af1945922729fc57a38",
+    "3cd63176c6a1348c281d62b957849e84101643c5ad39994b7d78a30490079479"
+  ],
+  "outputs": {
+    "short": {
+      "text": " a try clause, the handler is not executed.\nWhen an exception occurs in the",
+      "text_sha256": "7b0c8df3cb8fa73825d9180f717cec86bcb8643fa7a354ce1e32895bd55ebd0a"
+    },
+    "1024-0": {
+      "text": "The excerpt explains how exception handlers work in Python. When an exception occurs in a try block, Python searches for a matching except clause. If none is found, the search continues in surrounding code. The except clause with an expression must evaluate to an exception type or tuple of exception types. When a matching except clause is found, the exception is assigned to the target specified after the \"as\" keyword, and the except clause's suite is executed. The exception is cleared at the end of the except clause to avoid reference cycles. The exception is stored in the sys module and can be accessed via sys.exception(). The except* clause is used for handling ExceptionGroups, allowing partial matches when the type matches some exceptions in the group.\n\nExample:\n```python\ntry:\n    raise TypeError\nexcept:\n    print(repr(sys.exception()))\n    try:\n        raise ValueError\n    except:\n        print(repr(sys.exception()))\n    print(repr(sys.exception()))\n```\nThis example demonstrates how exceptions are stored and accessed in the sys module, and how they are cleared at the end of the except clause. The output shows the exception types and their representations. The except* clause example shows how to handle ExceptionGroups with partial matches. The output shows the caught exception groups and their nested exceptions. The remaining",
+      "text_sha256": "5d5d58e0bfd23d53e1114e04717339cb0b859076eb3e1c52983ae4efccbc6621"
+    },
+    "1024-1": {
+      "text": "The excerpt discusses the `__format__` method and rich comparison methods in Python. It explains that `object.__format__(x, '')` is now equivalent to `str(x)` rather than `format(str(x), '')`. It also describes the rich comparison methods (`__lt__`, `__le__`, `__eq__`, `__ne__`, `__gt__`, `__ge__`) and their correspondence with operator symbols. These methods can return `NotImplemented` if they don't implement the operation for given arguments. By default, `object` implements `__eq__()` using `is`, returning `NotImplemented` for false comparisons. For `__ne__()`, it delegates to `__eq__()` and inverts the result unless it's `NotImplemented`. The excerpt also mentions that there are no swapped-argument versions of these methods, and if operands are of different types, the reflected method of the right operand has priority if its type is a direct or indirect subclass of the left operand's type.\n\nExample:\n```python\nclass MyClass:\n    def __init__(self, value):\n        self.value = value\n\n    def __eq__(self, other):\n        if isinstance(other, MyClass):\n            return",
+      "text_sha256": "613c48f6fec27e287ff546926e57cdeb4471bf21ca02ad77118cef2688e441e7"
+    }
+  }
+}

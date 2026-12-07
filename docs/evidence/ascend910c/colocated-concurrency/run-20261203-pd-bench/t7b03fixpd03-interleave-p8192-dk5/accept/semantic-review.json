@@ -1,0 +1,14 @@
+{
+  "cids": [
+    "2effda2fdeb1cb1997c7aca3bd31dab240fdc1b0840fccd470ce9ce99127d72a",
+    "9cd7b1c87bf014d2a97169c14cc8adb658ecf95b483e932a4552c09ffcd6bb27"
+  ],
+  "hashes": {
+    "short": "90ef30e112ab38020644a18f1784b9b261294cc0959c3641a5045217f2341b2b",
+    "1024-0": "990b95091b64022ed7dbe3da50ae7b48ed1c5fbbb8dc8e7c1af71f2789044f9a",
+    "1024-1": "c052ed465c51fae23d78bc8598caf978cebf4f31ed10a918f7b423eb9b2ee519"
+  },
+  "verdict": "pass",
+  "basis": "短样本接续 try/except 后的控制流；1024-0 的嵌套异常示例给出了 TypeError、ValueError、TypeError 的恢复顺序，随后展示 except* 分组处理；1024-1 按原文解释富比较、对象同一性、NotImplemented 和哈希。三条均连贯，长样本在固定输出长度处截断。",
+  "utc": "2026-12-03T15:42:46.750500+00:00"
+}

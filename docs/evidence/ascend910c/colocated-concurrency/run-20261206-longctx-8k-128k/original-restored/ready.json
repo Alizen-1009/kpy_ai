@@ -1,0 +1,148 @@
+{
+  "utc": "2026-12-06T11:17:50.467957+00:00",
+  "idle": [
+    {
+      "name": "colocated-a",
+      "port": 18561,
+      "health_http_status": 200,
+      "health_body": "",
+      "models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "colocated-a",
+            "object": "model",
+            "created": 1796555867,
+            "owned_by": "vllm",
+            "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+            "parent": null,
+            "max_model_len": 8192,
+            "permission": [
+              {
+                "id": "modelperm-ac38a81fae2f52ee",
+                "object": "model_permission",
+                "created": 1796555867,
+                "allow_create_engine": false,
+                "allow_sampling": true,
+                "allow_logprobs": true,
+                "allow_search_indices": false,
+                "allow_view": true,
+                "allow_fine_tuning": false,
+                "organization": "*",
+                "group": null,
+                "is_blocking": false
+              }
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "generation_tokens_total": 0.0,
+        "prompt_tokens_total": 0.0
+      },
+      "raw_gauges": {
+        "num_requests_running": "vllm:num_requests_running{engine=\"0\",model_name=\"colocated-a\"} 0.0",
+        "num_requests_waiting": "vllm:num_requests_waiting{engine=\"0\",model_name=\"colocated-a\"} 0.0",
+        "generation_tokens_total": "vllm:generation_tokens_total{engine=\"0\",model_name=\"colocated-a\"} 0.0",
+        "prompt_tokens_total": "vllm:prompt_tokens_total{engine=\"0\",model_name=\"colocated-a\"} 0.0"
+      },
+      "established_connections": {
+        "utc": "2026-12-06T11:17:47.454313+00:00",
+        "argv": [
+          "ss",
+          "-Hnt",
+          "state",
+          "established",
+          "sport",
+          "=",
+          ":18561"
+        ],
+        "stdout": ""
+      }
+    },
+    {
+      "name": "colocated-a",
+      "port": 18561,
+      "health_http_status": 200,
+      "health_body": "",
+      "models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "colocated-a",
+            "object": "model",
+            "created": 1796555870,
+            "owned_by": "vllm",
+            "root": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/model",
+            "parent": null,
+            "max_model_len": 8192,
+            "permission": [
+              {
+                "id": "modelperm-959e7872984d54f9",
+                "object": "model_permission",
+                "created": 1796555870,
+                "allow_create_engine": false,
+                "allow_sampling": true,
+                "allow_logprobs": true,
+                "allow_search_indices": false,
+                "allow_view": true,
+                "allow_fine_tuning": false,
+                "organization": "*",
+                "group": null,
+                "is_blocking": false
+              }
+            ]
+          }
+        ]
+      },
+      "metrics": {
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "generation_tokens_total": 0.0,
+        "prompt_tokens_total": 0.0
+      },
+      "raw_gauges": {
+        "num_requests_running": "vllm:num_requests_running{engine=\"0\",model_name=\"colocated-a\"} 0.0",
+        "num_requests_waiting": "vllm:num_requests_waiting{engine=\"0\",model_name=\"colocated-a\"} 0.0",
+        "generation_tokens_total": "vllm:generation_tokens_total{engine=\"0\",model_name=\"colocated-a\"} 0.0",
+        "prompt_tokens_total": "vllm:prompt_tokens_total{engine=\"0\",model_name=\"colocated-a\"} 0.0"
+      },
+      "established_connections": {
+        "utc": "2026-12-06T11:17:50.464944+00:00",
+        "argv": [
+          "ss",
+          "-Hnt",
+          "state",
+          "established",
+          "sport",
+          "=",
+          ":18561"
+        ],
+        "stdout": ""
+      }
+    }
+  ],
+  "bindings": {
+    "verified_payloads": {
+      "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_hbm.py": "f8a762a93b932bbf655cc8edea20c637655d0579775f2aeceb5bdd6653401269",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_hash.py": "acf1aa4a9a75eef5ebe6dbf69bbeb8dd9195797c739ecc46751e3a79776ff4a8",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_jit_kernel.py": "1394bbe7e9752a0bcf3cc177f3ff3baf10c9c1d6847569855f5d5ed5237f38cf",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_plan_kernel.py": "87fd738eeb8c69d363d01105de1bb7067acc714e8d8e98739f146b6c547e8117",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/engram_gate.py": "955e40b94e933aabddb37035ec295e701bdfe3c12fef586a6b7ba775a05e90a2",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/models/deepseek_v41/model.py": "dfbc3c0d3b0f9ce3349509de5dfb3799a47f834eec26a951769bf4a54e6c022b",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/ascend_forward_context.py": "eb8442f593c11d666743c18b0936e64a302e53b2d0972c691706b179efb3bdee",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/ops/rope_dsv4.py": "25151bcf62e49e1c1db780718eb7c29322c51767bf15693b46fe7b34ed3ba981",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/attention/dsa_v1.py": "f2633fd764203b14beff046a8029b48f4585d57df38914895be1cd432f41612c",
+      "/vllm-workspace/vllm-ascend/vllm_ascend/ops/fused_moe/token_dispatcher.py": "37f96f834b98e257b5b82eaab607c451199b191c9c01078f61213c4e592fc9b8",
+      "/opt/dsv41/scripts/serve_v2.sh": "814ef3abd53d7413653e2e2ac7c0b0bef83becff461996f93414de0a17106114"
+    },
+    "same_cid_restore": [
+      "docker",
+      "start",
+      "ee58d19f7c16fe9f5af36ade0170b120d45efa7e9b4b7621e6e78492bc0ab7c3"
+    ],
+    "api": "LISTEN 0      2048   127.0.0.1:18561 0.0.0.0:*"
+  }
+}

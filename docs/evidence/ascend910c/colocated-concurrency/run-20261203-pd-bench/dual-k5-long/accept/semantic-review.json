@@ -1,0 +1,19 @@
+{
+  "cids": [
+    "cb1df8a953189e78f15542941d7b044adf73b6da17df95d4a201a7173918a9b6",
+    "ff308f490271df84503432ef317314e6ec855d058062d179e1932ea33313146e"
+  ],
+  "hashes": {
+    "left/short": "eddfaf22a967f326b587da0d3622dc24919216e61366517c00e5f5c2dc0405b6",
+    "left/1024-0": "2ca11a085612b7797e77d563bc78cc525f37560699b2f8ee562469af9444d1f1",
+    "left/1024-1": "6f841935a13b3be844ba637dee07f4b1575545e027d8e336da89dddfee53645e",
+    "left/4096-0": "e6ba20c26db5b1dffc2ac8b999b2417a6db5d11b74232c18db63d48372c11a46",
+    "right/short": "53beeed8735203d2fc3a3ba74a34b8ef13b17ba11b166037b5df2bbac4843947",
+    "right/1024-0": "2ca11a085612b7797e77d563bc78cc525f37560699b2f8ee562469af9444d1f1",
+    "right/1024-1": "99cb10e3aa110e017e376bfb98f4cc3b87c8a44862c595845e9c8fcc5df20514",
+    "right/4096-0": "e6ba20c26db5b1dffc2ac8b999b2417a6db5d11b74232c18db63d48372c11a46"
+  },
+  "verdict": "pass",
+  "basis": "逐条审读左右副本各四条输出。两个短例分别续写跳过异常处理器及执行 else。两条 1024-0 均以 ExceptionGroup 展示 except*，继续解释处理器搜索与匹配；左 1024-1 说明富比较、整数哈希与元组哈希，右 1024-1 说明 __format__、NotImplemented 并给出 Person 示例。两个 4096-0 续写 Python 文档，说明同一性、排序、total_ordering 和可哈希键。八条均语义连贯，示例或句子按固定长度截断。",
+  "utc": "2026-12-04T02:01:58.278517+00:00"
+}

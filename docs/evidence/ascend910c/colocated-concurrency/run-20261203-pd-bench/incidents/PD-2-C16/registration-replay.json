@@ -1,0 +1,24 @@
+{
+  "scope": "CPU event-order replay of the extracted original worker method and tracker; KV enqueue and completion timing are controlled.",
+  "original_sha256": "4779e2fa5f80d304ee5ade6e4c538b8a0fd9fd267e51c68c42a9c787bce99bc9",
+  "candidate_sha256": "7750444721b646f38d7b8c846f11c1b92ef3f07cab206241df102ce2a1b4f909",
+  "original": {
+    "finished": [
+      "after-return"
+    ],
+    "still_registered": [
+      "fast-1",
+      "fast-2"
+    ],
+    "duplicate_notifications": []
+  },
+  "registration_before_dispatch": {
+    "finished": [
+      "after-return",
+      "fast-1",
+      "fast-2"
+    ],
+    "still_registered": [],
+    "duplicate_notifications": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-03T08:34:09.805063+00:00",
+  "cids": [
+    "226c0359c417974baac2ba076404b69954d703a18453c327d3421bda3b04a167",
+    "c2af3537ed8fc5631b95014ef6828671cd09b16510c68e8bb99bf7520666cc32"
+  ],
+  "outputs": {
+    "short": {
+      "text": " a try clause, the handlers are skipped. The\ntry statement works as follows",
+      "text_sha256": "bee80f83aeeea0adc05ffe56c9d919a9ee40d61b4c07437ed0fbd1a74a407462"
+    },
+    "1024-0": {
+      "text": "```\ntry:\n    raise ExceptionGroup(\"eg\",\n        [ValueError(1), TypeError(2), OSError(3), OSError(4)])\nexcept* TypeError as e:\n    print(f'caught {type(e)} with nested {e.exceptions}')\nexcept* OSError as e:\n    print(f'caught {type(e)} with nested {e.exceptions}')\n```\n\n\nThe main ideas in the excerpt are:\n\n1. Exception handling in Python: The excerpt explains how exceptions are handled in Python using try-except blocks. It describes the search for an exception handler, matching exceptions to except clauses, and executing the corresponding suite.\n\n2. Exception assignment and clearing: When an exception is caught using \"as target\", it is assigned to the target and cleared at the end of the except clause. This is done to avoid reference cycles with the stack frame.\n\n3. Storing exceptions in sys module: Before executing an except clause's suite, the exception is stored in the sys module, where it can be accessed using sys.exception(). When leaving an exception handler, the exception stored in sys is reset to its previous value.\n\n4. except* clause: The except* clause is used for handling ExceptionGroups. It allows partial matches when the type",
+      "text_sha256": "91e10c932c4dcca51069e40761cb399ed1ebb72e1be6e384f23e62edd979b123"
+    },
+    "1024-1": {
+      "text": "The excerpt discusses the `__format__` method and rich comparison methods in Python. It explains that `object.__format__(x, '')` is now equivalent to `str(x)` rather than `format(str(x), '')` since Python 3.7. It also describes the rich comparison methods (`__lt__`, `__le__`, `__eq__`, `__ne__`, `__gt__`, `__ge__`) and their correspondence to operator symbols. These methods can return `NotImplemented` if they don't implement the operation for given arguments. By default, `object` implements `__eq__()` using `is`, returning `NotImplemented` for false comparisons. For `__ne__()`, it delegates to `__eq__()` and inverts the result unless it's `NotImplemented`. The excerpt also mentions that there are no swapped-argument versions of these methods, and if operands are of different types, the reflected method of the right operand has priority if its type is a direct or indirect subclass of the left operand's type.\n\nExample:\n```python\nclass Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n    def __eq__(",
+      "text_sha256": "f99b834f775119840e8da6bfacad68740891338bbc33805dc73dde9155d275e3"
+    }
+  }
+}

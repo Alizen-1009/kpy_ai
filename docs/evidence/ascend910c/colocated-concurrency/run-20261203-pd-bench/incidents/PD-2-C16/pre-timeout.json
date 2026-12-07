@@ -1,0 +1,2088 @@
+{
+  "utc": "2026-12-03T07:27:31.995295+00:00",
+  "case": "t7b03pd02-split-p8192-dk5",
+  "point": "C16",
+  "completed_by_run": {
+    "counter-check": 2,
+    "repeat-1": 647
+  },
+  "latest_client_end_s": 885.2764609740116,
+  "requests": [
+    {
+      "client": {
+        "run": "repeat-1",
+        "seq": 5,
+        "worker": 3,
+        "endpoint": 0,
+        "prompt_id": 3,
+        "start_s": 13.597296627005562
+      },
+      "frontend": {
+        "rid": "pb-ffc64ea4890f4fb2acdb080dd1454760",
+        "seq": 5,
+        "start_ns": 342138258596221
+      }
+    },
+    {
+      "client": {
+        "run": "repeat-1",
+        "seq": 12,
+        "worker": 10,
+        "endpoint": 0,
+        "prompt_id": 10,
+        "start_s": 13.597369169990998
+      },
+      "frontend": {
+        "rid": "pb-5a05d2cae6fa4169933549d9fccfe97b",
+        "seq": 12,
+        "start_ns": 342138264355123
+      }
+    }
+  ],
+  "roles": {
+    "D": {
+      "cid": "ede2c658ee2b631e3a0870b67d47a320cf381c3028a1b90455aa449881827524",
+      "path": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/deploy-t7b03pd02-split-dk5/runtime/workspace/pd-audit",
+      "related": {
+        "pb-ffc64ea4890f4fb2acdb080dd1454760": {
+          "engine_log": [
+            "2026-12-03T07:13:03.414514592Z (Worker_TP0_EP0 pid=174) INFO 12-03 07:13:03 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724 took 1.29 ms. local_ip 127.0.0.1 local_device_id 0 remote_session_id 127.0.0.1:15841",
+            "2026-12-03T07:13:03.414562184Z (Worker_TP7_EP7 pid=397) INFO 12-03 07:13:03 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724 took 1.44 ms. local_ip 127.0.0.1 local_device_id 7 remote_session_id 127.0.0.1:15324",
+            "2026-12-03T07:13:03.414566134Z (Worker_TP2_EP2 pid=217) INFO 12-03 07:13:03 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724 took 1.44 ms. local_ip 127.0.0.1 local_device_id 2 remote_session_id 127.0.0.1:16883",
+            "2026-12-03T07:13:03.414584495Z (Worker_TP1_EP1 pid=183) INFO 12-03 07:13:03 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724 took 1.41 ms. local_ip 127.0.0.1 local_device_id 1 remote_session_id 127.0.0.1:16305",
+            "2026-12-03T07:13:03.414602195Z (Worker_TP4_EP4 pid=289) INFO 12-03 07:13:03 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724 took 1.45 ms. local_ip 127.0.0.1 local_device_id 4 remote_session_id 127.0.0.1:16376",
+            "2026-12-03T07:13:03.414740241Z (Worker_TP6_EP6 pid=361) INFO 12-03 07:13:03 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724 took 1.48 ms. local_ip 127.0.0.1 local_device_id 6 remote_session_id 127.0.0.1:16150",
+            "2026-12-03T07:13:03.414780512Z (Worker_TP7_EP7 pid=397) ERROR 12-03 07:13:03 [mooncake_hybrid_connector.py:158] MooncakeConnector finish req not in reqs to process. request_id=cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-96c24d7d. Possible cause: Request was already completed or not properly tracked. Check: Verify request lifecycle and tracking logic.",
+            "2026-12-03T07:13:03.414790903Z (Worker_TP0_EP0 pid=174) ERROR 12-03 07:13:03 [mooncake_hybrid_connector.py:158] MooncakeConnector finish req not in reqs to process. request_id=cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-96c24d7d. Possible cause: Request was already completed or not properly tracked. Check: Verify request lifecycle and tracking logic.",
+            "2026-12-03T07:13:03.414793713Z (Worker_TP1_EP1 pid=183) ERROR 12-03 07:13:03 [mooncake_hybrid_connector.py:158] MooncakeConnector finish req not in reqs to process. request_id=cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-96c24d7d. Possible cause: Request was already completed or not properly tracked. Check: Verify request lifecycle and tracking logic.",
+            "2026-12-03T07:13:03.414795853Z (Worker_TP3_EP3 pid=253) INFO 12-03 07:13:03 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724 took 1.61 ms. local_ip 127.0.0.1 local_device_id 3 remote_session_id 127.0.0.1:16839",
+            "2026-12-03T07:13:03.414887226Z (Worker_TP4_EP4 pid=289) ERROR 12-03 07:13:03 [mooncake_hybrid_connector.py:158] MooncakeConnector finish req not in reqs to process. request_id=cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-96c24d7d. Possible cause: Request was already completed or not properly tracked. Check: Verify request lifecycle and tracking logic.",
+            "2026-12-03T07:13:03.414924268Z (Worker_TP2_EP2 pid=217) ERROR 12-03 07:13:03 [mooncake_hybrid_connector.py:158] MooncakeConnector finish req not in reqs to process. request_id=cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-96c24d7d. Possible cause: Request was already completed or not properly tracked. Check: Verify request lifecycle and tracking logic.",
+            "2026-12-03T07:13:03.415011521Z (Worker_TP6_EP6 pid=361) ERROR 12-03 07:13:03 [mooncake_hybrid_connector.py:158] MooncakeConnector finish req not in reqs to process. request_id=cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-96c24d7d. Possible cause: Request was already completed or not properly tracked. Check: Verify request lifecycle and tracking logic.",
+            "2026-12-03T07:13:03.415225999Z (Worker_TP3_EP3 pid=253) ERROR 12-03 07:13:03 [mooncake_hybrid_connector.py:158] MooncakeConnector finish req not in reqs to process. request_id=cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-96c24d7d. Possible cause: Request was already completed or not properly tracked. Check: Verify request lifecycle and tracking logic.",
+            "2026-12-03T07:13:03.415342374Z (Worker_TP5_EP5 pid=325) INFO 12-03 07:13:03 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724 took 1.89 ms. local_ip 127.0.0.1 local_device_id 5 remote_session_id 127.0.0.1:16718",
+            "2026-12-03T07:13:03.415689877Z (Worker_TP5_EP5 pid=325) ERROR 12-03 07:13:03 [mooncake_hybrid_connector.py:158] MooncakeConnector finish req not in reqs to process. request_id=cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-96c24d7d. Possible cause: Request was already completed or not properly tracked. Check: Verify request lifecycle and tracking logic."
+          ],
+          "receipts": {
+            "transfer-rank0.jsonl": [
+              {
+                "d_request": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-96c24d7d",
+                "p_request": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724",
+                "rank": 0,
+                "p_handshake_port": 18780,
+                "d_handshake_port": 18800,
+                "bytes_by_target_group": [
+                  4327424,
+                  393216,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928
+                ],
+                "descriptors": 47,
+                "sync_start_ns": 342141502921772,
+                "sync_end_ns": 342141503440532,
+                "source_pages": [
+                  [
+                    11227,
+                    11228,
+                    11229,
+                    11230,
+                    11231,
+                    11232,
+                    11233,
+                    11234
+                  ],
+                  [
+                    11235
+                  ],
+                  [
+                    11243
+                  ],
+                  [
+                    11251
+                  ],
+                  [
+                    11259
+                  ],
+                  [
+                    11267
+                  ],
+                  [
+                    11275
+                  ],
+                  [
+                    11283
+                  ],
+                  [
+                    11291
+                  ],
+                  [
+                    11299
+                  ],
+                  [
+                    11307
+                  ],
+                  [
+                    11315
+                  ]
+                ],
+                "local_pages": [
+                  [
+                    6890,
+                    6891,
+                    6892,
+                    6893,
+                    6894,
+                    6895,
+                    6896,
+                    6897
+                  ],
+                  [
+                    6898
+                  ],
+                  [
+                    6899
+                  ],
+                  [
+                    6900
+                  ],
+                  [
+                    6901
+                  ],
+                  [
+                    6902
+                  ],
+                  [
+                    6903
+                  ],
+                  [
+                    6904
+                  ],
+                  [
+                    6905
+                  ],
+                  [
+                    6906
+                  ],
+                  [
+                    6907
+                  ],
+                  [
+                    6908
+                  ]
+                ]
+              }
+            ],
+            "transfer-rank1.jsonl": [
+              {
+                "d_request": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-96c24d7d",
+                "p_request": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724",
+                "rank": 1,
+                "p_handshake_port": 18781,
+                "d_handshake_port": 18801,
+                "bytes_by_target_group": [
+                  4327424,
+                  393216,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928
+                ],
+                "descriptors": 47,
+                "sync_start_ns": 342141502892141,
+                "sync_end_ns": 342141503515305,
+                "source_pages": [
+                  [
+                    11227,
+                    11228,
+                    11229,
+                    11230,
+                    11231,
+                    11232,
+                    11233,
+                    11234
+                  ],
+                  [
+                    11235
+                  ],
+                  [
+                    11243
+                  ],
+                  [
+                    11251
+                  ],
+                  [
+                    11259
+                  ],
+                  [
+                    11267
+                  ],
+                  [
+                    11275
+                  ],
+                  [
+                    11283
+                  ],
+                  [
+                    11291
+                  ],
+                  [
+                    11299
+                  ],
+                  [
+                    11307
+                  ],
+                  [
+                    11315
+                  ]
+                ],
+                "local_pages": [
+                  [
+                    6890,
+                    6891,
+                    6892,
+                    6893,
+                    6894,
+                    6895,
+                    6896,
+                    6897
+                  ],
+                  [
+                    6898
+                  ],
+                  [
+                    6899
+                  ],
+                  [
+                    6900
+                  ],
+                  [
+                    6901
+                  ],
+                  [
+                    6902
+                  ],
+                  [
+                    6903
+                  ],
+                  [
+                    6904
+                  ],
+                  [
+                    6905
+                  ],
+                  [
+                    6906
+                  ],
+                  [
+                    6907
+                  ],
+                  [
+                    6908
+                  ]
+                ]
+              }
+            ],
+            "transfer-rank2.jsonl": [
+              {
+                "d_request": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-96c24d7d",
+                "p_request": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724",
+                "rank": 2,
+                "p_handshake_port": 18782,
+                "d_handshake_port": 18802,
+                "bytes_by_target_group": [
+                  4327424,
+                  393216,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928
+                ],
+                "descriptors": 47,
+                "sync_start_ns": 342141502912702,
+                "sync_end_ns": 342141503501245,
+                "source_pages": [
+                  [
+                    11227,
+                    11228,
+                    11229,
+                    11230,
+                    11231,
+                    11232,
+                    11233,
+                    11234
+                  ],
+                  [
+                    11235
+                  ],
+                  [
+                    11243
+                  ],
+                  [
+                    11251
+                  ],
+                  [
+                    11259
+                  ],
+                  [
+                    11267
+                  ],
+                  [
+                    11275
+                  ],
+                  [
+                    11283
+                  ],
+                  [
+                    11291
+                  ],
+                  [
+                    11299
+                  ],
+                  [
+                    11307
+                  ],
+                  [
+                    11315
+                  ]
+                ],
+                "local_pages": [
+                  [
+                    6890,
+                    6891,
+                    6892,
+                    6893,
+                    6894,
+                    6895,
+                    6896,
+                    6897
+                  ],
+                  [
+                    6898
+                  ],
+                  [
+                    6899
+                  ],
+                  [
+                    6900
+                  ],
+                  [
+                    6901
+                  ],
+                  [
+                    6902
+                  ],
+                  [
+                    6903
+                  ],
+                  [
+                    6904
+                  ],
+                  [
+                    6905
+                  ],
+                  [
+                    6906
+                  ],
+                  [
+                    6907
+                  ],
+                  [
+                    6908
+                  ]
+                ]
+              }
+            ],
+            "transfer-rank3.jsonl": [
+              {
+                "d_request": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-96c24d7d",
+                "p_request": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724",
+                "rank": 3,
+                "p_handshake_port": 18783,
+                "d_handshake_port": 18803,
+                "bytes_by_target_group": [
+                  4327424,
+                  393216,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928
+                ],
+                "descriptors": 47,
+                "sync_start_ns": 342141502961564,
+                "sync_end_ns": 342141503734484,
+                "source_pages": [
+                  [
+                    11227,
+                    11228,
+                    11229,
+                    11230,
+                    11231,
+                    11232,
+                    11233,
+                    11234
+                  ],
+                  [
+                    11235
+                  ],
+                  [
+                    11243
+                  ],
+                  [
+                    11251
+                  ],
+                  [
+                    11259
+                  ],
+                  [
+                    11267
+                  ],
+                  [
+                    11275
+                  ],
+                  [
+                    11283
+                  ],
+                  [
+                    11291
+                  ],
+                  [
+                    11299
+                  ],
+                  [
+                    11307
+                  ],
+                  [
+                    11315
+                  ]
+                ],
+                "local_pages": [
+                  [
+                    6890,
+                    6891,
+                    6892,
+                    6893,
+                    6894,
+                    6895,
+                    6896,
+                    6897
+                  ],
+                  [
+                    6898
+                  ],
+                  [
+                    6899
+                  ],
+                  [
+                    6900
+                  ],
+                  [
+                    6901
+                  ],
+                  [
+                    6902
+                  ],
+                  [
+                    6903
+                  ],
+                  [
+                    6904
+                  ],
+                  [
+                    6905
+                  ],
+                  [
+                    6906
+                  ],
+                  [
+                    6907
+                  ],
+                  [
+                    6908
+                  ]
+                ]
+              }
+            ],
+            "transfer-rank4.jsonl": [
+              {
+                "d_request": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-96c24d7d",
+                "p_request": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724",
+                "rank": 4,
+                "p_handshake_port": 18784,
+                "d_handshake_port": 18804,
+                "bytes_by_target_group": [
+                  4327424,
+                  393216,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928
+                ],
+                "descriptors": 47,
+                "sync_start_ns": 342141502900002,
+                "sync_end_ns": 342141503570727,
+                "source_pages": [
+                  [
+                    11227,
+                    11228,
+                    11229,
+                    11230,
+                    11231,
+                    11232,
+                    11233,
+                    11234
+                  ],
+                  [
+                    11235
+                  ],
+                  [
+                    11243
+                  ],
+                  [
+                    11251
+                  ],
+                  [
+                    11259
+                  ],
+                  [
+                    11267
+                  ],
+                  [
+                    11275
+                  ],
+                  [
+                    11283
+                  ],
+                  [
+                    11291
+                  ],
+                  [
+                    11299
+                  ],
+                  [
+                    11307
+                  ],
+                  [
+                    11315
+                  ]
+                ],
+                "local_pages": [
+                  [
+                    6890,
+                    6891,
+                    6892,
+                    6893,
+                    6894,
+                    6895,
+                    6896,
+                    6897
+                  ],
+                  [
+                    6898
+                  ],
+                  [
+                    6899
+                  ],
+                  [
+                    6900
+                  ],
+                  [
+                    6901
+                  ],
+                  [
+                    6902
+                  ],
+                  [
+                    6903
+                  ],
+                  [
+                    6904
+                  ],
+                  [
+                    6905
+                  ],
+                  [
+                    6906
+                  ],
+                  [
+                    6907
+                  ],
+                  [
+                    6908
+                  ]
+                ]
+              }
+            ],
+            "transfer-rank5.jsonl": [
+              {
+                "d_request": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-96c24d7d",
+                "p_request": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724",
+                "rank": 5,
+                "p_handshake_port": 18785,
+                "d_handshake_port": 18805,
+                "bytes_by_target_group": [
+                  4327424,
+                  393216,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928
+                ],
+                "descriptors": 47,
+                "sync_start_ns": 342141503367610,
+                "sync_end_ns": 342141504081877,
+                "source_pages": [
+                  [
+                    11227,
+                    11228,
+                    11229,
+                    11230,
+                    11231,
+                    11232,
+                    11233,
+                    11234
+                  ],
+                  [
+                    11235
+                  ],
+                  [
+                    11243
+                  ],
+                  [
+                    11251
+                  ],
+                  [
+                    11259
+                  ],
+                  [
+                    11267
+                  ],
+                  [
+                    11275
+                  ],
+                  [
+                    11283
+                  ],
+                  [
+                    11291
+                  ],
+                  [
+                    11299
+                  ],
+                  [
+                    11307
+                  ],
+                  [
+                    11315
+                  ]
+                ],
+                "local_pages": [
+                  [
+                    6890,
+                    6891,
+                    6892,
+                    6893,
+                    6894,
+                    6895,
+                    6896,
+                    6897
+                  ],
+                  [
+                    6898
+                  ],
+                  [
+                    6899
+                  ],
+                  [
+                    6900
+                  ],
+                  [
+                    6901
+                  ],
+                  [
+                    6902
+                  ],
+                  [
+                    6903
+                  ],
+                  [
+                    6904
+                  ],
+                  [
+                    6905
+                  ],
+                  [
+                    6906
+                  ],
+                  [
+                    6907
+                  ],
+                  [
+                    6908
+                  ]
+                ]
+              }
+            ],
+            "transfer-rank6.jsonl": [
+              {
+                "d_request": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-96c24d7d",
+                "p_request": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724",
+                "rank": 6,
+                "p_handshake_port": 18786,
+                "d_handshake_port": 18806,
+                "bytes_by_target_group": [
+                  4327424,
+                  393216,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928
+                ],
+                "descriptors": 47,
+                "sync_start_ns": 342141503015286,
+                "sync_end_ns": 342141503642460,
+                "source_pages": [
+                  [
+                    11227,
+                    11228,
+                    11229,
+                    11230,
+                    11231,
+                    11232,
+                    11233,
+                    11234
+                  ],
+                  [
+                    11235
+                  ],
+                  [
+                    11243
+                  ],
+                  [
+                    11251
+                  ],
+                  [
+                    11259
+                  ],
+                  [
+                    11267
+                  ],
+                  [
+                    11275
+                  ],
+                  [
+                    11283
+                  ],
+                  [
+                    11291
+                  ],
+                  [
+                    11299
+                  ],
+                  [
+                    11307
+                  ],
+                  [
+                    11315
+                  ]
+                ],
+                "local_pages": [
+                  [
+                    6890,
+                    6891,
+                    6892,
+                    6893,
+                    6894,
+                    6895,
+                    6896,
+                    6897
+                  ],
+                  [
+                    6898
+                  ],
+                  [
+                    6899
+                  ],
+                  [
+                    6900
+                  ],
+                  [
+                    6901
+                  ],
+                  [
+                    6902
+                  ],
+                  [
+                    6903
+                  ],
+                  [
+                    6904
+                  ],
+                  [
+                    6905
+                  ],
+                  [
+                    6906
+                  ],
+                  [
+                    6907
+                  ],
+                  [
+                    6908
+                  ]
+                ]
+              }
+            ],
+            "transfer-rank7.jsonl": [
+              {
+                "d_request": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-96c24d7d",
+                "p_request": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724",
+                "rank": 7,
+                "p_handshake_port": 18787,
+                "d_handshake_port": 18807,
+                "bytes_by_target_group": [
+                  4327424,
+                  393216,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928
+                ],
+                "descriptors": 47,
+                "sync_start_ns": 342141502837329,
+                "sync_end_ns": 342141503518115,
+                "source_pages": [
+                  [
+                    11227,
+                    11228,
+                    11229,
+                    11230,
+                    11231,
+                    11232,
+                    11233,
+                    11234
+                  ],
+                  [
+                    11235
+                  ],
+                  [
+                    11243
+                  ],
+                  [
+                    11251
+                  ],
+                  [
+                    11259
+                  ],
+                  [
+                    11267
+                  ],
+                  [
+                    11275
+                  ],
+                  [
+                    11283
+                  ],
+                  [
+                    11291
+                  ],
+                  [
+                    11299
+                  ],
+                  [
+                    11307
+                  ],
+                  [
+                    11315
+                  ]
+                ],
+                "local_pages": [
+                  [
+                    6890,
+                    6891,
+                    6892,
+                    6893,
+                    6894,
+                    6895,
+                    6896,
+                    6897
+                  ],
+                  [
+                    6898
+                  ],
+                  [
+                    6899
+                  ],
+                  [
+                    6900
+                  ],
+                  [
+                    6901
+                  ],
+                  [
+                    6902
+                  ],
+                  [
+                    6903
+                  ],
+                  [
+                    6904
+                  ],
+                  [
+                    6905
+                  ],
+                  [
+                    6906
+                  ],
+                  [
+                    6907
+                  ],
+                  [
+                    6908
+                  ]
+                ]
+              }
+            ]
+          },
+          "tracker_error_ranks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "pb-5a05d2cae6fa4169933549d9fccfe97b": {
+          "engine_log": [
+            "2026-12-03T07:13:08.413834013Z (Worker_TP1_EP1 pid=183) INFO 12-03 07:13:08 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409 took 1.28 ms. local_ip 127.0.0.1 local_device_id 1 remote_session_id 127.0.0.1:16305",
+            "2026-12-03T07:13:08.413865295Z (Worker_TP0_EP0 pid=174) INFO 12-03 07:13:08 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409 took 1.26 ms. local_ip 127.0.0.1 local_device_id 0 remote_session_id 127.0.0.1:15841",
+            "2026-12-03T07:13:08.413869165Z (Worker_TP2_EP2 pid=217) INFO 12-03 07:13:08 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409 took 1.24 ms. local_ip 127.0.0.1 local_device_id 2 remote_session_id 127.0.0.1:16883",
+            "2026-12-03T07:13:08.413871495Z (Worker_TP7_EP7 pid=397) INFO 12-03 07:13:08 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409 took 1.23 ms. local_ip 127.0.0.1 local_device_id 7 remote_session_id 127.0.0.1:15324",
+            "2026-12-03T07:13:08.413883875Z (Worker_TP3_EP3 pid=253) INFO 12-03 07:13:08 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409 took 1.37 ms. local_ip 127.0.0.1 local_device_id 3 remote_session_id 127.0.0.1:16839",
+            "2026-12-03T07:13:08.413886696Z (Worker_TP4_EP4 pid=289) INFO 12-03 07:13:08 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409 took 1.32 ms. local_ip 127.0.0.1 local_device_id 4 remote_session_id 127.0.0.1:16376",
+            "2026-12-03T07:13:08.413971839Z (Worker_TP1_EP1 pid=183) ERROR 12-03 07:13:08 [mooncake_hybrid_connector.py:158] MooncakeConnector finish req not in reqs to process. request_id=cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-92a1d8f7. Possible cause: Request was already completed or not properly tracked. Check: Verify request lifecycle and tracking logic.",
+            "2026-12-03T07:13:08.414090133Z (Worker_TP2_EP2 pid=217) ERROR 12-03 07:13:08 [mooncake_hybrid_connector.py:158] MooncakeConnector finish req not in reqs to process. request_id=cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-92a1d8f7. Possible cause: Request was already completed or not properly tracked. Check: Verify request lifecycle and tracking logic.",
+            "2026-12-03T07:13:08.414106424Z (Worker_TP0_EP0 pid=174) ERROR 12-03 07:13:08 [mooncake_hybrid_connector.py:158] MooncakeConnector finish req not in reqs to process. request_id=cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-92a1d8f7. Possible cause: Request was already completed or not properly tracked. Check: Verify request lifecycle and tracking logic.",
+            "2026-12-03T07:13:08.414109384Z (Worker_TP3_EP3 pid=253) ERROR 12-03 07:13:08 [mooncake_hybrid_connector.py:158] MooncakeConnector finish req not in reqs to process. request_id=cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-92a1d8f7. Possible cause: Request was already completed or not properly tracked. Check: Verify request lifecycle and tracking logic.",
+            "2026-12-03T07:13:08.414112114Z (Worker_TP4_EP4 pid=289) ERROR 12-03 07:13:08 [mooncake_hybrid_connector.py:158] MooncakeConnector finish req not in reqs to process. request_id=cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-92a1d8f7. Possible cause: Request was already completed or not properly tracked. Check: Verify request lifecycle and tracking logic.",
+            "2026-12-03T07:13:08.414126085Z (Worker_TP7_EP7 pid=397) ERROR 12-03 07:13:08 [mooncake_hybrid_connector.py:158] MooncakeConnector finish req not in reqs to process. request_id=cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-92a1d8f7. Possible cause: Request was already completed or not properly tracked. Check: Verify request lifecycle and tracking logic.",
+            "2026-12-03T07:13:08.414341983Z (Worker_TP5_EP5 pid=325) INFO 12-03 07:13:08 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409 took 1.62 ms. local_ip 127.0.0.1 local_device_id 5 remote_session_id 127.0.0.1:16718",
+            "2026-12-03T07:13:08.414591673Z (Worker_TP5_EP5 pid=325) ERROR 12-03 07:13:08 [mooncake_hybrid_connector.py:158] MooncakeConnector finish req not in reqs to process. request_id=cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-92a1d8f7. Possible cause: Request was already completed or not properly tracked. Check: Verify request lifecycle and tracking logic.",
+            "2026-12-03T07:13:08.414864063Z (Worker_TP6_EP6 pid=361) INFO 12-03 07:13:08 [mooncake_hybrid_connector.py:763] KV cache transfer for request cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409 took 1.71 ms. local_ip 127.0.0.1 local_device_id 6 remote_session_id 127.0.0.1:16150",
+            "2026-12-03T07:13:08.415037730Z (Worker_TP6_EP6 pid=361) ERROR 12-03 07:13:08 [mooncake_hybrid_connector.py:158] MooncakeConnector finish req not in reqs to process. request_id=cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-92a1d8f7. Possible cause: Request was already completed or not properly tracked. Check: Verify request lifecycle and tracking logic."
+          ],
+          "receipts": {
+            "transfer-rank0.jsonl": [
+              {
+                "d_request": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-92a1d8f7",
+                "p_request": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409",
+                "rank": 0,
+                "p_handshake_port": 18780,
+                "d_handshake_port": 18800,
+                "bytes_by_target_group": [
+                  4327424,
+                  393216,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928
+                ],
+                "descriptors": 47,
+                "sync_start_ns": 342146502261675,
+                "sync_end_ns": 342146502781285,
+                "source_pages": [
+                  [
+                    11761,
+                    11762,
+                    11763,
+                    11764,
+                    11765,
+                    11766,
+                    11767,
+                    11768
+                  ],
+                  [
+                    11769
+                  ],
+                  [
+                    11777
+                  ],
+                  [
+                    11785
+                  ],
+                  [
+                    11793
+                  ],
+                  [
+                    11801
+                  ],
+                  [
+                    11809
+                  ],
+                  [
+                    11817
+                  ],
+                  [
+                    11825
+                  ],
+                  [
+                    11833
+                  ],
+                  [
+                    11841
+                  ],
+                  [
+                    11849
+                  ]
+                ],
+                "local_pages": [
+                  [
+                    7134,
+                    7135,
+                    7136,
+                    7137,
+                    7138,
+                    7139,
+                    7140,
+                    7141
+                  ],
+                  [
+                    7142
+                  ],
+                  [
+                    7143
+                  ],
+                  [
+                    7144
+                  ],
+                  [
+                    7145
+                  ],
+                  [
+                    7146
+                  ],
+                  [
+                    7147
+                  ],
+                  [
+                    7148
+                  ],
+                  [
+                    7149
+                  ],
+                  [
+                    7150
+                  ],
+                  [
+                    7151
+                  ],
+                  [
+                    7152
+                  ]
+                ]
+              }
+            ],
+            "transfer-rank1.jsonl": [
+              {
+                "d_request": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-92a1d8f7",
+                "p_request": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409",
+                "rank": 1,
+                "p_handshake_port": 18781,
+                "d_handshake_port": 18801,
+                "bytes_by_target_group": [
+                  4327424,
+                  393216,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928
+                ],
+                "descriptors": 47,
+                "sync_start_ns": 342146502232344,
+                "sync_end_ns": 342146502749494,
+                "source_pages": [
+                  [
+                    11761,
+                    11762,
+                    11763,
+                    11764,
+                    11765,
+                    11766,
+                    11767,
+                    11768
+                  ],
+                  [
+                    11769
+                  ],
+                  [
+                    11777
+                  ],
+                  [
+                    11785
+                  ],
+                  [
+                    11793
+                  ],
+                  [
+                    11801
+                  ],
+                  [
+                    11809
+                  ],
+                  [
+                    11817
+                  ],
+                  [
+                    11825
+                  ],
+                  [
+                    11833
+                  ],
+                  [
+                    11841
+                  ],
+                  [
+                    11849
+                  ]
+                ],
+                "local_pages": [
+                  [
+                    7134,
+                    7135,
+                    7136,
+                    7137,
+                    7138,
+                    7139,
+                    7140,
+                    7141
+                  ],
+                  [
+                    7142
+                  ],
+                  [
+                    7143
+                  ],
+                  [
+                    7144
+                  ],
+                  [
+                    7145
+                  ],
+                  [
+                    7146
+                  ],
+                  [
+                    7147
+                  ],
+                  [
+                    7148
+                  ],
+                  [
+                    7149
+                  ],
+                  [
+                    7150
+                  ],
+                  [
+                    7151
+                  ],
+                  [
+                    7152
+                  ]
+                ]
+              }
+            ],
+            "transfer-rank2.jsonl": [
+              {
+                "d_request": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-92a1d8f7",
+                "p_request": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409",
+                "rank": 2,
+                "p_handshake_port": 18782,
+                "d_handshake_port": 18802,
+                "bytes_by_target_group": [
+                  4327424,
+                  393216,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928
+                ],
+                "descriptors": 47,
+                "sync_start_ns": 342146502326977,
+                "sync_end_ns": 342146502819206,
+                "source_pages": [
+                  [
+                    11761,
+                    11762,
+                    11763,
+                    11764,
+                    11765,
+                    11766,
+                    11767,
+                    11768
+                  ],
+                  [
+                    11769
+                  ],
+                  [
+                    11777
+                  ],
+                  [
+                    11785
+                  ],
+                  [
+                    11793
+                  ],
+                  [
+                    11801
+                  ],
+                  [
+                    11809
+                  ],
+                  [
+                    11817
+                  ],
+                  [
+                    11825
+                  ],
+                  [
+                    11833
+                  ],
+                  [
+                    11841
+                  ],
+                  [
+                    11849
+                  ]
+                ],
+                "local_pages": [
+                  [
+                    7134,
+                    7135,
+                    7136,
+                    7137,
+                    7138,
+                    7139,
+                    7140,
+                    7141
+                  ],
+                  [
+                    7142
+                  ],
+                  [
+                    7143
+                  ],
+                  [
+                    7144
+                  ],
+                  [
+                    7145
+                  ],
+                  [
+                    7146
+                  ],
+                  [
+                    7147
+                  ],
+                  [
+                    7148
+                  ],
+                  [
+                    7149
+                  ],
+                  [
+                    7150
+                  ],
+                  [
+                    7151
+                  ],
+                  [
+                    7152
+                  ]
+                ]
+              }
+            ],
+            "transfer-rank3.jsonl": [
+              {
+                "d_request": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-92a1d8f7",
+                "p_request": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409",
+                "rank": 3,
+                "p_handshake_port": 18783,
+                "d_handshake_port": 18803,
+                "bytes_by_target_group": [
+                  4327424,
+                  393216,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928
+                ],
+                "descriptors": 47,
+                "sync_start_ns": 342146502249854,
+                "sync_end_ns": 342146502869288,
+                "source_pages": [
+                  [
+                    11761,
+                    11762,
+                    11763,
+                    11764,
+                    11765,
+                    11766,
+                    11767,
+                    11768
+                  ],
+                  [
+                    11769
+                  ],
+                  [
+                    11777
+                  ],
+                  [
+                    11785
+                  ],
+                  [
+                    11793
+                  ],
+                  [
+                    11801
+                  ],
+                  [
+                    11809
+                  ],
+                  [
+                    11817
+                  ],
+                  [
+                    11825
+                  ],
+                  [
+                    11833
+                  ],
+                  [
+                    11841
+                  ],
+                  [
+                    11849
+                  ]
+                ],
+                "local_pages": [
+                  [
+                    7134,
+                    7135,
+                    7136,
+                    7137,
+                    7138,
+                    7139,
+                    7140,
+                    7141
+                  ],
+                  [
+                    7142
+                  ],
+                  [
+                    7143
+                  ],
+                  [
+                    7144
+                  ],
+                  [
+                    7145
+                  ],
+                  [
+                    7146
+                  ],
+                  [
+                    7147
+                  ],
+                  [
+                    7148
+                  ],
+                  [
+                    7149
+                  ],
+                  [
+                    7150
+                  ],
+                  [
+                    7151
+                  ],
+                  [
+                    7152
+                  ]
+                ]
+              }
+            ],
+            "transfer-rank4.jsonl": [
+              {
+                "d_request": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-92a1d8f7",
+                "p_request": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409",
+                "rank": 4,
+                "p_handshake_port": 18784,
+                "d_handshake_port": 18804,
+                "bytes_by_target_group": [
+                  4327424,
+                  393216,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928
+                ],
+                "descriptors": 47,
+                "sync_start_ns": 342146502344668,
+                "sync_end_ns": 342146502930601,
+                "source_pages": [
+                  [
+                    11761,
+                    11762,
+                    11763,
+                    11764,
+                    11765,
+                    11766,
+                    11767,
+                    11768
+                  ],
+                  [
+                    11769
+                  ],
+                  [
+                    11777
+                  ],
+                  [
+                    11785
+                  ],
+                  [
+                    11793
+                  ],
+                  [
+                    11801
+                  ],
+                  [
+                    11809
+                  ],
+                  [
+                    11817
+                  ],
+                  [
+                    11825
+                  ],
+                  [
+                    11833
+                  ],
+                  [
+                    11841
+                  ],
+                  [
+                    11849
+                  ]
+                ],
+                "local_pages": [
+                  [
+                    7134,
+                    7135,
+                    7136,
+                    7137,
+                    7138,
+                    7139,
+                    7140,
+                    7141
+                  ],
+                  [
+                    7142
+                  ],
+                  [
+                    7143
+                  ],
+                  [
+                    7144
+                  ],
+                  [
+                    7145
+                  ],
+                  [
+                    7146
+                  ],
+                  [
+                    7147
+                  ],
+                  [
+                    7148
+                  ],
+                  [
+                    7149
+                  ],
+                  [
+                    7150
+                  ],
+                  [
+                    7151
+                  ],
+                  [
+                    7152
+                  ]
+                ]
+              }
+            ],
+            "transfer-rank5.jsonl": [
+              {
+                "d_request": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-92a1d8f7",
+                "p_request": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409",
+                "rank": 5,
+                "p_handshake_port": 18785,
+                "d_handshake_port": 18805,
+                "bytes_by_target_group": [
+                  4327424,
+                  393216,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928
+                ],
+                "descriptors": 47,
+                "sync_start_ns": 342146502470513,
+                "sync_end_ns": 342146503175470,
+                "source_pages": [
+                  [
+                    11761,
+                    11762,
+                    11763,
+                    11764,
+                    11765,
+                    11766,
+                    11767,
+                    11768
+                  ],
+                  [
+                    11769
+                  ],
+                  [
+                    11777
+                  ],
+                  [
+                    11785
+                  ],
+                  [
+                    11793
+                  ],
+                  [
+                    11801
+                  ],
+                  [
+                    11809
+                  ],
+                  [
+                    11817
+                  ],
+                  [
+                    11825
+                  ],
+                  [
+                    11833
+                  ],
+                  [
+                    11841
+                  ],
+                  [
+                    11849
+                  ]
+                ],
+                "local_pages": [
+                  [
+                    7134,
+                    7135,
+                    7136,
+                    7137,
+                    7138,
+                    7139,
+                    7140,
+                    7141
+                  ],
+                  [
+                    7142
+                  ],
+                  [
+                    7143
+                  ],
+                  [
+                    7144
+                  ],
+                  [
+                    7145
+                  ],
+                  [
+                    7146
+                  ],
+                  [
+                    7147
+                  ],
+                  [
+                    7148
+                  ],
+                  [
+                    7149
+                  ],
+                  [
+                    7150
+                  ],
+                  [
+                    7151
+                  ],
+                  [
+                    7152
+                  ]
+                ]
+              }
+            ],
+            "transfer-rank6.jsonl": [
+              {
+                "d_request": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-92a1d8f7",
+                "p_request": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409",
+                "rank": 6,
+                "p_handshake_port": 18786,
+                "d_handshake_port": 18806,
+                "bytes_by_target_group": [
+                  4327424,
+                  393216,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928
+                ],
+                "descriptors": 47,
+                "sync_start_ns": 342146502930431,
+                "sync_end_ns": 342146503634898,
+                "source_pages": [
+                  [
+                    11761,
+                    11762,
+                    11763,
+                    11764,
+                    11765,
+                    11766,
+                    11767,
+                    11768
+                  ],
+                  [
+                    11769
+                  ],
+                  [
+                    11777
+                  ],
+                  [
+                    11785
+                  ],
+                  [
+                    11793
+                  ],
+                  [
+                    11801
+                  ],
+                  [
+                    11809
+                  ],
+                  [
+                    11817
+                  ],
+                  [
+                    11825
+                  ],
+                  [
+                    11833
+                  ],
+                  [
+                    11841
+                  ],
+                  [
+                    11849
+                  ]
+                ],
+                "local_pages": [
+                  [
+                    7134,
+                    7135,
+                    7136,
+                    7137,
+                    7138,
+                    7139,
+                    7140,
+                    7141
+                  ],
+                  [
+                    7142
+                  ],
+                  [
+                    7143
+                  ],
+                  [
+                    7144
+                  ],
+                  [
+                    7145
+                  ],
+                  [
+                    7146
+                  ],
+                  [
+                    7147
+                  ],
+                  [
+                    7148
+                  ],
+                  [
+                    7149
+                  ],
+                  [
+                    7150
+                  ],
+                  [
+                    7151
+                  ],
+                  [
+                    7152
+                  ]
+                ]
+              }
+            ],
+            "transfer-rank7.jsonl": [
+              {
+                "d_request": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-92a1d8f7",
+                "p_request": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409",
+                "rank": 7,
+                "p_handshake_port": 18787,
+                "d_handshake_port": 18807,
+                "bytes_by_target_group": [
+                  4327424,
+                  393216,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928,
+                  540928
+                ],
+                "descriptors": 47,
+                "sync_start_ns": 342146502384949,
+                "sync_end_ns": 342146502865548,
+                "source_pages": [
+                  [
+                    11761,
+                    11762,
+                    11763,
+                    11764,
+                    11765,
+                    11766,
+                    11767,
+                    11768
+                  ],
+                  [
+                    11769
+                  ],
+                  [
+                    11777
+                  ],
+                  [
+                    11785
+                  ],
+                  [
+                    11793
+                  ],
+                  [
+                    11801
+                  ],
+                  [
+                    11809
+                  ],
+                  [
+                    11817
+                  ],
+                  [
+                    11825
+                  ],
+                  [
+                    11833
+                  ],
+                  [
+                    11841
+                  ],
+                  [
+                    11849
+                  ]
+                ],
+                "local_pages": [
+                  [
+                    7134,
+                    7135,
+                    7136,
+                    7137,
+                    7138,
+                    7139,
+                    7140,
+                    7141
+                  ],
+                  [
+                    7142
+                  ],
+                  [
+                    7143
+                  ],
+                  [
+                    7144
+                  ],
+                  [
+                    7145
+                  ],
+                  [
+                    7146
+                  ],
+                  [
+                    7147
+                  ],
+                  [
+                    7148
+                  ],
+                  [
+                    7149
+                  ],
+                  [
+                    7150
+                  ],
+                  [
+                    7151
+                  ],
+                  [
+                    7152
+                  ]
+                ]
+              }
+            ]
+          },
+          "tracker_error_ranks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      }
+    },
+    "P": {
+      "cid": "0fb88a261e8cc0d53ea5437cb9f7a80fbcaa620a492c657b4bf8499680fec0a6",
+      "path": "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/deploy-t7b03pd02-split-p8192/runtime/workspace/pd-audit",
+      "related": {
+        "pb-ffc64ea4890f4fb2acdb080dd1454760": {
+          "engine_log": [
+            "2026-12-03T07:13:03.333777574Z (EngineCore pid=133) INFO 12-03 07:13:03 [mooncake_hybrid_connector.py:1513] Delaying free of 29 blocks for request cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724"
+          ],
+          "receipts": {
+            "finished.jsonl": [
+              {
+                "rid": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0",
+                "arrival_wall_s": 1796281980.17839,
+                "queued_s": 342138.599905261,
+                "scheduled_s": 342138.599961163,
+                "first_token_s": 342141.424520885,
+                "last_token_s": 342141.424520885,
+                "queue_s": 5.590199725702405e-05,
+                "prefill_s": 2.8245597219793126,
+                "decode_s": 0.0,
+                "n_prompt": 1024,
+                "n_output": 1,
+                "cached": 0,
+                "tpot_s": 0
+              }
+            ],
+            "prefill.jsonl": [
+              {
+                "rid": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724",
+                "prompt": 1023,
+                "local_compute": 1023,
+                "external": 0,
+                "local_cache": 0
+              }
+            ],
+            "producer-boundary.jsonl": [
+              {
+                "rid": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724",
+                "prompt": 1023,
+                "computed": 1023,
+                "in_flight": 0,
+                "processed": 1023
+              }
+            ],
+            "prompt-work.jsonl": [
+              {
+                "rid": "cmpl-pb-ffc64ea4890f4fb2acdb080dd1454760-0-9a3e1724",
+                "start": 0,
+                "end": 1023,
+                "prompt_tokens": 1023,
+                "scheduled_tokens": 1023,
+                "submitted_ns": 342138601221282,
+                "preemptions": 0,
+                "confirmed_ns": 342141421446486,
+                "runner_row": 3
+              }
+            ]
+          },
+          "tracker_error_ranks": []
+        },
+        "pb-5a05d2cae6fa4169933549d9fccfe97b": {
+          "engine_log": [
+            "2026-12-03T07:13:05.158642282Z (EngineCore pid=133) INFO 12-03 07:13:05 [mooncake_hybrid_connector.py:1513] Delaying free of 29 blocks for request cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409"
+          ],
+          "receipts": {
+            "finished.jsonl": [
+              {
+                "rid": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0",
+                "arrival_wall_s": 1796281980.1847177,
+                "queued_s": 342138.599933692,
+                "scheduled_s": 342138.602062994,
+                "first_token_s": 342143.249755637,
+                "last_token_s": 342143.249755637,
+                "queue_s": 0.002129301952663809,
+                "prefill_s": 4.647692643047776,
+                "decode_s": 0.0,
+                "n_prompt": 1024,
+                "n_output": 1,
+                "cached": 0,
+                "tpot_s": 0
+              }
+            ],
+            "prefill.jsonl": [
+              {
+                "rid": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409",
+                "prompt": 1023,
+                "local_compute": 1023,
+                "external": 0,
+                "local_cache": 0
+              }
+            ],
+            "producer-boundary.jsonl": [
+              {
+                "rid": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409",
+                "prompt": 1023,
+                "computed": 1023,
+                "in_flight": 0,
+                "processed": 1023
+              }
+            ],
+            "prompt-work.jsonl": [
+              {
+                "rid": "cmpl-pb-5a05d2cae6fa4169933549d9fccfe97b-0-a7943409",
+                "start": 0,
+                "end": 1023,
+                "prompt_tokens": 1023,
+                "scheduled_tokens": 1023,
+                "submitted_ns": 342138603007340,
+                "preemptions": 0,
+                "confirmed_ns": 342143246842585,
+                "runner_row": 0
+              }
+            ]
+          },
+          "tracker_error_ranks": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "phase": "warmup",
+  "checked_streams": 2,
+  "verified_target_tokens": 2048,
+  "direct_text_review_flags": [
+    {
+      "id": "LC-1-warmup-001",
+      "unique_trigram_ratio": 0.3682,
+      "words": 920,
+      "alpha_fraction": 0.7818,
+      "head": " not think it could disagree with you.”\n\nEmma allowed her father to talk—but supplied her visitors in a much more satisfactory style, and on the present evening had particular pleasure in sending them away happy. The happiness of Miss Smith was quite equal to her intentions. Miss Woodhouse was so great a personage in Highbury, that the prospect of ",
+      "tail": "so much pleased with her as she had expected to be. She was not quite so much pleased with her as she had expected to be. She was not quite so much pleased with her as she had expected to be. She was not quite so much pleased with her as she had expected to be. She was not quite so much pleased with"
+    },
+    {
+      "id": "LC-1-warmup-002",
+      "unique_trigram_ratio": 0.2289,
+      "words": 928,
+      "alpha_fraction": 0.7843,
+      "head": " was no longer an evil; it was an object of desire; it was a blessing, in comparison of the misery of continuing her daughter-in-law’s guest; and to remove for ever from that beloved place would be less painful than to inhabit or visit it while such a woman was its mistress. She instantly wrote Sir John Middleton her acknowledgment of his kindness,",
+      "tail": "ouse of her own, and to have the power of receiving her friends. She was pleased with the idea of being settled in a house of her own, and to have the power of receiving her friends. She was pleased with the idea of being settled in a house of her own, and to have the power of receiving her friends."
+    }
+  ],
+  "target_by_client_endpoint": {
+    "pd-bench": 2048
+  },
+  "visible_outputs": [
+    {
+      "id": "LC-1-warmup-001",
+      "words": 920,
+      "trigram_diversity": 0.3682,
+      "alpha_fraction": 0.7818,
+      "head": " not think it could disagree with you.”\n\nEmma allowed her father to talk—but supplied her visitors in a much more satisf",
+      "tail": "not quite so much pleased with her as she had expected to be. She was not quite so much pleased with",
+      "text_sha256": "a3fbcd73faf41658019b2a7589b63e2985321776504e9ff76c77cbf7162c8771"
+    },
+    {
+      "id": "LC-1-warmup-002",
+      "words": 928,
+      "trigram_diversity": 0.2289,
+      "alpha_fraction": 0.7843,
+      "head": " was no longer an evil; it was an object of desire; it was a blessing, in comparison of the misery of continuing her dau",
+      "tail": "ith the idea of being settled in a house of her own, and to have the power of receiving her friends.",
+      "text_sha256": "ad4ec92fc15f4e59ea9295ef3012d212cbc56ecee9c3e38687ac20440d93ad3e"
+    }
+  ],
+  "graph_counts_within_client_window": {
+    "v41-lc1206-t7blc-interleave-dk5.log.gz": {
+      "target": {
+        "snapshots": 6,
+        "observed_increments_between_logged_samples": {
+          "('direct', 'NONE', None)": 1,
+          "('replay', 'FULL', 6)": 545
+        },
+        "first": {
+          "wall_s": 1796538832.154699,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 7,
+            "('replay', 'FULL', 6)": 1000
+          }
+        },
+        "last": {
+          "wall_s": 1796538857.230924,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 8,
+            "('replay', 'FULL', 6)": 1545
+          }
+        }
+      }
+    },
+    "v41-lc1206-t7blc-interleave-p8192.log.gz": {
+      "target": {
+        "snapshots": 2,
+        "observed_increments_between_logged_samples": {
+          "('direct', 'NONE', None)": 2
+        },
+        "first": {
+          "wall_s": 1796538830.207472,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 23
+          }
+        },
+        "last": {
+          "wall_s": 1796538848.004272,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 25
+          }
+        }
+      }
+    }
+  }
+}

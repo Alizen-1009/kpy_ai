@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/pd_load.py",
+    "--endpoint",
+    "http://127.0.0.1:18675",
+    "pd-bench",
+    "--mode",
+    "measure",
+    "-c",
+    "8",
+    "--corpus",
+    "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/long-corpus/prompts.jsonl.gz",
+    "--out",
+    "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/ly7b03pd10-interleave-p8192-dk5/4096x256/C8",
+    "--seconds",
+    "60",
+    "--round-timeout",
+    "3600",
+    "--request-timeout",
+    "1200",
+    "--drain-timeout",
+    "1200"
+  ],
+  "input": 4096
+}

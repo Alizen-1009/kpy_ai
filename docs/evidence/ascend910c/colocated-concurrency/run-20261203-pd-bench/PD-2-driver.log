@@ -1,0 +1,19 @@
+2026-12-03T07:02:17.539472+00:00 SEMANTIC REVIEW /root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/t7b03pd02-split-p8192-dk5/accept
+2026-12-03T07:02:53.809512+00:00 1024x256 1 START
+2026-12-03T07:06:56.890509+00:00 1024x256 1 65.95364614358697 target tok/s
+2026-12-03T07:07:02.939741+00:00 1024x256 4 START
+2026-12-03T07:12:40.222460+00:00 1024x256 4 50.96277997021465 target tok/s
+2026-12-03T07:12:46.273725+00:00 1024x256 16 START
+Traceback (most recent call last):
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/matrix_run.py", line 177, in <module>
+    g.save(g.ROOT/'matrix-finished.json',dict(utc=g.now()))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/matrix_run.py", line 122, in run_one
+    old=g.read(g.ROOT/'PD-2-config.json')
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/run_pd.py", line 334, in run
+    point(case,p,d,c,length)
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/run_pd.py", line 211, in point
+    g.need(proc.returncode==0,('PD client failure',c,proc.returncode))
+  File "/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/site_guard.py", line 26, in need
+    raise RuntimeError(str(msg))
+RuntimeError: ('PD client failure', 16, 1)

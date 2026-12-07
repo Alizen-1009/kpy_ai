@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-03T08:15:28.338861+00:00",
+  "levels": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "attempted": [
+    32
+  ],
+  "trace": "Traceback (most recent call last):\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/attempts.py\", line 52, in formal\n    case = g.ROOT/directory/f'{size}x256'\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/run_pd.py\", line 334, in run\n    point(case,p,d,c,length)\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/run_pd.py\", line 211, in point\n    g.need(proc.returncode==0,('PD client failure',c,proc.returncode))\n  File \"/root/syf/data_yf/yuhao_vllm_ascend_repro_yh/runs_yh/run-20261203-pd-bench/site_guard.py\", line 26, in need\n    raise RuntimeError(str(msg))\nRuntimeError: ('PD client failure', 32, 1)\n"
+}

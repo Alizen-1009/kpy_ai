@@ -1,0 +1,31 @@
+{
+  "role": "P",
+  "mode": "spec0",
+  "dies": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "environment": {
+    "TP": "8",
+    "DP": "1",
+    "EP": null,
+    "SPEC": "0",
+    "MAX_LEN": "131072",
+    "MAX_SEQS": "32",
+    "BAT_TOKENS": "8192",
+    "GPU_UTIL": "0.85",
+    "PREFIX": "0",
+    "CAPTURE_SIZES": "1",
+    "SP_TOKENS": "5",
+    "DRAFT_GRAPH": "0",
+    "DSPARK_DRAFT_USE_CUDAGRAPH": "1",
+    "KV_ARGS_EXTRA": "--kv-transfer-config {\"kv_connector\":\"MooncakeHybridConnector\",\"kv_role\":\"kv_producer\",\"kv_port\":18780,\"kv_load_failure_policy\":\"fail\",\"kv_connector_extra_config\":{\"prefill\":{\"dp_size\":1,\"tp_size\":8},\"decode\":{\"dp_size\":1,\"tp_size\":8}}} --profiler-config {\"profiler\":\"torch\",\"torch_profiler_dir\":\"/workspace/collective-profiles\",\"ignore_frontend\":true,\"max_iterations\":8,\"torch_profiler_with_stack\":false,\"torch_profiler_with_memory\":false}"
+  },
+  "startup_probe_sha256": "09a9126b8667540eaec4960ad208bd281c08fc8fc28b1488df1166265c29fe20"
+}

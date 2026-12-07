@@ -1,0 +1,1036 @@
+{
+  "status": "complete",
+  "mode": "measure",
+  "calibration": {
+    "drained": {
+      "start_s": 2.01720280200243,
+      "end_s": 9.44241888797842,
+      "attempted": 2,
+      "successful": 2,
+      "failed": 0,
+      "timed_out": 0,
+      "errors": {},
+      "success_fraction": 1.0,
+      "duration_s": 7.42521608597599,
+      "usage_tokens": 512,
+      "usage_tok_s": 68.9542222167803,
+      "successful_req_s": 0.269352430534298,
+      "success_ttft_s": {
+        "p50": 0.9544355419930071,
+        "p95": 1.0206859009922482
+      },
+      "success_elapsed_s": {
+        "p50": 3.6129258949658833,
+        "p95": 3.8122239690274
+      },
+      "all_elapsed_s": {
+        "p50": 3.6129258949658833,
+        "p95": 3.8122239690274
+      },
+      "mean_output_interval_proxy_s": {
+        "p50": 0.010165647035190725,
+        "p95": 0.011207013439350561
+      }
+    },
+    "drained_by_endpoint": [
+      {
+        "start_s": 2.01720280200243,
+        "end_s": 9.44241888797842,
+        "attempted": 2,
+        "successful": 2,
+        "failed": 0,
+        "timed_out": 0,
+        "errors": {},
+        "success_fraction": 1.0,
+        "duration_s": 7.42521608597599,
+        "usage_tokens": 512,
+        "usage_tok_s": 68.9542222167803,
+        "successful_req_s": 0.269352430534298,
+        "success_ttft_s": {
+          "p50": 0.9544355419930071,
+          "p95": 1.0206859009922482
+        },
+        "success_elapsed_s": {
+          "p50": 3.6129258949658833,
+          "p95": 3.8122239690274
+        },
+        "all_elapsed_s": {
+          "p50": 3.6129258949658833,
+          "p95": 3.8122239690274
+        },
+        "mean_output_interval_proxy_s": {
+          "p50": 0.010165647035190725,
+          "p95": 0.011207013439350561
+        }
+      }
+    ],
+    "before": [
+      {
+        "endpoint": 0,
+        "start_s": 2.0089210830046795,
+        "series": {
+          "spec_decode_num_drafts_total": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 4519.0
+          },
+          "spec_decode_num_draft_tokens_total": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 22595.0
+          },
+          "spec_decode_num_accepted_tokens_total": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 9113.0
+          },
+          "spec_decode_num_accepted_tokens_per_pos_total": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"0\"": 3440.0,
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"1\"": 2493.0,
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"2\"": 1568.0,
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"3\"": 993.0,
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"4\"": 619.0
+          },
+          "num_requests_running": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+          },
+          "num_requests_waiting": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+          },
+          "kv_cache_usage_perc": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+          },
+          "num_preemptions_total": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+          },
+          "generation_tokens_total": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 13584.0
+          },
+          "request_success_total": {
+            "engine=\"0\",finished_reason=\"stop\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+            "engine=\"0\",finished_reason=\"length\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 54.0,
+            "engine=\"0\",finished_reason=\"abort\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+            "engine=\"0\",finished_reason=\"error\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+            "engine=\"0\",finished_reason=\"repetition\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+          }
+        },
+        "error": null,
+        "end_s": 2.0166911919950508
+      }
+    ],
+    "usage_by_endpoint": [
+      512
+    ],
+    "after": [
+      {
+        "endpoint": 0,
+        "start_s": 11.451304280024488,
+        "series": {
+          "spec_decode_num_drafts_total": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 4652.0
+          },
+          "spec_decode_num_draft_tokens_total": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 23260.0
+          },
+          "spec_decode_num_accepted_tokens_total": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 9492.0
+          },
+          "spec_decode_num_accepted_tokens_per_pos_total": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"0\"": 3563.0,
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"1\"": 2591.0,
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"2\"": 1642.0,
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"3\"": 1044.0,
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"4\"": 652.0
+          },
+          "num_requests_running": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+          },
+          "num_requests_waiting": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+          },
+          "kv_cache_usage_perc": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+          },
+          "num_preemptions_total": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+          },
+          "generation_tokens_total": {
+            "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 14096.0
+          },
+          "request_success_total": {
+            "engine=\"0\",finished_reason=\"stop\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+            "engine=\"0\",finished_reason=\"length\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 56.0,
+            "engine=\"0\",finished_reason=\"abort\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+            "engine=\"0\",finished_reason=\"error\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+            "engine=\"0\",finished_reason=\"repetition\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+          }
+        },
+        "error": null,
+        "end_s": 11.459133550990373
+      }
+    ],
+    "generation_deltas": [
+      512.0
+    ],
+    "source_by_endpoint": [
+      "generation_counter"
+    ]
+  },
+  "repeats": [
+    {
+      "repeat": 1,
+      "issues": [],
+      "peak_inflight": 8,
+      "workers_warmed": 8,
+      "warmup_start_s": 13.477428444020916,
+      "admission_stop_s": 124.34854362800252,
+      "drained_all": {
+        "start_s": 13.477497286978178,
+        "end_s": 140.9301403129939,
+        "attempted": 38,
+        "successful": 38,
+        "failed": 0,
+        "timed_out": 0,
+        "errors": {},
+        "success_fraction": 1.0,
+        "duration_s": 127.45264302601572,
+        "usage_tokens": 9728,
+        "usage_tok_s": 76.32638891618994,
+        "successful_req_s": 0.29814995670386696,
+        "success_ttft_s": {
+          "p50": 2.0123251440236345,
+          "p95": 26.155387004022487
+        },
+        "success_elapsed_s": {
+          "p50": 21.820684343983885,
+          "p95": 49.66399132699007
+        },
+        "all_elapsed_s": {
+          "p50": 21.820684343983885,
+          "p95": 49.66399132699007
+        },
+        "mean_output_interval_proxy_s": {
+          "p50": 0.0737786078588197,
+          "p95": 0.09735957662364943
+        }
+      },
+      "drained_by_endpoint": [
+        {
+          "start_s": 13.477497286978178,
+          "end_s": 140.9301403129939,
+          "attempted": 38,
+          "successful": 38,
+          "failed": 0,
+          "timed_out": 0,
+          "errors": {},
+          "success_fraction": 1.0,
+          "duration_s": 127.45264302601572,
+          "usage_tokens": 9728,
+          "usage_tok_s": 76.32638891618994,
+          "successful_req_s": 0.29814995670386696,
+          "success_ttft_s": {
+            "p50": 2.0123251440236345,
+            "p95": 26.155387004022487
+          },
+          "success_elapsed_s": {
+            "p50": 21.820684343983885,
+            "p95": 49.66399132699007
+          },
+          "all_elapsed_s": {
+            "p50": 21.820684343983885,
+            "p95": 49.66399132699007
+          },
+          "mean_output_interval_proxy_s": {
+            "p50": 0.0737786078588197,
+            "p95": 0.09735957662364943
+          }
+        }
+      ],
+      "warmup_s": 50.77097217546543,
+      "drained_admitted_after_start": {
+        "start_s": 71.61177172802854,
+        "end_s": 140.9301403129939,
+        "attempted": 21,
+        "successful": 21,
+        "failed": 0,
+        "timed_out": 0,
+        "errors": {},
+        "success_fraction": 1.0,
+        "duration_s": 69.31836858496536,
+        "usage_tokens": 5376,
+        "usage_tok_s": 77.55520087594812,
+        "successful_req_s": 0.30295000342167233,
+        "success_ttft_s": {
+          "p50": 1.9815741410129704,
+          "p95": 2.1214599609957077
+        },
+        "success_elapsed_s": {
+          "p50": 21.11090496898396,
+          "p95": 25.723266266984865
+        },
+        "all_elapsed_s": {
+          "p50": 21.11090496898396,
+          "p95": 25.723266266984865
+        },
+        "mean_output_interval_proxy_s": {
+          "p50": 0.07492792570584582,
+          "p95": 0.0925561031607418
+        }
+      },
+      "drain_s": 16.581596684991382,
+      "steady": {
+        "source": "generation_counter",
+        "tok_s": 99.44210316678976,
+        "start_s": 64.24840061948635,
+        "end_s": 124.3436702255276,
+        "common_inner_s": 60.08658510702662,
+        "inner_successful": 21,
+        "sampled_peaks_by_endpoint": [
+          {
+            "num_requests_running": 8.0,
+            "num_requests_waiting": 1.0,
+            "kv_cache_usage_perc": 0.0400505902192243
+          }
+        ],
+        "start_samples": [
+          {
+            "endpoint": 0,
+            "start_s": 64.24393557797885,
+            "series": {
+              "spec_decode_num_drafts_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 5578.0
+              },
+              "spec_decode_num_draft_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 27890.0
+              },
+              "spec_decode_num_accepted_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 11239.0
+              },
+              "spec_decode_num_accepted_tokens_per_pos_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"0\"": 4257.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"1\"": 3072.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"2\"": 1935.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"3\"": 1214.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"4\"": 761.0
+              },
+              "num_requests_running": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 6.0
+              },
+              "num_requests_waiting": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+              },
+              "kv_cache_usage_perc": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.033220910623946054
+              },
+              "num_preemptions_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+              },
+              "generation_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 16763.0
+              },
+              "request_success_total": {
+                "engine=\"0\",finished_reason=\"stop\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"length\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 65.0,
+                "engine=\"0\",finished_reason=\"abort\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"error\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"repetition\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+              }
+            },
+            "error": null,
+            "end_s": 64.25286566099385
+          }
+        ],
+        "end_samples": [
+          {
+            "endpoint": 0,
+            "start_s": 124.33945076802047,
+            "series": {
+              "spec_decode_num_drafts_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 7547.0
+              },
+              "spec_decode_num_draft_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 37735.0
+              },
+              "spec_decode_num_accepted_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 15276.0
+              },
+              "spec_decode_num_accepted_tokens_per_pos_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"0\"": 5751.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"1\"": 4156.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"2\"": 2651.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"3\"": 1667.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"4\"": 1051.0
+              },
+              "num_requests_running": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 8.0
+              },
+              "num_requests_waiting": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+              },
+              "kv_cache_usage_perc": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0400505902192243
+              },
+              "num_preemptions_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+              },
+              "generation_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 22739.0
+              },
+              "request_success_total": {
+                "engine=\"0\",finished_reason=\"stop\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"length\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 86.0,
+                "engine=\"0\",finished_reason=\"abort\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"error\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"repetition\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+              }
+            },
+            "error": null,
+            "end_s": 124.34788968303474
+          }
+        ],
+        "generation_deltas": [
+          5976.0
+        ],
+        "preemption_deltas": [
+          0.0
+        ],
+        "completed": {
+          "attempted": 21,
+          "successful": 21,
+          "failed": 0,
+          "timed_out": 0,
+          "errors": {},
+          "success_fraction": 1.0,
+          "duration_s": 60.095269606041256,
+          "usage_tokens": 5376,
+          "usage_tok_s": 89.45795626249361,
+          "successful_req_s": 0.34944514165036566,
+          "success_ttft_s": {
+            "p50": 2.0042839139932767,
+            "p95": 2.532274368975777
+          },
+          "success_elapsed_s": {
+            "p50": 19.451976035023108,
+            "p95": 25.0385876679793
+          },
+          "all_elapsed_s": {
+            "p50": 19.451976035023108,
+            "p95": 25.0385876679793
+          },
+          "mean_output_interval_proxy_s": {
+            "p50": 0.06851137997651034,
+            "p95": 0.08826005215295499
+          }
+        },
+        "completed_by_endpoint": [
+          {
+            "attempted": 21,
+            "successful": 21,
+            "failed": 0,
+            "timed_out": 0,
+            "errors": {},
+            "success_fraction": 1.0,
+            "duration_s": 60.095269606041256,
+            "usage_tokens": 5376,
+            "usage_tok_s": 89.45795626249361,
+            "successful_req_s": 0.34944514165036566,
+            "success_ttft_s": {
+              "p50": 2.0042839139932767,
+              "p95": 2.532274368975777
+            },
+            "success_elapsed_s": {
+              "p50": 19.451976035023108,
+              "p95": 25.0385876679793
+            },
+            "all_elapsed_s": {
+              "p50": 19.451976035023108,
+              "p95": 25.0385876679793
+            },
+            "mean_output_interval_proxy_s": {
+              "p50": 0.06851137997651034,
+              "p95": 0.08826005215295499
+            }
+          }
+        ]
+      },
+      "drained_generation_deltas": [
+        9728.0
+      ]
+    },
+    {
+      "repeat": 2,
+      "issues": [],
+      "peak_inflight": 8,
+      "workers_warmed": 8,
+      "warmup_start_s": 144.9692692970275,
+      "admission_stop_s": 238.264966259012,
+      "drained_all": {
+        "start_s": 144.96935041999677,
+        "end_s": 257.0508674100274,
+        "attempted": 39,
+        "successful": 39,
+        "failed": 0,
+        "timed_out": 0,
+        "errors": {},
+        "success_fraction": 1.0,
+        "duration_s": 112.08151699003065,
+        "usage_tokens": 9984,
+        "usage_tok_s": 89.07802346115685,
+        "successful_req_s": 0.34796102914514393,
+        "success_ttft_s": {
+          "p50": 1.9616979470010847,
+          "p95": 7.804573625035118
+        },
+        "success_elapsed_s": {
+          "p50": 21.329962423013058,
+          "p95": 31.939709639991634
+        },
+        "all_elapsed_s": {
+          "p50": 21.329962423013058,
+          "p95": 31.939709639991634
+        },
+        "mean_output_interval_proxy_s": {
+          "p50": 0.07542581229799372,
+          "p95": 0.09464759221551575
+        }
+      },
+      "drained_by_endpoint": [
+        {
+          "start_s": 144.96935041999677,
+          "end_s": 257.0508674100274,
+          "attempted": 39,
+          "successful": 39,
+          "failed": 0,
+          "timed_out": 0,
+          "errors": {},
+          "success_fraction": 1.0,
+          "duration_s": 112.08151699003065,
+          "usage_tokens": 9984,
+          "usage_tok_s": 89.07802346115685,
+          "successful_req_s": 0.34796102914514393,
+          "success_ttft_s": {
+            "p50": 1.9616979470010847,
+            "p95": 7.804573625035118
+          },
+          "success_elapsed_s": {
+            "p50": 21.329962423013058,
+            "p95": 31.939709639991634
+          },
+          "all_elapsed_s": {
+            "p50": 21.329962423013058,
+            "p95": 31.939709639991634
+          },
+          "mean_output_interval_proxy_s": {
+            "p50": 0.07542581229799372,
+            "p95": 0.09464759221551575
+          }
+        }
+      ],
+      "warmup_s": 33.11594791748212,
+      "drained_admitted_after_start": {
+        "start_s": 182.26439551002113,
+        "end_s": 257.0508674100274,
+        "attempted": 22,
+        "successful": 22,
+        "failed": 0,
+        "timed_out": 0,
+        "errors": {},
+        "success_fraction": 1.0,
+        "duration_s": 74.78647190000629,
+        "usage_tokens": 5632,
+        "usage_tok_s": 75.30773757492264,
+        "successful_req_s": 0.29417084990204156,
+        "success_ttft_s": {
+          "p50": 1.9501628729631193,
+          "p95": 2.206099705013912
+        },
+        "success_elapsed_s": {
+          "p50": 20.027948833012488,
+          "p95": 25.61674810096156
+        },
+        "all_elapsed_s": {
+          "p50": 20.027948833012488,
+          "p95": 25.61674810096156
+        },
+        "mean_output_interval_proxy_s": {
+          "p50": 0.07095885142368977,
+          "p95": 0.09292867576461468
+        }
+      },
+      "drain_s": 18.785901151015423,
+      "steady": {
+        "source": "generation_counter",
+        "tok_s": 98.86300296719577,
+        "start_s": 178.0852172145096,
+        "end_s": 238.2593958399957,
+        "common_inner_s": 60.16404744598549,
+        "inner_successful": 22,
+        "sampled_peaks_by_endpoint": [
+          {
+            "num_requests_running": 8.0,
+            "num_requests_waiting": 1.0,
+            "kv_cache_usage_perc": 0.04106239460370997
+          }
+        ],
+        "start_samples": [
+          {
+            "endpoint": 0,
+            "start_s": 178.07992170599755,
+            "series": {
+              "spec_decode_num_drafts_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 8851.0
+              },
+              "spec_decode_num_draft_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 44255.0
+              },
+              "spec_decode_num_accepted_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 17711.0
+              },
+              "spec_decode_num_accepted_tokens_per_pos_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"0\"": 6698.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"1\"": 4806.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"2\"": 3058.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"3\"": 1929.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"4\"": 1220.0
+              },
+              "num_requests_running": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 6.0
+              },
+              "num_requests_waiting": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+              },
+              "kv_cache_usage_perc": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.028414839797639146
+              },
+              "num_preemptions_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+              },
+              "generation_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 26462.0
+              },
+              "request_success_total": {
+                "engine=\"0\",finished_reason=\"stop\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"length\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 103.0,
+                "engine=\"0\",finished_reason=\"abort\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"error\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"repetition\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+              }
+            },
+            "error": null,
+            "end_s": 178.09051272302167
+          }
+        ],
+        "end_samples": [
+          {
+            "endpoint": 0,
+            "start_s": 238.25456016900716,
+            "series": {
+              "spec_decode_num_drafts_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 10843.0
+              },
+              "spec_decode_num_draft_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 54215.0
+              },
+              "spec_decode_num_accepted_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 21700.0
+              },
+              "spec_decode_num_accepted_tokens_per_pos_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"0\"": 8211.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"1\"": 5881.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"2\"": 3754.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"3\"": 2360.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"4\"": 1494.0
+              },
+              "num_requests_running": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 6.0
+              },
+              "num_requests_waiting": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 1.0
+              },
+              "kv_cache_usage_perc": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.03220910623946038
+              },
+              "num_preemptions_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+              },
+              "generation_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 32411.0
+              },
+              "request_success_total": {
+                "engine=\"0\",finished_reason=\"stop\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"length\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 125.0,
+                "engine=\"0\",finished_reason=\"abort\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"error\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"repetition\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+              }
+            },
+            "error": null,
+            "end_s": 238.26423151098425
+          }
+        ],
+        "generation_deltas": [
+          5949.0
+        ],
+        "preemption_deltas": [
+          0.0
+        ],
+        "completed": {
+          "attempted": 22,
+          "successful": 22,
+          "failed": 0,
+          "timed_out": 0,
+          "errors": {},
+          "success_fraction": 1.0,
+          "duration_s": 60.17417862548609,
+          "usage_tokens": 5632,
+          "usage_tok_s": 93.59496263426568,
+          "successful_req_s": 0.36560532279010033,
+          "success_ttft_s": {
+            "p50": 1.9248564199660905,
+            "p95": 2.0597124060150236
+          },
+          "success_elapsed_s": {
+            "p50": 19.051896640041377,
+            "p95": 25.109767785004806
+          },
+          "all_elapsed_s": {
+            "p50": 19.051896640041377,
+            "p95": 25.109767785004806
+          },
+          "mean_output_interval_proxy_s": {
+            "p50": 0.0672076660393299,
+            "p95": 0.09114421267066991
+          }
+        },
+        "completed_by_endpoint": [
+          {
+            "attempted": 22,
+            "successful": 22,
+            "failed": 0,
+            "timed_out": 0,
+            "errors": {},
+            "success_fraction": 1.0,
+            "duration_s": 60.17417862548609,
+            "usage_tokens": 5632,
+            "usage_tok_s": 93.59496263426568,
+            "successful_req_s": 0.36560532279010033,
+            "success_ttft_s": {
+              "p50": 1.9248564199660905,
+              "p95": 2.0597124060150236
+            },
+            "success_elapsed_s": {
+              "p50": 19.051896640041377,
+              "p95": 25.109767785004806
+            },
+            "all_elapsed_s": {
+              "p50": 19.051896640041377,
+              "p95": 25.109767785004806
+            },
+            "mean_output_interval_proxy_s": {
+              "p50": 0.0672076660393299,
+              "p95": 0.09114421267066991
+            }
+          }
+        ]
+      },
+      "drained_generation_deltas": [
+        9984.0
+      ]
+    },
+    {
+      "repeat": 3,
+      "issues": [],
+      "peak_inflight": 8,
+      "workers_warmed": 8,
+      "warmup_start_s": 261.0927488509915,
+      "admission_stop_s": 353.47421929601114,
+      "drained_all": {
+        "start_s": 261.09283788403263,
+        "end_s": 375.6019764079829,
+        "attempted": 40,
+        "successful": 40,
+        "failed": 0,
+        "timed_out": 0,
+        "errors": {},
+        "success_fraction": 1.0,
+        "duration_s": 114.50913852395024,
+        "usage_tokens": 10240,
+        "usage_tok_s": 89.42517716922869,
+        "successful_req_s": 0.34931709831729957,
+        "success_ttft_s": {
+          "p50": 2.1041896360111423,
+          "p95": 7.910429635026958
+        },
+        "success_elapsed_s": {
+          "p50": 20.746399872004986,
+          "p95": 28.981637938006315
+        },
+        "all_elapsed_s": {
+          "p50": 20.746399872004986,
+          "p95": 28.981637938006315
+        },
+        "mean_output_interval_proxy_s": {
+          "p50": 0.07301193390580296,
+          "p95": 0.09196828389403355
+        }
+      },
+      "drained_by_endpoint": [
+        {
+          "start_s": 261.09283788403263,
+          "end_s": 375.6019764079829,
+          "attempted": 40,
+          "successful": 40,
+          "failed": 0,
+          "timed_out": 0,
+          "errors": {},
+          "success_fraction": 1.0,
+          "duration_s": 114.50913852395024,
+          "usage_tokens": 10240,
+          "usage_tok_s": 89.42517716922869,
+          "successful_req_s": 0.34931709831729957,
+          "success_ttft_s": {
+            "p50": 2.1041896360111423,
+            "p95": 7.910429635026958
+          },
+          "success_elapsed_s": {
+            "p50": 20.746399872004986,
+            "p95": 28.981637938006315
+          },
+          "all_elapsed_s": {
+            "p50": 20.746399872004986,
+            "p95": 28.981637938006315
+          },
+          "mean_output_interval_proxy_s": {
+            "p50": 0.07301193390580296,
+            "p95": 0.09196828389403355
+          }
+        }
+      ],
+      "warmup_s": 32.314736086525954,
+      "drained_admitted_after_start": {
+        "start_s": 303.5492259829771,
+        "end_s": 375.6019764079829,
+        "attempted": 23,
+        "successful": 23,
+        "failed": 0,
+        "timed_out": 0,
+        "errors": {},
+        "success_fraction": 1.0,
+        "duration_s": 72.0527504250058,
+        "usage_tokens": 5888,
+        "usage_tok_s": 81.71790757839798,
+        "successful_req_s": 0.3192105764781171,
+        "success_ttft_s": {
+          "p50": 2.0590407010167837,
+          "p95": 2.5647308260085993
+        },
+        "success_elapsed_s": {
+          "p50": 20.596386582998093,
+          "p95": 25.5561020289897
+        },
+        "all_elapsed_s": {
+          "p50": 20.596386582998093,
+          "p95": 25.5561020289897
+        },
+        "mean_output_interval_proxy_s": {
+          "p50": 0.07282908977643934,
+          "p95": 0.09196828389403355
+        }
+      },
+      "drain_s": 22.127757111971732,
+      "steady": {
+        "source": "generation_counter",
+        "tok_s": 99.6150782377972,
+        "start_s": 293.40748493751744,
+        "end_s": 353.4686735230207,
+        "common_inner_s": 60.0517642479972,
+        "inner_successful": 23,
+        "sampled_peaks_by_endpoint": [
+          {
+            "num_requests_running": 8.0,
+            "num_requests_waiting": 1.0,
+            "kv_cache_usage_perc": 0.0400505902192243
+          }
+        ],
+        "start_samples": [
+          {
+            "endpoint": 0,
+            "start_s": 293.40260257502086,
+            "series": {
+              "spec_decode_num_drafts_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 12202.0
+              },
+              "spec_decode_num_draft_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 61010.0
+              },
+              "spec_decode_num_accepted_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 24335.0
+              },
+              "spec_decode_num_accepted_tokens_per_pos_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"0\"": 9205.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"1\"": 6578.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"2\"": 4205.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"3\"": 2656.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"4\"": 1691.0
+              },
+              "num_requests_running": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 6.0
+              },
+              "num_requests_waiting": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 1.0
+              },
+              "kv_cache_usage_perc": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.03701517706576729
+              },
+              "num_preemptions_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+              },
+              "generation_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 36383.0
+              },
+              "request_success_total": {
+                "engine=\"0\",finished_reason=\"stop\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"length\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 142.0,
+                "engine=\"0\",finished_reason=\"abort\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"error\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"repetition\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+              }
+            },
+            "error": null,
+            "end_s": 293.412367300014
+          }
+        ],
+        "end_samples": [
+          {
+            "endpoint": 0,
+            "start_s": 353.4641315480112,
+            "series": {
+              "spec_decode_num_drafts_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 14156.0
+              },
+              "spec_decode_num_draft_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 70780.0
+              },
+              "spec_decode_num_accepted_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 28404.0
+              },
+              "spec_decode_num_accepted_tokens_per_pos_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"0\"": 10704.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"1\"": 7678.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"2\"": 4952.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"3\"": 3097.0,
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\",position=\"4\"": 1973.0
+              },
+              "num_requests_running": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 6.0
+              },
+              "num_requests_waiting": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 1.0
+              },
+              "kv_cache_usage_perc": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0321247892074199
+              },
+              "num_preemptions_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+              },
+              "generation_tokens_total": {
+                "engine=\"0\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 42366.0
+              },
+              "request_success_total": {
+                "engine=\"0\",finished_reason=\"stop\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"length\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 165.0,
+                "engine=\"0\",finished_reason=\"abort\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"error\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0,
+                "engine=\"0\",finished_reason=\"repetition\",model_name=\"v41-031025-t7b03fixpd09-interleave-dk5\"": 0.0
+              }
+            },
+            "error": null,
+            "end_s": 353.4732154980302
+          }
+        ],
+        "generation_deltas": [
+          5983.0
+        ],
+        "preemption_deltas": [
+          0.0
+        ],
+        "completed": {
+          "attempted": 23,
+          "successful": 23,
+          "failed": 0,
+          "timed_out": 0,
+          "errors": {},
+          "success_fraction": 1.0,
+          "duration_s": 60.06118858550326,
+          "usage_tokens": 5888,
+          "usage_tok_s": 98.03335795824,
+          "successful_req_s": 0.382942804524375,
+          "success_ttft_s": {
+            "p50": 2.066377091978211,
+            "p95": 3.3289907660218887
+          },
+          "success_elapsed_s": {
+            "p50": 20.300576368055772,
+            "p95": 25.02857285202481
+          },
+          "all_elapsed_s": {
+            "p50": 20.300576368055772,
+            "p95": 25.02857285202481
+          },
+          "mean_output_interval_proxy_s": {
+            "p50": 0.07005786752561108,
+            "p95": 0.09032007803930445
+          }
+        },
+        "completed_by_endpoint": [
+          {
+            "attempted": 23,
+            "successful": 23,
+            "failed": 0,
+            "timed_out": 0,
+            "errors": {},
+            "success_fraction": 1.0,
+            "duration_s": 60.06118858550326,
+            "usage_tokens": 5888,
+            "usage_tok_s": 98.03335795824,
+            "successful_req_s": 0.382942804524375,
+            "success_ttft_s": {
+              "p50": 2.066377091978211,
+              "p95": 3.3289907660218887
+            },
+            "success_elapsed_s": {
+              "p50": 20.300576368055772,
+              "p95": 25.02857285202481
+            },
+            "all_elapsed_s": {
+              "p50": 20.300576368055772,
+              "p95": 25.02857285202481
+            },
+            "mean_output_interval_proxy_s": {
+              "p50": 0.07005786752561108,
+              "p95": 0.09032007803930445
+            }
+          }
+        ]
+      },
+      "drained_generation_deltas": [
+        10240.0
+      ]
+    }
+  ],
+  "requested_repeats": 3,
+  "client_origin_unix_s": 1796341376.8785918,
+  "client_origin_monotonic_s": 401534.968022116,
+  "median": {
+    "source": "generation_counter",
+    "steady_tok_s": 99.44210316678976,
+    "steady_successful_req_s": 0.36560532279010033,
+    "drained_all_tok_s": 89.07802346115685,
+    "success_ttft_s": {
+      "p50": 2.0042839139932767,
+      "p95": 2.532274368975777
+    },
+    "success_elapsed_s": {
+      "p50": 19.451976035023108,
+      "p95": 25.0385876679793
+    },
+    "mean_output_interval_proxy_s": {
+      "p50": 0.06851137997651034,
+      "p95": 0.09032007803930445
+    }
+  }
+}

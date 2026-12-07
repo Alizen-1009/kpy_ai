@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-03T07:02:17.538777+00:00",
+  "cids": [
+    "0fb88a261e8cc0d53ea5437cb9f7a80fbcaa620a492c657b4bf8499680fec0a6",
+    "ede2c658ee2b631e3a0870b67d47a320cf381c3028a1b90455aa449881827524"
+  ],
+  "outputs": {
+    "short": {
+      "text": " a try clause, the handler is not executed.\nWhen an exception occurs that matches",
+      "text_sha256": "122c48385635dc482fea6dc4b73036bee448b0b1ee074eb90ee333d9a93995be"
+    },
+    "1024-0": {
+      "text": "```\ntry:\n    raise ExceptionGroup(\"eg\",\n        [ValueError(1), TypeError(2), OSError(3), OSError(4)])\nexcept* TypeError as e:\n    print(f'caught {type(e)} with nested {e.exceptions}')\nexcept* OSError as e:\n    print(f'caught {type(e)} with nested {e.exceptions}')\n```\n\n\nThe main ideas in the excerpt are:\n\n1. Exception handling in Python: The excerpt explains how exceptions are handled in Python using the `try` and `except` clauses. When an exception occurs in the `try` suite, a search for an exception handler is started, and the `except` clauses are inspected in turn until one matches the exception.\n\n2. Matching exceptions: For an `except` clause with an expression, the expression must evaluate to an exception type or a tuple of exception types. The raised exception matches an `except` clause whose expression evaluates to the class or a non-virtual base class of the exception object, or to a tuple that contains such a class.\n\n3. Exception handling flow: If no `except` clause matches the exception, the search for an exception handler continues in the surrounding code and on the invocation stack. If the evaluation",
+      "text_sha256": "80b5c9682bf72a4a8aa72452da718eed8d6f953acaee1a97e9cdb214424cbcb3"
+    },
+    "1024-1": {
+      "text": "The excerpt discusses the `__format__` method and rich comparison methods in Python. It explains that `object.__format__(x, '')` is now equivalent to `str(x)` rather than `format(str(x), '')`. It also describes the rich comparison methods (`__lt__`, `__le__`, `__eq__`, `__ne__`, `__gt__`, `__ge__`) and their correspondence to operator symbols. These methods can return `NotImplemented` if they don't implement the operation for given arguments. By default, `object` implements `__eq__()` using `is`, returning `NotImplemented` for false comparisons. For `__ne__()`, it delegates to `__eq__()` and inverts the result unless it's `NotImplemented`. The excerpt also mentions that there are no swapped-argument versions of these methods, and if operands are of different types, the reflected method of the right operand has priority if it's a direct or indirect subclass of the left operand's type.\n\nExample:\n```python\nclass MyClass:\n    def __init__(self, value):\n        self.value = value\n\n    def __eq__(self, other):\n        if isinstance(other, MyClass):\n            return self",
+      "text_sha256": "9adf17acf7e07f7ab446814ae2bb34d00588f2cba3c0864ff91501ff39740c3f"
+    }
+  }
+}

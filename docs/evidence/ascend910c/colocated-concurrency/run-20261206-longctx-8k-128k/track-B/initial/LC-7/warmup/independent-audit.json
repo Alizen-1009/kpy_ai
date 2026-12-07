@@ -1,0 +1,78 @@
+{
+  "phase": "warmup",
+  "checked_streams": 2,
+  "verified_target_tokens": 2048,
+  "direct_text_review_flags": [],
+  "target_by_client_endpoint": {
+    "pd-bench": 2048
+  },
+  "visible_outputs": [
+    {
+      "id": "LC-7-warmup-001",
+      "words": 816,
+      "trigram_diversity": 0.9693,
+      "alpha_fraction": 0.7526,
+      "head": "vee on that last evening.\n\nShe was going early, so she bade them all good-by, and when his turn came, she said warmly, “",
+      "tail": " lost her dearest friend, and she knew that she had hurt him more than she could ever heal.\n\nBut the",
+      "text_sha256": "7e9b46abf1390a6ed09add375250080f15739120b4fc08725b63c6d3014ae603"
+    },
+    {
+      "id": "LC-7-warmup-002",
+      "words": 863,
+      "trigram_diversity": 0.9861,
+      "alpha_fraction": 0.794,
+      "head": " of travellers.”\n\nEvery object in the next day’s journey was new and interesting to Elizabeth; and her spirits were in a",
+      "tail": "hat Lady Catherine had been very much disappointed at not seeing her; and that she had been heard to",
+      "text_sha256": "e48f2dcdd44205d5fdb1338e485ce3477b97cf7d99261b1b424b20f39efe1acf"
+    }
+  ],
+  "graph_counts_within_client_window": {
+    "v41-lc1206-t7blc-interleave-dk5.log.gz": {
+      "target": {
+        "snapshots": 13,
+        "observed_increments_between_logged_samples": {
+          "('direct', 'NONE', None)": 1,
+          "('replay', 'FULL', 6)": 1091
+        },
+        "first": {
+          "wall_s": 1796545110.480836,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 25671,
+            "('replay', 'FULL', 6)": 9523
+          }
+        },
+        "last": {
+          "wall_s": 1796545173.048067,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 25672,
+            "('replay', 'FULL', 6)": 10614
+          }
+        }
+      }
+    },
+    "v41-lc1206-t7blc-interleave-p8192.log.gz": {
+      "target": {
+        "snapshots": 12,
+        "observed_increments_between_logged_samples": {
+          "('direct', 'NONE', None)": 30
+        },
+        "first": {
+          "wall_s": 1796545076.235816,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 1010
+          }
+        },
+        "last": {
+          "wall_s": 1796545145.433867,
+          "role": "target",
+          "counts": {
+            "('direct', 'NONE', None)": 1040
+          }
+        }
+      }
+    }
+  }
+}

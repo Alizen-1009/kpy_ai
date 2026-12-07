@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-03T09:22:51.769041+00:00",
+  "cids": [
+    "f46770ac8d95ec5250f23a275c622f1e4001bed9ce50fb70bf35e8d7f6209c07",
+    "c207234438b9adf3d90b8ce5c87cbeb052d6c5ce7b4ca97cd5eb115fe7d56097"
+  ],
+  "outputs": {
+    "short": {
+      "text": " a try clause, the handler is not executed.\nWhen an exception occurs in the",
+      "text_sha256": "7b0c8df3cb8fa73825d9180f717cec86bcb8643fa7a354ce1e32895bd55ebd0a"
+    },
+    "1024-0": {
+      "text": "The excerpt explains how Python handles exceptions using try/except blocks. When an exception occurs in a try block, Python searches for a matching except clause. If found, the exception is assigned to the target specified after the \"as\" keyword, and the except clause's suite is executed. The exception is cleared at the end of the except clause to avoid reference cycles. The excerpt also mentions the \"except*\" clause, which is used for handling ExceptionGroups and allows for partial matches.\n\nExample:\n```python\ntry:\n    raise TypeError\nexcept:\n    print(repr(sys.exception()))\n    try:\n        raise ValueError\n    except:\n        print(repr(sys.exception()))\n    print(repr(sys.exception()))\n```\nOutput:\n```\nTypeError()\nValueError()\nTypeError()\n```</s>\n```python\ntry:\n    raise TypeError\nexcept:\n    print(repr(sys.exception()))\n    try:\n        raise ValueError\n    except:\n        print(repr(sys.exception()))\n    print(repr(sys.exception()))\n```\nOutput:\n```\nTypeError()\nValueError()\nTypeError()\n```</s>\n```python\ntry:\n    raise ExceptionGroup(\"eg\",\n        [ValueError(1), TypeError(2), OSError(3), OSError(4)])\nexcept* TypeError as",
+      "text_sha256": "de0329ed1eb72301fc5b3a97bbc86834db81498e503135a8355193baf9ddf0d4"
+    },
+    "1024-1": {
+      "text": "The excerpt discusses the `__format__` method and rich comparison methods in Python. It explains that `object.__format__(x, '')` is now equivalent to `str(x)` rather than `format(str(x), '')`. It also describes the rich comparison methods (`__lt__`, `__le__`, `__eq__`, `__ne__`, `__gt__`, `__ge__`) and their correspondence to operator symbols. These methods can return `NotImplemented` if they don't implement the operation for given arguments. By default, `object` implements `__eq__()` using `is`, returning `NotImplemented` for false comparisons. For `__ne__()`, it delegates to `__eq__()` and inverts the result unless it's `NotImplemented`. The excerpt also mentions that there are no swapped-argument versions of these methods, and if operands are of different types, the reflected method of the right operand has priority if it's a direct or indirect subclass of the left operand's type.\n\nExample:\n```python\nclass MyClass:\n    def __init__(self, value):\n        self.value = value\n\n    def __eq__(self, other):\n        if isinstance(other, MyClass):\n            return self",
+      "text_sha256": "9adf17acf7e07f7ab446814ae2bb34d00588f2cba3c0864ff91501ff39740c3f"
+    }
+  }
+}
